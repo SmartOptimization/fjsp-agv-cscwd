@@ -20,10 +20,39 @@ Deterministic; no RNG inside decode.
 
 from __future__ import annotations
 
+import contextvars
+
 from dataclasses import dataclass, field
 from typing import Sequence
 
 from .instance import FJSPAGVInstance, Operation
+
+_default_agv_mode: contextvars.ContextVar[str] = contextvars.ContextVar(
+    "fjsp_agv_mode", default="position"
+)
+
+
+class _AgvModeCM:
+    def __init__(self, mode: str) -> None:
+        self.mode = mode
+        self.token: contextvars.Token | None = None
+
+    def __enter__(self) -> str:
+        self.token = _default_agv_mode.set(self.mode)
+        return self.mode
+
+    def __exit__(self, *args) -> None:
+        if self.token is not None:
+            _default_agv_mode.reset(self.token)
+
+
+def use_agv_mode(mode: str) -> _AgvModeCM:
+    """Temporarily set the process-local default AGV encoding for decode()."""
+    return _AgvModeCM(mode)
+
+
+def current_agv_mode() -> str:
+    return _default_agv_mode.get()
 
 
 @dataclass(frozen=True)
@@ -93,7 +122,26 @@ def validate_chromosome(inst: FJSPAGVInstance, chrom: Chromosome) -> None:
             raise ValueError(f"AGV id {a} out of 1..{inst.n_agvs}")
 
 
-def decode(inst: FJSPAGVInstance, chrom: Chromosome, *, validate: bool = True) -> Schedule:
+def decode(
+    inst: FJSPAGVInstance,
+    chrom: Chromosome,
+    *,
+    validate: bool = True,
+    agv_mode: str | None = None,
+) -> Schedule:
+    """Decode a chromosome.
+
+    agv_mode:
+      - ``position``: AGV gene ``agv_assign[seq_pos]`` (historical default).
+      - ``operation``: AGV gene ``agv_assign[global_index]``, bound to the operation.
+      - ``dynamic``: ignore AGV genes; assign the vehicle that can finish
+        delivery earliest (ties: smaller AGV id). Jia-style decoder baseline.
+      If omitted, uses the process-local default from ``use_agv_mode``.
+    """
+    if agv_mode is None:
+        agv_mode = _default_agv_mode.get()
+    if agv_mode not in ("position", "operation", "dynamic"):
+        raise ValueError(f"unknown agv_mode {agv_mode}")
     if validate:
         validate_chromosome(inst, chrom)
 
@@ -127,13 +175,29 @@ def decode(inst: FJSPAGVInstance, chrom: Chromosome, *, validate: bool = True) -
         transport_finish = t_job[j]
 
         if need_transport:
-            agv_id = chrom.agv_assign[seq_pos]
-            a = agv_id - 1
-            empty_t = inst.layout.time(agv_pos[a], start_loc)
             loaded_t = inst.layout.time(start_loc, end_loc)
-            empty_finish = t_agv[a] + empty_t
-            pickup = max(empty_finish, t_job[j])
-            drop = pickup + loaded_t
+            if agv_mode == "dynamic":
+                best: tuple[float, int, float] | None = None
+                for cand_id in range(1, n_agvs + 1):
+                    a = cand_id - 1
+                    et = inst.layout.time(agv_pos[a], start_loc)
+                    empty_finish = t_agv[a] + et
+                    pickup = max(empty_finish, t_job[j])
+                    drop = pickup + loaded_t
+                    if best is None or drop + 1e-12 < best[0] or (
+                        abs(drop - best[0]) <= 1e-12 and cand_id < best[1]
+                    ):
+                        best = (drop, cand_id, et)
+                assert best is not None
+                drop, agv_id, empty_t = best
+            else:
+                agv_id = chrom.agv_assign[g] if agv_mode == "operation" else chrom.agv_assign[seq_pos]
+                a = agv_id - 1
+                empty_t = inst.layout.time(agv_pos[a], start_loc)
+                empty_finish = t_agv[a] + empty_t
+                pickup = max(empty_finish, t_job[j])
+                drop = pickup + loaded_t
+            a = agv_id - 1
             t_agv[a] = drop
             agv_pos[a] = end_loc
             transport_finish = drop
@@ -202,5 +266,5 @@ def decode(inst: FJSPAGVInstance, chrom: Chromosome, *, validate: bool = True) -
     return sched
 
 
-def cmax(inst: FJSPAGVInstance, chrom: Chromosome) -> float:
-    return decode(inst, chrom, validate=True).cmax
+def cmax(inst: FJSPAGVInstance, chrom: Chromosome, *, agv_mode: str = "position") -> float:
+    return decode(inst, chrom, validate=True, agv_mode=agv_mode).cmax

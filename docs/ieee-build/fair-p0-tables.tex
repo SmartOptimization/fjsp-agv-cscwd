@@ -1,0 +1,102 @@
+\subsection{Comparison with Existing Algorithms}
+\label{sec:compare}
+Table~\ref{tab:cmp} reports a same-budget comparison on the seven Layout1 instances.
+The reference column is the CP-SAT optimum of Table~\ref{tab:cp}.
+\begin{table}[!t]
+\centering
+\caption{Same-budget comparison on Layout1 ($110{,}000$ evaluations, 10 seeds). The reference is the CP-SAT optimum. Hits count runs that match it. Wall is the mean runtime of TJ-LNS, in seconds; mean runtimes of GA and LNS are given in the text.}
+\label{tab:cmp}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lr rrr rrr rrr r}
+\toprule
+ &  & \multicolumn{3}{c}{GA} & \multicolumn{3}{c}{LNS} & \multicolumn{3}{c}{TJ-LNS} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Inst. & Ref. & Best & Mean & Hits & Best & Mean & Hits & Best & Mean & Hits & Wall \\
+\midrule
+J1 & 70 & 70 & 73.70 & 1/10 & 70 & 71.60 & 3/10 & 70 & 71.80 & 4/10 & 5.30 \\
+J2 & 74 & 74 & 80.20 & 1/10 & 74 & 76.00 & 2/10 & 74 & 76.10 & 3/10 & 6.20 \\
+J4 & 72 & 72 & 76.90 & 1/10 & 72 & 72.30 & 7/10 & 72 & 72.70 & 7/10 & 8.14 \\
+J5 & 59 & 59 & 63.50 & 1/10 & 60 & 61.60 & 0/10 & 59 & 60.90 & 1/10 & 5.83 \\
+J7 & 81 & 82 & 89.80 & 0/10 & 82 & 85.50 & 0/10 & 81 & 84.70 & 1/10 & 7.28 \\
+J8 & 91 & 95 & 103.60 & 0/10 & 95 & 101.00 & 0/10 & 95 & 101.50 & 0/10 & 7.91 \\
+J9 & 82 & 82 & 85.70 & 2/10 & 82 & 84.90 & 1/10 & 82 & 84.10 & 1/10 & 6.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+Table~\ref{tab:abl} compares the four repair modes inside the TJ-LNS framework.
+\begin{table}[!t]
+\centering
+\caption{Repair-mode ablation on Layout1 (same budget and seeds as Table~\ref{tab:cmp}). Joint repair is TJ-LNS. Hit is the number of runs, out of 10, that match the CP-SAT optimum.}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr rrr rrr rrr rrr}
+\toprule
+ &  & \multicolumn{3}{c}{Mach.} & \multicolumn{3}{c}{AGV} & \multicolumn{3}{c}{Seq.} & \multicolumn{3}{c}{Joint} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Inst. & Ref. & Best & Mean & Hit & Best & Mean & Hit & Best & Mean & Hit & Best & Mean & Hit \\
+\midrule
+J1 & 70 & 70 & 73.60 & 1 & 70 & 73.30 & 2 & 70 & 72.20 & 3 & 70 & 71.80 & 4 \\
+J2 & 74 & 74 & 76.50 & 2 & 74 & 76.60 & 2 & 74 & 75.70 & 3 & 74 & 76.10 & 3 \\
+J4 & 72 & 72 & 73.10 & 7 & 72 & 73.50 & 5 & 72 & 72.70 & 6 & 72 & 72.70 & 7 \\
+J5 & 59 & 61 & 61.60 & 0 & 61 & 61.40 & 0 & 59 & 61.30 & 1 & 59 & 60.90 & 1 \\
+J7 & 81 & 82 & 85.20 & 0 & 82 & 85.30 & 0 & 82 & 85.50 & 0 & 81 & 84.70 & 1 \\
+J8 & 91 & 95 & 101.00 & 0 & 95 & 103.00 & 0 & 95 & 101.40 & 0 & 95 & 101.50 & 0 \\
+J9 & 82 & 82 & 84.20 & 2 & 82 & 86.00 & 1 & 82 & 83.50 & 3 & 82 & 84.10 & 1 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Results on 28 Instances}
+\begin{table}[!t]
+\centering
+\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\cite{b11,b12}. TJ-LNS uses $110{,}000$ evaluations and 10 seeds. Hits are counted against the IVNDGA value.}
+\label{tab:jia}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Inst. & MILP & IVNDGA & Best & Mean & Std & Hits \\
+\midrule
+EX11 & 70 & 70 & 70 & 71.80 & 1.93 & 4/10 \\
+EX21 & --- & 74 & 74 & 76.10 & 2.38 & 3/10 \\
+EX41 & --- & 72 & 72 & 72.70 & 1.57 & 7/10 \\
+EX51 & 59 & 59 & 59 & 60.90 & 0.99 & 1/10 \\
+EX71 & --- & 81 & 81 & 84.70 & 2.50 & 1/10 \\
+EX81 & --- & 91 & 95 & 101.50 & 3.54 & 0/10 \\
+EX91 & --- & 82 & 82 & 84.10 & 1.45 & 1/10 \\
+EX12 & 56 & 56 & 57 & 59.70 & 1.49 & 0/10 \\
+EX22 & 61 & 61 & 63 & 64.70 & 1.57 & 0/10 \\
+EX42 & --- & 56 & 59 & 60.10 & 0.88 & 0/10 \\
+EX52 & 47 & 47 & 49 & 51.00 & 1.56 & 0/10 \\
+EX72 & --- & 61$^{\dagger}$ & 65 & 68.10 & 2.69 & 0/10 \\
+EX82 & --- & 80 & 85 & 88.70 & 2.41 & 0/10 \\
+EX92 & 69 & 69 & 72 & 73.50 & 1.18 & 0/10 \\
+EX13 & 62 & 62 & 62 & 63.00 & 1.05 & 4/10 \\
+EX23 & --- & 67 & 67 & 68.80 & 0.79 & 1/10 \\
+EX43 & --- & 61 & 62 & 65.80 & 1.81 & 0/10 \\
+EX53 & 52 & 52 & 54 & 55.30 & 1.25 & 0/10 \\
+EX73 & --- & 66 & 70 & 73.70 & 1.95 & 0/10 \\
+EX83 & --- & 84 & 90 & 94.40 & 2.88 & 0/10 \\
+EX93 & --- & 73 & 75 & 76.70 & 1.77 & 0/10 \\
+EX14 & 78 & 78 & 78 & 79.20 & 1.03 & 4/10 \\
+EX24 & --- & 84 & 84 & 87.30 & 1.95 & 1/10 \\
+EX44 & --- & 80 & 82 & 84.80 & 1.87 & 0/10 \\
+EX54 & 64 & 64 & 66 & 69.10 & 1.85 & 0/10 \\
+EX74 & --- & 94 & 97 & 101.10 & 2.92 & 0/10 \\
+EX84 & --- & 101 & 107 & 113.60 & 4.70 & 0/10 \\
+EX94 & --- & 87 & 88 & 91.50 & 1.72 & 0/10 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\
+\end{tabular}
+\end{table}
+Table~\ref{tab:jia} reports TJ-LNS on all 28 EX instances beside the published IVNDGA values of Jia et al.~\cite{b12}
+and, where a number appears in their Table~6, the MILP of Homayouni and Fontes~\cite{b11}.
+A dash in the MILP column means that table reported no valid solution.
+Hits are counted against the IVNDGA value, which on Layouts 2--4 is a published reference and not a certificate obtained here.
+

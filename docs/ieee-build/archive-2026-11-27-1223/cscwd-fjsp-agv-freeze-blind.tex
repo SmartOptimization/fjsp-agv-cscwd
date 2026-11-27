@@ -1,0 +1,348 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage{hyperref}
+\hyphenation{op-tical net-works semi-conduc-tor}
+\begin{document}
+
+\title{A Travel-Aware Joint-Repair Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs}
+
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Affiliation withheld for double-blind review}}
+
+\maketitle
+
+\begin{abstract}
+Flexible job shops that use automated guided vehicles (AGVs) must schedule machine routing and material handling together: empty travel, pickup, and delivery can cancel a locally faster machine choice. This coupling is central to shop-floor configuration and joint process--logistics planning. Prior work already places transport in disjunctive graphs or assigns vehicles inside a decoder, but official solvers are often unavailable, and previously reported Layout1 bests are not always accompanied by exact certificates. This paper proposes a travel-aware joint-repair large neighborhood search (\textbf{TJ-LNS}). The main contributions are as follows: (1)~a unified travel-aware decoder on a three-layer chromosome with an inspectable event trace; (2)~a critical-path neighborhood that jointly repairs machine and AGV assignments under a frozen official protocol; and (3)~travel-aware CP-SAT certificates of previously reported bests on seven Layout1 jobsets. Experiments are conducted on Kumar-flexibilized Bilge--Ulusoy jobsets and Brandimarte Mk01 with layout travel, and are compared with a single-population genetic algorithm and a third-party NSGA-II implementation (not a same-budget or same-objective comparison). Under the official six-seed, 110k-evaluation protocol, TJ-LNS matches four of the seven certified Layout1 optima in best value; later intensifiers close two further optima ($59$ and $81$). Jobset08 table results remain $95$, and Mk01 remains $165.5$, an absolute gap of $72.25$ relative to a valid loaded-travel work bound of $93.25$. Source code and the instance files used in this paper are available at \url{https://github.com/SmartOptimization/fjsp-agv-cscwd}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+flexible job shop, automated guided vehicle, large-neighborhood search, joint machine--AGV repair, makespan, CSCWD
+\end{IEEEkeywords}
+
+\section{Introduction}
+On a modern shop floor, AGVs move jobs between workstations while each operation may still choose among several eligible machines. The resulting \textbf{flexible job shop with AGVs (FJSP--AGV)} couples three decisions: which operation runs next, which machine executes it, and which AGV performs the move under a physical layout. If transport is ignored or replaced by a constant lag, a schedule that looks efficient on a machine Gantt chart can become infeasible or inflated once empty travel, pickup, and delivery are included. From a Computer Supported Cooperative Work in Design (CSCWD) perspective, the problem is one of joint process--logistics planning: a useful method exposes a shared, inspectable schedule---an encoding, a deterministic decoder with an event trace, and reproducible public-instance numbers---rather than a deployed multi-user interface.
+
+Joint machine--vehicle scheduling is already well studied. Berterotti\`ere et al.\ extend the FJSP disjunctive graph to transportation resources and evaluate large neighborhoods in constant time~\cite{b3}. Han et al.\ use a two-layer encoding (machine selection and operation sequence) together with two AGV decoding rules, one per population~\cite{b1}. Jia et al.\ identify a transport-aware critical path and apply variable-neighborhood descent to the operation and machine layers, assigning AGVs by a shortest-idle heuristic~\cite{b12}. Recent exact and hybrid models further treat limited AGV fleets~\cite{b13,b14}. Official solver code for several flagship papers is not public, so cell-level reproduction of published tables is often unverifiable, and published bests are not always accompanied by an independent optimality proof.
+
+This paper therefore does not claim a new problem class, and ``jointly scheduling machines and vehicles'' is not by itself the research gap. We propose a travel-aware joint-repair large neighborhood search (\textbf{TJ-LNS}) on a three-layer chromosome with explicit AGV genes. The official submission method is a frozen six-seed, 110k-evaluation protocol of TJ-LNS (5 Nov.\ 2026; Table~\ref{tab:II}). The main contributions are as follows:
+\begin{enumerate}
+\item \textit{Framework.} A unified travel-aware decoder on a three-layer chromosome $(S,M,A)$ produces an inspectable event timeline, giving process and logistics roles a common, checkable plan.
+\item \textit{Algorithm.} TJ-LNS jointly repairs machine and AGV assignments on a transport-aware critical path, with AGV-wait and empty-travel ruin, under the frozen official protocol. Job-level path reconstruction is a post-protocol intensifier, not part of the official method.
+\item \textit{Results.} Travel-aware CP-SAT certificates show that the seven Layout1 values $70/74/72/59/81/91/82$ are OPTIMAL under our model, thereby certifying previously reported bests. Residuals are reported honestly: Jobset08 table cells stay at $95$; Mk01 remains $165.5$.
+\end{enumerate}
+The remainder of this paper is organized as follows. Section~\ref{sec:rw} reviews related work. Section~\ref{sec:prob} formulates the problem. Section~\ref{sec:method} presents TJ-LNS. Section~\ref{sec:exp} reports experiments. Section~\ref{sec:conc} concludes the paper.
+
+\section{Related Work}
+\label{sec:rw}
+Classical FJSP separates routing from sequencing: Brandimarte's hierarchical tabu search~\cite{b6} is the source of the Mk instances used here with a layout matrix. Bilge and Ulusoy~\cite{b5} formulate simultaneous machine--AGV scheduling in an FMS, with sequence-dependent empty travel, and introduce the jobset/layout family. Those original jobsets are rigid (one machine per operation). Kumar, Janardhana, and Rao~\cite{b10} flexibilized them so that each operation has three alternative machines; the FAST project publishes that family as EXF/EX instances and withholds jobsets 3, 6, and 10 because of reported typographical errors in~\cite{b10}. Homayouni and Fontes~\cite{b11} give a MILP and local search on the same family. Ulusoy, Sivrikaya-\c{S}erifo\u{g}lu, and Bilge~\cite{b7} later apply a GA to the rigid simultaneous problem. Deroussi, Gourgand, and Tchernev~\cite{b8} develop a compact metaheuristic for simultaneous machine--AGV scheduling, and Zhang, Manier, and Manier~\cite{b9} treat flexible shops with transportation via a GA plus tabu search.
+
+Berterotti\`ere et al.~\cite{b3} already place transport resources in an FJSP disjunctive graph, design extended neighborhoods, and evaluate moves in constant time; explicitly modeling vehicles is therefore not a new gap. Yao et al.~\cite{b13} give a tighter MILP for the FJSP with limited AGVs and report new exact results on EX/FJSPT instances. Xin et al.~\cite{b14} hybridize estimation of distribution and ant colony search with a critical-path local search for simultaneous machine--AGV scheduling. Li et al.~\cite{b15} study real-time FJSP--AGV scheduling with multi-agent reinforcement learning; we do not address dynamic disruption in this paper. Closer still, Jia et al.~\cite{b12} propose a critical-path variable-neighborhood descent (IVNDGA) for FJSP--AGV. Their neighborhoods N1--N5 swap, insert, or change the machine of critical operations on the operation-sequence and machine-selection layers; AGVs are assigned in the decoder by a shortest-idle rule rather than as explicit genes. On their Instance~2-1 (EX11, EX21, EX41, EX51, EX71, EX81, EX91), Table~6 reports $70$, $74$, $72$, $59$, $81$, $91$, and $82$---exactly our seven Layout1 CP values. They mark EX81$=91$ as a new best-known and loosely call all 28 Instance~2-1 values ``optimal''; the paper does not present an exact-solver proof of $91$. The MILP of~\cite{b11}, as tabulated in~\cite{b12}, already reports $70$ (EX11) and $59$ (EX51) and returns no solution for EX21, EX41, EX71, EX81, and EX91. Relative to~\cite{b12}, we keep explicit AGV genes, jointly repair machine and vehicle decisions, use job-level path reconstruction only as a post-protocol intensifier, and certify all seven Layout1 numbers as CP-SAT OPTIMAL under the model of Section~\ref{sec:prob}.
+
+Han et al.~\cite{b1} are often summarized as a ``machine-oriented / AGV-oriented'' pair of populations. Their core is a two-layer encoding plus two AGV decoding methods, one per population. We cite~\cite{b1} for the collaboration idea only; no official public solver was located, and we do not claim numerical replication. Open third-party NSGA-II-FJSP-AGVs~\cite{b4} co-optimizes makespan and energy on the same text format; we adopt that format and use the README Jobset01/Layout1 band (\textasciitilde{}73--75) only as a magnitude check. Within CSCWD, Peng et al.\ study integrated hybrid flowshop scheduling and vehicle routing~\cite{b16}, and Lv, Zhang, and Shen study DRL rescheduling under machine breakdowns~\cite{b2}; we cite~\cite{b16} for the conference interest in production--logistics coordination and~\cite{b2} for future disruption work. \textbf{Gap.} A reproducible baseline with explicit AGV genes, a joint machine--vehicle repair, protocol-honest tables, and CP-SAT certificates of previously reported Layout1 bests.
+
+\section{Problem Description}
+\label{sec:prob}
+\subsection{Shop-floor entities}
+An instance comprises jobs $\mathcal{J}=\{1,\ldots,n\}$, each an ordered chain $O_{j,1},\ldots,O_{j,n_j}$; machines $\mathcal{M}=\{1,\ldots,m\}$, with eligible set $\mathcal{M}_{j,k}$ and times $p_{j,k,\mu}>0$; a homogeneous AGV fleet $\mathcal{A}=\{1,\ldots,a\}$ (capacity one job); and a travel matrix $t_{\ell,\ell'}\ge 0$ on locations $\mathcal{L}=\{0,\ldots,L-1\}$. Location 0 is the load/unload \textbf{depot}. Machine $\mu$ is identified with location $\mu$. Jobs and AGVs start at the depot. Travel may be integer (Bilge--Ulusoy layouts~\cite{b5}) or real-valued (the Brandimarte layout used with Mk01~\cite{b6}). Fig.~\ref{fig:concept} sketches the essential elements, constraints, and makespan objective.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize\sffamily,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  box/.style={draw, thick, minimum width=0.70cm, minimum height=0.44cm, inner sep=1pt, align=center},
+  dep/.style={draw, thick, rounded corners=1pt, minimum width=0.78cm, minimum height=0.44cm, inner sep=1pt, align=center},
+  agv/.style={draw, thick, circle, inner sep=1.0pt, font=\scriptsize\sffamily},
+]
+% shop floor (left)
+\draw[thick] (0,0) rectangle (4.15,2.35);
+\node[dep] at (0.62,0.38) {depot};
+\node[box] at (0.62,1.95) {$M_1$};
+\node[box] at (3.50,1.95) {$M_2$};
+\node[box] at (0.62,1.15) {$M_3$};
+\node[box] at (3.50,1.15) {$M_4$};
+\node[agv] (A1) at (1.80,1.70) {1};
+\node[agv, fill=gray!15] (A2) at (2.20,0.62) {2};
+\draw[->, thick] (A1) -- (2.55,1.95);
+\draw[->, thick, densely dashed] (A2) -- (2.85,0.95);
+% annotations (right), kept inside ~column width
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,2.10) {flexible machines $M_\mu$};
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,1.68) {AGV 1: loaded};
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,1.32) {AGV 2: empty};
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,0.92) {infinite I/O buffers};
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,0.52) {no forced return};
+\node[anchor=west, align=left, font=\scriptsize\sffamily] at (4.30,0.12) {$\min\,C_{\max}$};
+% job chain under the floor, short
+\node[font=\scriptsize\sffamily] at (4.0,-0.38) {job $j$: $O_{j,1}\xrightarrow{\mathrm{t}}O_{j,2}\xrightarrow{\mathrm{t}}\cdots\to O_{j,n_j}$};
+\end{tikzpicture}
+\caption{Concept sketch of FJSP--AGV (schematic, not to scale). Each job is a precedence chain; each operation selects an eligible machine; an AGV performs empty travel to the pickup and loaded travel to the delivery unless the job already sits at the chosen machine. The objective is to minimize the makespan $C_{\max}$.}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Assumptions, decisions, and decoder scope}
+We assume zero loading and unloading times; infinite input/output buffers and no machine blocking (a delivered job may wait for the machine, and a finished job may wait for an AGV); identical loaded and empty speeds taken from the matrix; no traffic congestion or battery limits; and \textbf{no return to the depot} after a job's last operation (the job stays at its last machine; the AGV stays at its last delivery until its next assignment). Empty travel occurs when a transport is decoded, from the AGV's current location to the pickup location---on-demand, not as an independent anticipatory tour.
+
+A feasible schedule assigns each operation a machine, a place in each resource's order, and, when a move is required, an AGV and a transport start. No two operations overlap on one machine; an AGV performs at most one empty or loaded move at a time; if the job already sits at the assigned machine, transport is omitted. The heuristic decoder of Section~\mbox{IV-B} uses \textbf{one common sequence} $S$ for both the machine insertion order and the AGV transport order. In a buffered shop, a schedule that delivers $A$ then $B$ but processes $B$ then $A$ on a machine may be feasible for the problem yet unrepresentable by that decoder. We search the common-sequence subset; we do not claim completeness of the heuristic space.
+
+\subsection{Objective}
+Let $C_j$ be the completion time of job $j$'s last operation. We minimize $C_{\max}=\max_{j\in\mathcal{J}} C_j$. Energy and empty-travel aggregates in~\cite{b4} are not optimized.
+
+\section{The Proposed TJ-LNS}
+\label{sec:method}
+The official submission method is \textbf{TJ-LNS}: a travel-aware joint-repair large neighborhood search on one decoder, recorded as the frozen 5 Nov.\ 2026 six-seed / 110k protocol (LNS v3 in our implementation notes). Table~\ref{tab:I} reports a single-population GA warmstart only. Later dual-population, LNS v4.1, corridor, and path-map runs are post-protocol intensifiers and do not rewrite Table~\ref{tab:II}. Algorithm~\ref{alg:tjlns} summarizes the official protocol.
+
+\subsection{Three-layer chromosome}
+A candidate is $(S,M,A)$: an operation sequence $S=(s_1,\ldots,s_N)$ (job-based order, $N=\sum_j n_j$); a machine assignment $M=(m_1,\ldots,m_N)$ indexed by a \textbf{fixed} operation ID (input job order, precedence order); and an AGV assignment $A=(a_1,\ldots,a_N)$ indexed by \textbf{sequence position}. After insert, swap, or POX on $S$, $A$ stays with the position, so the gene at index $i$ applies to whichever operation now occupies that slot; $M$ does not move, because it is tied to the operation ID. Uniform crossover acts separately on $M$ and on $A$.
+
+\subsection{Travel-aware decoder}
+Decoding is deterministic. Jobs and AGVs begin at location 0. For each sequence position $i$ with job $s_i=j$: select the next pending operation of $j$ and its machine $\mu$; if the job is already at $\mu$, skip transport; otherwise AGV $\alpha=A_i$ empty-travels to the job, picks up at $\max(F^{\mathrm{AGV}}+\tau^{\mathrm{empty}}, R^{\mathrm{job}})$, and loaded-travels in time \mbox{$\tau^{\mathrm{load}}$}; processing starts at the max of job ready time, machine free time, and delivery, and lasts $p_{j,k,\mu}$. The decoder returns $C_{\max}$ and an event trace, then checks job precedence. Unit tests check processing times, non-negative travel, and $C_{\max}$ against the processing-only bound. We do not claim a standalone schedule auditor independent of this decoder.
+
+\subsection{Genetic algorithm baseline}
+Table~\ref{tab:I} uses a single-population generational GA on $C_{\max}$ only. Initialization is a shuffle of the job multiset with uniform eligible machines and AGVs; selection is a binary tournament; crossover is POX on $S$ and UX on $M$ and $A$; mutation is insert on $S$ and a resample of one machine gene and one AGV gene; the best individual is retained. A later dual-population hybrid (Section~\mbox{IV-E}) is not part of Tables~\ref{tab:I}--\ref{tab:II} and is not a numerical reproduction of~\cite{b1}.
+
+\subsection{Official TJ-LNS: joint repair and frozen protocol}
+From a decoded event trace we recover a makespan-critical set by walk-back along job precedence, machine contention, and transport bindings. With bias toward critical operations (default $0.9$), we remove a fraction of operations (default $0.35$), clearing their machine and AGV genes, and jointly rescore eligible machine--AGV pairs by earliest completion under the same decoder. This \textbf{joint repair}---not machine-only, then AGV-only---is the core neighborhood of TJ-LNS. If single-op reinsertion yields no strict gain, we try two-critical-op reinsertion and pairwise exchange.
+
+The official protocol first applies a GA warmstart (counted in the budget: Bilge $10$k evaluations; Mk01 $15$k) and an LNS prefix with simulated annealing ($T_0=6$, cooling $0.998$) and additional destroy modes (job consolidation, block-slack, and random/large ruin) up to $40$k evaluations on Bilge jobsets and $45$k on Mk01. TJ-LNS then runs an adaptive elite-pool hybrid: an elite pool (size 10) seeded by that prefix incumbent, AGV-wait and empty-travel ruin, job consolidation, block-slack, and random destroy, with a destroy radius that grows under stagnation. Machine repair remains travel-aware. The official budget is $110$k evaluations on Bilge jobsets and $130$k on Mk01. Because the official method inherits the prefix incumbent and uses $2.75\times$ (about $2.89\times$ on Mk01) that prefix budget, Table~\ref{tab:II} cannot isolate new operators from extra search and elitism. In that table only Jobset01 and Jobset09 improve in \textit{best}; the other six \textit{best} cells are unchanged, and mean gains are about $0$--$2.75\%$.
+
+\textbf{Protocol freeze.} Table~\ref{tab:II} is the 5 Nov.\ 2026 snapshot of this source. Later defaults, especially empty-travel ruin, drifted; a current-default re-run would change some frozen cells (Jobset09 best $82$ to $83$). We keep Table~\ref{tab:II} frozen so that the method text and the main table correspond to one recorded protocol. Table~\ref{tab:IV} states, for each reported column, the algorithm, seeds, budget, and whether the run continues from a previous elite or starts from the seed identifier alone.
+
+\begin{algorithm}[!t]
+\caption{Official TJ-LNS protocol}
+\label{alg:tjlns}
+{\scriptsize
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} instance, seed, budget $B$ ($110$k Bilge / $130$k Mk01)
+\STATE Generate a GA elite (warmstart counted in $B$)
+\STATE Run an SA LNS prefix from that elite; keep the incumbent
+\STATE Seed an elite pool of size $10$ with the prefix incumbent
+\WHILE{evaluations $< B$}
+\STATE Select a parent from the elite pool
+\STATE Destroy a fraction of operations (critical-path bias; AGV-wait / empty-travel / consolidation / slack / random), growing the radius under stagnation
+\STATE Jointly repair cleared machine and AGV genes by earliest completion under the travel-aware decoder
+\STATE Accept by improvement or SA; update the elite pool
+\ENDWHILE
+\STATE \textbf{return} the best chromosome and $C_{\max}$
+\end{algorithmic}
+}
+\end{algorithm}
+
+\subsection{Post-protocol intensifiers}
+Independently of the Table~\ref{tab:I} GA, a light dual-population hybrid on the same decoder evolves two populations with heavier routing mutation versus heavier vehicle mutation (not the two AGV decoders of~\cite{b1}). On Jobset01, a larger-budget campaign on the six protocol \textit{seed identifiers} reaches Exact $70$ on all six. These runs document extra effort; they do not replace Table~\ref{tab:II}.
+
+LNS v4.1 is a $30$k-eval sticky $0/1$-break polish on the same six seed identifiers, without an Exact oracle. It is \textbf{not} a keep-best continuation of the frozen Table~\ref{tab:II} elites: on Jobset09 those six runs stay at $83$ and would not have been allowed to retreat from a kept $82$ incumbent. The reported v4.1 30k mean on Jobset07 is \textbf{81.83}; a later residual sequence-jump reaches Exact-hit \textbf{5/6} and mean \textbf{81.17} and does not replace $81.83$.
+
+\textbf{Joint-path corridor and path-map GRASP} reconstruct one or more jobs' complete machine paths. They are post-protocol intensifiers, not part of official TJ-LNS, and we do not claim a uniform re-run of Table~\ref{tab:II} with them included. The Jobset08 Exact \textbf{91} appears on \textbf{1 of 103} polished path maps near a verified makespan-93 elite (not the Table~\ref{tab:II} elite of $95$, and not a CP chromosome). That is a candidate-map hit rate, not a success rate over 103 independent algorithm runs. Later attempts from the protocol $95$ elite have not recovered $93$ or $91$; $91$ is not entered in Table~\ref{tab:II} or Table~\ref{tab:III}. Path-map GRASP/ILS hits Jobset09 Exact \textbf{82} on \textbf{24/24} seeds (mean $82$).
+
+\subsection{Travel-aware Exact CP-SAT}
+For Bilge Layout1 we free-minimize a CP-SAT model whose intended semantics match the decoder: optional machine intervals with no-overlap; job precedence plus loaded travel (or a skip when consecutive operations share a machine); AGV sequences with empty travel from the previous drop-off; depot start; and no forced return after the last operation. Times are scaled to integers. A solver status of OPTIMAL is optimal for this input model. Correspondence to the problem of Section~\ref{sec:prob} is by construction, not by a separate formal proof. Even if the heuristic decoder is incomplete, a feasible schedule whose objective equals a valid lower bound of the full problem is certified. The decoder emits an event trace used to extract and re-decode CP solutions; we report OPTIMAL only when the solver proves the bound.
+
+\section{Experimental Studies}
+\label{sec:exp}
+\subsection{Instances and protocol}
+Our jobset files come from the third-party NSGA-II text format~\cite{b4}. We checked them, cell by cell, against the FAST project's published Kumar tables (jobsets 1, 2, 4, 5, 7, 8, 9 and Bilge Layouts 1--4; \url{https://fastmanufacturingproject.wordpress.com/2019/04/11/fjspt-instances/}): optional-machine sets, processing times, and travel matrices match, and both sources use two AGVs. Jia et al.~\cite{b12} state the same buffer assumption (room to wait at machines) and a two-AGV fleet; we did not obtain their raw solver input files, but the published EX dimensions, option sets, layouts, and seven Layout1 values agree with ours. The chain is Bilge--Ulusoy 1995 (rigid JSPT) $\rightarrow$ Kumar et al.\ 2011 (three alternatives per operation; FAST and subsequent FJSP-T work treat those alternatives as independent, not as a forced choice of one complete route) $\rightarrow$ the NSGA-II files we run. Jobsets 03, 06, and 10 are omitted because FAST/Kumar report typographical errors, not because a file was arbitrarily missing. Brandimarte Mk01 uses the accompanying layout from the same repository; we do not identify it with the MKT01 travel data of~\cite{b11,b12}. A Jobset01 Layout1--4 sensitivity under the official TJ-LNS budget reports bests \textbf{70 / 57 / 62 / 78}.
+
+Protocol settings unless a caption says otherwise: seed 42; Bilge pop 50 / 80 generations; Mk01 pop 60 / 100 generations; crossover/mutation 0.9/0.2. We also report the best of 20 random chromosomes on the same seed stream and a processing-only bound $\max_j\sum_k\min_{\mu}p_{j,k,\mu}$. Search effort is counted in decoder evaluations; wall-clock times are omitted from the comparison tables (initialization, multi-start, path enumeration, and bound computations are not in those evaluation counts).
+
+\subsection{Results}
+Table~\ref{tab:I} lists seeded GA makespans. On every Bilge instance, the GA improves over the random-20 reference (e.g., Jobset01: $106$ $\rightarrow$ $76$). That comparison is a basic sanity check, not an equal-budget argument. Jobset01 under the Table~\ref{tab:I} budget is \textbf{76}, close to a smoke value \textbf{74} and to the third-party band (\textasciitilde{}73--75). Mk01 reaches \textbf{187} versus random-20 best \textbf{354} under a short budget.
+
+\begin{table}[!t]
+\caption{GA makespan baselines (seed 42). Smoke Jobset01 $C_{\max}=74$ under pop=40, gen=60 (same seed).}
+\label{tab:I}
+\centering
+{\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Instance & J/M/AGV/ops & Proc.\ LB & Rand-20 & GA $C_{\max}$ \\
+\hline
+Jobset01+Layout1 & 5/4/2/13 & 43 & 106 & \textbf{76} \\
+Jobset02+Layout1 & 6/4/2/15 & 34 & 126 & \textbf{80} \\
+Jobset04+Layout1 & 5/4/2/19 & 38 & 131 & \textbf{80} \\
+Jobset05+Layout1 & 5/4/2/13 & 36 & 101 & \textbf{61} \\
+Jobset07+Layout1 & 8/4/2/19 & 35 & 137 & \textbf{90} \\
+Jobset08+Layout1 & 6/4/2/20 & 47 & 149 & \textbf{95} \\
+Jobset09+Layout1 & 5/4/2/17 & 50 & 151 & \textbf{87} \\
+Mk01+Layout & 10/6/2/55 & 22 & 354 & \textbf{187} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\textbf{LNS prefix and official TJ-LNS.} With GA warmstart, the first LNS stage strictly improves Jobset04 \textbf{80$\rightarrow$73}, Jobset07 \textbf{90$\rightarrow$89}, and Mk01 \textbf{187$\rightarrow$180}; Jobset01 smoke stays \textbf{74}. A cold start reaches Jobset07 \textbf{87}. Across six seeds, that stage strictly improves 23/48 runs versus the GA; the SA prefix improves 23/48 versus the first stage (Jobset04 best $72$; Mk01 $165.5$). Official TJ-LNS versus that prefix: 15/48 strict improves, with the budget confound noted above; Jobset01 best \textbf{70}; Jobset09 best \textbf{82}. A Jobset01 seed-42 flag ablation of the official-era search reaches \textbf{70} in the full setting, 71 without AGV-wait ruin or the elite pool, and 70 without adaptive destroy---an illustration on one instance and seed, not a cross-instance proof of module credit.
+
+\begin{table}[!t]
+\caption{Frozen six-seed/110k official TJ-LNS protocol vs the SA LNS prefix (seeds $\{1,2,3,4,5,42\}$).}
+\label{tab:II}
+\centering
+{\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Instance & v2 best & v2 mean & v3 best & v3 mean & mean $\Delta$ \\
+\hline
+Jobset01+Layout1 & 74 & 74.17 & \textbf{70} & 73.33 & $-$0.83 \\
+Jobset02+Layout1 & 74 & 75.67 & 74 & 75.67 & 0 \\
+Jobset04+Layout1 & 72 & 73.50 & \textbf{72} & 72.83 & $-$0.67 \\
+Jobset05+Layout1 & 61 & 63.00 & \textbf{61} & 61.67 & $-$1.33 \\
+Jobset07+Layout1 & 82 & 85.33 & \textbf{82} & 84.50 & $-$0.83 \\
+Jobset08+Layout1 & 95 & 103.17 & 95 & 100.33 & $-$2.83 \\
+Jobset09+Layout1 & 85 & 86.50 & \textbf{82} & 85.00 & $-$1.50 \\
+Mk01+Layout & 165.5 & 178.75 & 165.5 & 178.75 & 0 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+CP-SAT proves all seven Layout1 jobsets OPTIMAL at 70, 74, 72, 59, 81, 91, and 82 (Table~\ref{tab:V}). Under official TJ-LNS, four of the seven Table~\ref{tab:II} bests already match those values (Jobset05 stays 61; Jobset07 stays 82; Jobset08 stays 95). Table~\ref{tab:III} later-best records post-protocol closes already in the text (Jobset05 59; Jobset07 81) and keeps Jobset08 at 95. Soft multi-seed checks hit Exact on six certified jobsets (Jobset01 7/12, Jobset02 8/12, Jobset04 11/12, Jobset05 6/24, Jobset07 14/48 under the later 81-hit campaign, Jobset09 24/24 path-map GRASP). LNS v4.1 hits Exact 6/6 on Jobsets 01/02/04/05 at 30k evaluations on the six seed identifiers.
+
+\textbf{Third-party NSGA-II.} We re-ran~\cite{b4} at its Quick Start budget (seed 42, \mbox{\texttt{max\_fe}}=10000, pop=100), taking min Pareto makespan. This is not an equal-budget, equal-objective, or equal-seed comparison (NSGA also optimizes energy) and is not Han official~\cite{b1}. A later six-seed pass at the same \mbox{\texttt{max\_fe}} yields bests 70/74/72/60/83/96/85. Table~\ref{tab:III} keeps the seed-42 snapshot. Mk01 is not comparable (Limitations). Fig.~\ref{fig:compare} plots GA, official TJ-LNS, later-best, and CP-SAT values from Tables~\ref{tab:I}--\ref{tab:III} and~\ref{tab:V}.
+
+\begin{table}[!t]
+\caption{Bilge makespan vs third-party NSGA-II (seed 42 for GA and NSGA). \textbf{LNS3 prot.} is the frozen Table~\ref{tab:II} six-seed/110k official TJ-LNS best. \textbf{Later best} records post-protocol closes (Jobset05 Exact 59; Jobset07 Exact 81; Jobset08 stays 95; rare Exact 91 is not entered). Six-seed NSGA bests at the same \mbox{\texttt{max\_fe}}: 70/74/72/60/83/96/85. Mk01 omitted (non-comparable).}
+\label{tab:III}
+\centering
+{\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Instance & GA seed42 & LNS3 prot. & Later best & NSGA-II $C_{\max}$ \\
+\hline
+Jobset01+Layout1 & 76 & \textbf{70} & \textbf{70} & 74 \\
+Jobset02+Layout1 & 80 & \textbf{74} & \textbf{74} & 81 \\
+Jobset04+Layout1 & 80 & \textbf{72} & \textbf{72} & \textbf{72} \\
+Jobset05+Layout1 & 61 & 61 & \textbf{59} & 67 \\
+Jobset07+Layout1 & 90 & 82 & \textbf{81} & 92 \\
+Jobset08+Layout1 & 95 & \textbf{95} & \textbf{95} & 110 \\
+Jobset09+Layout1 & 87 & \textbf{82} & \textbf{82} & 87 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.98\columnwidth,
+  height=3.35cm,
+  ybar,
+  bar width=2.6pt,
+  ymin=50, ymax=120,
+  ylabel={$C_{\max}$},
+  ylabel style={font=\scriptsize},
+  xtick=data,
+  xticklabels={J01,J02,J04,J05,J07,J08,J09},
+  tick label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none, /tikz/every even column/.append style={column sep=4pt}},
+  legend cell align=left,
+  enlarge x limits=0.08,
+  ymajorgrids=true,
+  grid style={gray!25, very thin},
+  axis lines=left,
+  clip=false,
+]
+\addplot[fill=black!15, draw=black] coordinates {(1,76) (2,80) (3,80) (4,61) (5,90) (6,95) (7,87)};
+\addplot[fill=black!55, draw=black] coordinates {(1,70) (2,74) (3,72) (4,61) (5,82) (6,95) (7,82)};
+\addplot[pattern=north east lines, pattern color=black, draw=black] coordinates {(1,70) (2,74) (3,72) (4,59) (5,81) (6,95) (7,82)};
+\addplot[fill=white, draw=black, thick] coordinates {(1,70) (2,74) (3,72) (4,59) (5,81) (6,91) (7,82)};
+\legend{GA, TJ-LNS, Later, CP-SAT}
+\end{axis}
+\end{tikzpicture}
+\caption{Makespans on seven Layout1 jobsets, using only values already reported in Tables~\ref{tab:I}--\ref{tab:III} and~\ref{tab:V}. Official TJ-LNS is the frozen six-seed/110k best. Later best does not include Jobset08 Exact $91$ (shown only in the CP-SAT series). The NSGA-II seed-42 snapshot is tabulated in Table~\ref{tab:III} and is not a same-budget comparison.}
+\label{fig:compare}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Which algorithm produced each reported column. ``Seed IDs'' means the same six identifiers $\{1,2,3,4,5,42\}$, not necessarily a keep-best continuation of the Table~\ref{tab:II} elites.}
+\label{tab:IV}
+\centering
+{\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.42\columnwidth}@{}}
+\hline
+Output & Method & Start and budget \\
+\hline
+Table~\ref{tab:I} & GA, seed 42 & pop/gen as captioned \\
+Table~\ref{tab:II}; III LNS3 & official TJ-LNS, six seed IDs, frozen 5 Nov.\ 2026 & 110k (Mk01 130k) \\
+Table~\ref{tab:III} later & post-protocol closes; 91 not entered & various \\
+Table~\ref{tab:III} NSGA & third-party NSGA-II~\cite{b4}, seed 42 & \mbox{\texttt{max\_fe}}=10k; energy co-optimized \\
+v4.1 30k mean & later polish, not keep-best (J09 stays 83) & 30k, six seed IDs \\
+J08 91; J09 24/24 & corridor 1/103 maps from a 93 elite; path-map GRASP & post-protocol \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[!t]
+\caption{Travel-aware CP-SAT on Bilge Layout1 (OR-Tools). UB equals the certified $C_{\max}$. Times are free-minimize wall-clock: Jobsets 01/02/04/05/08/09 from the 5 Nov.\ 2026 v1 batch (180\,s cap); Jobset07 from the later prove-v5 free-minimize (OPTIMAL 81 in 2662\,s).}
+\label{tab:V}
+\centering
+{\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrlr@{}}
+\hline
+Instance & UB & LB & Status & wall (s) \\
+\hline
+Jobset01+Layout1 & 70 & 70 & OPTIMAL & 0.93 \\
+Jobset02+Layout1 & 74 & 74 & OPTIMAL & 7.75 \\
+Jobset04+Layout1 & 72 & 72 & OPTIMAL & 6.76 \\
+Jobset05+Layout1 & 59 & 59 & OPTIMAL & 1.70 \\
+Jobset07+Layout1 & 81 & 81 & OPTIMAL & 2662 \\
+Jobset08+Layout1 & 91 & 91 & OPTIMAL & 29.58 \\
+Jobset09+Layout1 & 82 & 82 & OPTIMAL & 2.25 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\subsection{Discussion}
+Travel-aware decoding is not cosmetic: Jobset01's processing-only LB ($43$) sits well below the realized GA $C_{\max}$ ($76$), and Layout1--4 bests ($70/57/62/78$) move with the travel matrix alone. That gap also includes machine contention, bound tightness, and heuristic error; it is not a controlled on/off transport experiment. Tables~\ref{tab:I}--\ref{tab:III} are a protocol contract: Table~\ref{tab:II} is frozen official TJ-LNS; Table~\ref{tab:III} separates later closes; Jobset08 Exact 91 is not tabled; the reported v4.1 Jobset07 mean 81.83 is not replaced by the residual 81.17 / Exact-hit 5/6.
+
+\subsection{Limitations and threats to validity}
+(1)~\textbf{Coverage:} the seven jobsets are small (5--8 jobs, 4 machines, 2 AGVs, 13--20 operations); Mk01 (55 operations) remains open. No new large-instance campaign is reported here. (2)~\textbf{Statistics:} six seeds under the Table~\ref{tab:II} single-start 110k budget; we lack same-budget prefix/official slices and cross-instance ablations of joint repair. (3)~\textbf{External comparison:} NSGA-II~\cite{b4} differs in operators, objectives, and evaluation count. \textbf{Mk01 non-comparable:} their layout parser splits float tokens (e.g., 5.5) via \texttt{[0-9]+}. (4)~\textbf{Official~\cite{b1}:} no public solver; our later hybrid is independent. (5)~\textbf{Decoder:} common-sequence restriction and the assumptions of Section~\ref{sec:prob}; not a full fleet simulator. (6)~\textbf{Bounds and residuals:} 7/7 Layout1 OPTIMAL. Jobset08 Exact 91 remains rare (1/103 maps). Mk01 stays at 165.5. The 93.25 figure is a \textbf{valid lower bound}: the sum of each job's minimum consistent loaded-travel path (depot to first machine and between successive operations, 186.5 in total) divided by two AGVs. The absolute gap is $165.5-93.25=72.25$; the relative gap versus that bound is $72.25/93.25\approx 77.5\%$. Joint CP-SAT search has only reached LB 70 (Phase A, FEASIBLE incumbent 211) and LB 71 (Phase B, UNKNOWN)---weaker solver bounds that have not yet caught up with the packing argument. (7)~\textbf{Deroussi--Norre+Layout8 (supplementary):} Exact 2/10 OPTIMAL (fjsp5=275, fjsp3=321); the 2010 instance-origin paper is uncited (no verified official DOI or PDF;~\cite{b8} is the 2008 paper).
+
+\section{Conclusion}
+\label{sec:conc}
+This paper proposed TJ-LNS, a travel-aware joint-repair large neighborhood search for makespan-oriented FJSP--AGV scheduling in support of shop-floor configuration and joint process--logistics planning. A three-layer encoding with explicit AGV genes and a deterministic decoder provide an inspectable event trace. The official frozen TJ-LNS protocol jointly repairs machine and vehicle decisions on a transport-aware critical path. Travel-aware CP-SAT certifies 7/7 Layout1 optima, matching previously reported bests and proving them under our model. Path reconstruction remains a post-protocol intensifier. Jobset08 table cells stay at 95; Exact 91 is a rare 1/103 map close. Mk01 remains 165.5 (absolute gap 72.25 versus the loaded-travel work bound 93.25). Supplementary Deroussi Exact is 2/10 OPTIMAL only. Source code, the decoder, TJ-LNS, and the instance files we ran are available at \url{https://github.com/SmartOptimization/fjsp-agv-cscwd}.
+
+Inspectable here means an event trace, a precedence check, and a reproducible protocol, not a multi-user editor. \textbf{Future work:} same-budget operator ablations of joint repair versus machine-only or AGV-only neighborhoods; stronger Mk01 dual bounds and a float-correct shared-decoder compare; a more stable route to Jobset08's rare 91; and disruption-aware rescheduling motivated by~\cite{b2}.
+
+\begin{thebibliography}{00}
+\bibitem{b1} X. Han, W. Cheng, L. Meng, B. Zhang, K. Gao, C. Zhang, and P. Duan, ``A dual population collaborative genetic algorithm for solving flexible job shop scheduling problem with AGV,'' \textit{Swarm Evol.\ Comput.}, vol. 86, Art. no. 101538, Apr. 2024, doi: \href{https://doi.org/10.1016/j.swevo.2024.101538}{10.1016/j.swevo.2024.101538}.
+\bibitem{b2} L. Lv, C. Zhang, and W. Shen, ``A deep reinforcement learning-based rescheduling method for flexible job shops under machine breakdowns,'' in \textit{Proc. IEEE 27th Int. Conf. Comput. Supported Cooperative Work Des. (CSCWD)}, Tianjin, China, May 2024, pp. 1734--1739, doi: \href{https://doi.org/10.1109/cscwd61410.2024.10580807}{10.1109/cscwd61410.2024.10580807}.
+\bibitem{b3} L. Berterotti\`ere, S. Dauz\`ere-P\'er\`es, and C. Yugma, ``Flexible job-shop scheduling with transportation resources,'' \textit{Eur.\ J.\ Oper.\ Res.}, vol. 312, no. 3, pp. 890--909, Feb. 2024, doi: \href{https://doi.org/10.1016/j.ejor.2023.07.036}{10.1016/j.ejor.2023.07.036}.
+\bibitem{b4} NSGA-II-FJSP-AGVs (third-party). [Online]. Available: https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs.
+\bibitem{b5} \"{U}. Bilge and G. Ulusoy, ``A time window approach to simultaneous scheduling of machines and material handling system in an FMS,'' \textit{Oper.\ Res.}, vol. 43, no. 6, pp. 1058--1070, Dec. 1995, doi: \href{https://doi.org/10.1287/opre.43.6.1058}{10.1287/opre.43.6.1058}.
+\bibitem{b6} P. Brandimarte, ``Routing and scheduling in a flexible job shop by tabu search,'' \textit{Ann.\ Oper.\ Res.}, vol. 41, no. 3, pp. 157--183, Sept. 1993, doi: \href{https://doi.org/10.1007/BF02023073}{10.1007/BF02023073}.
+\bibitem{b7} G. Ulusoy, F. Sivrikaya-\c{S}erifo\u{g}lu, and \"{U}. Bilge, ``A genetic algorithm approach to the simultaneous scheduling of machines and automated guided vehicles,'' \textit{Comput.\ Oper.\ Res.}, vol. 24, no. 4, pp. 335--351, Apr. 1997, doi: \href{https://doi.org/10.1016/S0305-0548(96)00061-5}{10.1016/S0305-0548(96)00061-5}.
+\bibitem{b8} L. Deroussi, M. Gourgand, and N. Tchernev, ``A simple metaheuristic approach to the simultaneous scheduling of machines and automated guided vehicles,'' \textit{Int.\ J.\ Prod.\ Res.}, vol. 46, no. 8, pp. 2143--2164, Apr. 2008, doi: \href{https://doi.org/10.1080/00207540600818286}{10.1080/00207540600818286}.
+\bibitem{b9} Q. Zhang, H. Manier, and M.-A. Manier, ``A genetic algorithm with tabu search procedure for flexible job shop scheduling with transportation constraints and bounded processing times,'' \textit{Comput.\ Oper.\ Res.}, vol. 39, no. 7, pp. 1713--1723, July 2012, doi: \href{https://doi.org/10.1016/j.cor.2011.10.007}{10.1016/j.cor.2011.10.007}.
+\bibitem{b10} M.\ V.\ Satish Kumar, R. Janardhana, and C.\ S.\ P. Rao, ``Simultaneous scheduling of machines and vehicles in an FMS environment with alternative routing,'' \textit{Int.\ J.\ Adv.\ Manuf.\ Technol.}, vol. 53, nos. 1--4, pp. 339--351, 2011, doi: \href{https://doi.org/10.1007/s00170-010-2820-2}{10.1007/s00170-010-2820-2}.
+\bibitem{b11} S.\ M. Homayouni and D.\ B.\ M.\ M. Fontes, ``Production and transport scheduling in flexible job shop manufacturing systems,'' \textit{J.\ Glob.\ Optim.}, vol. 79, no. 2, pp. 463--502, Feb. 2021, doi: \href{https://doi.org/10.1007/s10898-021-00992-6}{10.1007/s10898-021-00992-6}.
+\bibitem{b12} H. Jia, Y. Chen, Q. Tian, D. Pan, and Y. Yang, ``Critical-path-based variable neighborhood descent for the joint scheduling of FJSP and AGVs,'' \textit{Mathematics}, vol. 13, no. 23, Art. no. 3883, Dec. 2025, doi: \href{https://doi.org/10.3390/math13233883}{10.3390/math13233883}.
+\bibitem{b13} Y. Yao, Q. Liu, L. Fu, X. Li, Y. Yu, L. Gao, and W. Zhou, ``A novel mathematical model for the flexible job-shop scheduling problem with limited automated guided vehicles,'' \textit{IEEE Trans.\ Autom.\ Sci.\ Eng.}, vol. 22, pp. 7449--7462, 2025, doi: \href{https://doi.org/10.1109/TASE.2024.3356255}{10.1109/TASE.2024.3356255}.
+\bibitem{b14} B. Xin, S. Lu, Q. Wang, F. Deng, X. Shi, J. Cheng, and Y. Kang, ``Simultaneous scheduling of processing machines and automated guided vehicles via a multi-view modeling-based hybrid algorithm,'' \textit{IEEE Trans.\ Autom.\ Sci.\ Eng.}, vol. 21, no. 3, pp. 4753--4767, July 2024, doi: \href{https://doi.org/10.1109/TASE.2023.3301656}{10.1109/TASE.2023.3301656}.
+\bibitem{b15} Y. Li, Q. Wang, X. Li, L. Gao, L. Fu, Y. Yu, and W. Zhou, ``Real-time scheduling for flexible job shop with AGVs using multiagent reinforcement learning and efficient action decoding,'' \textit{IEEE Trans.\ Syst.,\ Man,\ Cybern.,\ Syst.}, vol. 55, no. 3, pp. 2120--2132, Mar. 2025, doi: \href{https://doi.org/10.1109/TSMC.2024.3520381}{10.1109/TSMC.2024.3520381}.
+\bibitem{b16} K. Peng, C. Zhang, W. Shen, and X. Deng, ``A hybrid fireworks algorithm for integrated hybrid flowshop scheduling with sequence-dependent setup times and vehicle routing problems considering customer priority,'' in \textit{Proc. IEEE 28th Int. Conf. Comput. Supported Cooperative Work Des. (CSCWD)}, Compiegne, France, May 2025, pp. 1319--1325, doi: \href{https://doi.org/10.1109/CSCWD64889.2025.11033626}{10.1109/CSCWD64889.2025.11033626}.
+\end{thebibliography}
+
+\end{document}

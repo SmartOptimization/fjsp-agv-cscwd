@@ -15,7 +15,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .critical import critical_operations
-from .decoder import Chromosome, decode
+from .decoder import Chromosome, decode, use_agv_mode
 from .ga_v0 import random_chromosome
 from .instance import FJSPAGVInstance
 from .lns_v0 import LNSResult
@@ -70,14 +70,18 @@ class LNS3Config:
     n_restarts: int = 0
     restart_stagnate: int = 55
     restart_budget_frac: float = 0.22  # fraction of remaining budget per restart inject
+    # P1 variants (defaults preserve the official v2/P0 behaviour)
+    agv_mode: str = "position"  # position | operation | dynamic
+    use_job_route: bool = False
+    job_route_prob: float = 0.30
 
 
-def _eval_sched(inst, chrom):
-    return decode(inst, chrom, validate=False)
+def _eval_sched(inst, chrom, agv_mode: str = "position"):
+    return decode(inst, chrom, validate=False, agv_mode=agv_mode)
 
 
-def _agv_wait_destroy(inst, chrom, rng, k: int) -> set[int]:
-    sched = _eval_sched(inst, chrom)
+def _agv_wait_destroy(inst, chrom, rng, k: int, agv_mode: str = "position") -> set[int]:
+    sched = _eval_sched(inst, chrom, agv_mode)
     scores = []
     crit = set(sched.critical_globals)
     for e in sched.events:
@@ -103,9 +107,9 @@ def _agv_wait_destroy(inst, chrom, rng, k: int) -> set[int]:
     return destroyed
 
 
-def _empty_travel_destroy(inst, chrom, rng, k: int) -> set[int]:
+def _empty_travel_destroy(inst, chrom, rng, k: int, agv_mode: str = "position") -> set[int]:
     """Ruin ops with largest empty-travel / transport wait on (near-)critical path."""
-    sched = _eval_sched(inst, chrom)
+    sched = _eval_sched(inst, chrom, agv_mode)
     crit = set(sched.critical_globals)
     scores = []
     for e in sched.events:
@@ -375,6 +379,11 @@ def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool =
 
 def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSResult:
     cfg = config or LNS3Config()
+    with use_agv_mode(cfg.agv_mode):
+        return _run_lns_v3_body(inst, cfg)
+
+
+def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
     rng = random.Random(cfg.seed)
     jg = _job_globals(inst)
     restarts_left = int(cfg.n_restarts)
@@ -451,6 +460,29 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
             parent_c, parent = pool[0]
         else:
             parent_c, parent = pool[rng.randrange(min(len(pool), max(2, pool_cap // 2)))]
+
+        if cfg.use_job_route and left > 40 and rng.random() < cfg.job_route_prob:
+            from .fair_search import _Budget, _job_route_search
+
+            cap = min(left - 10, 400)
+            bud = _Budget(cap, agv_mode=cfg.agv_mode)
+            routed = _job_route_search(inst, parent, rng, bud)
+            evaluations += bud.used
+            left = cfg.max_evaluations - evaluations
+            if routed is not None and left > 0:
+                sc_r = decode(inst, routed, validate=False, agv_mode=cfg.agv_mode).cmax
+                evaluations += 1
+                left = cfg.max_evaluations - evaluations
+                if sc_r + 1e-12 < parent_c:
+                    parent, parent_c = routed, sc_r
+                if sc_r + 1e-12 < best_c:
+                    best, best_c = routed, sc_r
+                    history.append(best_c)
+                    stagnate = 0
+                    destroy_frac = cfg.destroy_frac0
+                    pool.append((sc_r, routed))
+                    pool.sort(key=lambda x: x[0])
+                    pool = pool[: pool_cap]
 
         cand, c, used = _ruin_recreate(
             inst, parent, rng, jg, left, destroy_frac, cfg.repair_passes,

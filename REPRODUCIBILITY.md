@@ -1,7 +1,7 @@
 # Reproducibility (CSCWD 2027 FJSP–AGV)
 
-**Stamp:** 2026-11-27 21:07:02 CST (Asia/Shanghai) — official same-budget P0 study added  
-**Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)  
+**Stamp:** 2026-11-28 00:44:11 CST Asia/Shanghai — official tables from fair P1 (`tj_lns_dyn_route`) and same-decoder baselines; position-based fair P0 kept as archive / Table II ablation
+**Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)
 **Scope:** how to smoke-run LNS / Exact and where key numbers live. **No EasyChair submit. No PR #1 merge.**
 
 ## Honesty (read first)
@@ -10,6 +10,7 @@
 - **Not** Han et al. dual-pop official code; **not** Lv et al. DRL rescheduling code. Han is cited for the collaboration idea only; Lv for CSCWD disruption motivation only.
 - Third-party NSGA-II-FJSP-AGVs is a **magnitude check**, labeled as such — not Han official.
 - Deroussi Exact is supplementary **2/10 OPTIMAL** (self reimpl; **no** published-table equality).
+- Official TJ-LNS in the current paper is the `tj_lns_dyn_route` configuration (dynamic AGV assignment + job-level route). It does **not** improve on any published IVNDGA value. Jobset08 Layout1 official best is 96, not the certified 91. Meng 2025 Table VIII and Yao 2025’s 15 proved EX instances remain unread.
 
 ## Environment
 
@@ -24,23 +25,33 @@ cd "$ROOT"
 Instances: `data/instances/Bilge/`, `data/instances/DeroussiNorre/`, Brandimarte under the same tree.
 
 
-## Official same-budget experiment (P0, 2026-11-27)
+## Official same-budget experiment (P1, 2026-11-27 / 2026-11-28)
 
-This is the study reported in Tables I–III of the current paper.
+This is the study reported in Tables I and III of the current paper. Table II is the earlier position-based ablation from `results/fair_p0/`.
+
+Official TJ-LNS (dynamic AGV + job-level route):
 
 ```bash
-PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0.py --phase all28 --workers 2 --budget 110000
-# If results/fair_p0/runs.csv is already complete:
-PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0.py --summarize
-PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0_tables.py
+# Already complete: do not relaunch. Results are in results/fair_p1/ (560/560, finished 2026-11-27 23:32 CST).
+# PYTHONPATH=src python3 scripts/fjsp_agv_fair_p1.py
 ```
 
-- Budget: **110,000** decoder evaluations per run (GA warm-start and the LNS v2 prefix of TJ-LNS are charged to the same budget).
+Same-decoder GA and conventional LNS (dynamic AGV, **no** job-route operator):
+
+```bash
+# Already complete: do not relaunch. Results are in results/fair_p1_baselines/ (560/560, finished 2026-11-28 00:20 CST).
+# PYTHONPATH=src python3 scripts/fjsp_agv_fair_p1_baselines.py
+PYTHONPATH=src python3 scripts/fjsp_agv_fair_p1_tables.py
+```
+
+- Budget: **110,000** decoder evaluations per run (GA warm-start, the inner LNS prefix, and job-route evaluations of official TJ-LNS are charged to the same budget).
 - Seeds: `{1,2,3,4,5,6,7,8,9,42}` (n=10).
-- Methods: `ga`, `lns` (LNS v2), `tj_lns` (LNS v3, joint repair). Ablation on Layout1 only: `machine`, `agv`, `sequential`.
-- Completeness of the committed CSV: 1050 runs at budget 110000, plus 6 leftover 40k smoke rows. **Summaries must filter `budget==110000`.**
-- Phase wall of the committed all28 job: 3735.1 s on two workers (2026-11-27 20:00–21:02 CST Asia/Shanghai). Every 110k row has `feasible=1` and `n_errors=0`.
-- Layout1 gaps use our CP-SAT model-OPTIMAL makespans. Layouts 2–4 use Jia et al. 2025 Table 6 IVNDGA as a published reference, not as our certificate.
+- Official method: `tj_lns_dyn_route`. Table I competitors: `ga` and `lns` under the same dynamic decoder.
+- Completeness: `fair_p1` 560/560 and `fair_p1_baselines` 560/560, every row `feasible=1` and `n_errors=0`.
+- Layout1 gaps use our CP-SAT model-OPTIMAL makespans (independent verification). Layouts 2–4 use Jia et al. 2025 Table 6 IVNDGA as a published reference, not as our certificate.
+- Headline: Layout1 hits 23/70 (TJ-LNS) vs 19/70 (LNS) vs 10/70 (GA); vs Jia Best/Mean RPD 1.60% (5.06%), or 1.67% (5.12%) with EX72=60; 0 better, 15 ties, 13 worse; Jobset08 Layout1 official best 96.
+
+Position-based v2 official tables and the Table II ablation remain in `results/fair_p0/` (filter `budget==110000`). Best/Mean RPD vs Jia: 2.63% (6.36%), 10 ties, 17/70 Layout1 hits. Do not overwrite that directory.
 
 ## Smoke runs (fast)
 

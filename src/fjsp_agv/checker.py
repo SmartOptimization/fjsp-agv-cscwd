@@ -26,10 +26,12 @@ def check_schedule(
     inst: FJSPAGVInstance,
     chrom: Chromosome,
     schedule: Schedule | None = None,
+    *,
+    agv_mode: str = "position",
 ) -> CheckResult:
     errors: list[str] = []
     try:
-        sched = schedule if schedule is not None else decode(inst, chrom, validate=True)
+        sched = schedule if schedule is not None else decode(inst, chrom, validate=True, agv_mode=agv_mode)
     except Exception as exc:  # noqa: BLE001 — report as a failed audit
         return CheckResult(False, [f"decode/validate failed: {exc}"], float("nan"))
 

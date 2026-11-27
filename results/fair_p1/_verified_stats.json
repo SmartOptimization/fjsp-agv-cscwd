@@ -1,0 +1,2024 @@
+{
+  "official": {
+    "best": 2.627245299853518,
+    "mean": 6.359902055525028,
+    "bt": 0,
+    "t": 10,
+    "w": 18,
+    "l1_inst": 6,
+    "l1_hits": 17,
+    "per_lay": {
+      "Layout1": [
+        0.6279434850863422,
+        4.038452285332143
+      ],
+      "Layout2": [
+        4.547438278931475,
+        8.220123841380778
+      ],
+      "Layout3": [
+        3.06124104847277,
+        6.804369841922825
+      ],
+      "Layout4": [
+        2.2723583869234845,
+        6.376662253464367
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.8,
+        "std": 1.9321835661585918,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 76.1,
+        "std": 2.378141197564929,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 72.7,
+        "std": 1.5670212364724212,
+        "hits": 7,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.9,
+        "std": 0.9944289260117531,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 84.7,
+        "std": 2.496664441476534,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 95.0,
+        "mean": 101.5,
+        "std": 3.5355339059327378,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 84.1,
+        "std": 1.449137674618944,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 57.0,
+        "mean": 59.7,
+        "std": 1.4944341180973262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 63.0,
+        "mean": 64.7,
+        "std": 1.5670212364724212,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 59.0,
+        "mean": 60.1,
+        "std": 0.8755950357709131,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 51.0,
+        "std": 1.563471919941143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 61,
+        "best": 65.0,
+        "mean": 68.1,
+        "std": 2.6853512081497106,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 88.7,
+        "std": 2.406010991015812,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 72.0,
+        "mean": 73.5,
+        "std": 1.1785113019775793,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 63.0,
+        "std": 1.0540925533894598,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.8,
+        "std": 0.7888106377466154,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 65.8,
+        "std": 1.8135294011647258,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 54.0,
+        "mean": 55.3,
+        "std": 1.2516655570345725,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 70.0,
+        "mean": 73.7,
+        "std": 1.946506842754191,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 90.0,
+        "mean": 94.4,
+        "std": 2.875181153713043,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 75.0,
+        "mean": 76.7,
+        "std": 1.766981104093143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.2,
+        "std": 1.0327955589886446,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 87.3,
+        "std": 1.946506842754191,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 82.0,
+        "mean": 84.8,
+        "std": 1.8737959096740262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 66.0,
+        "mean": 69.1,
+        "std": 1.8529256146249728,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 97.0,
+        "mean": 101.1,
+        "std": 2.923088169119167,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 107.0,
+        "mean": 113.6,
+        "std": 4.695151163109069,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 88.0,
+        "mean": 91.5,
+        "std": 1.7159383568311668,
+        "hits": 0,
+        "tag": "worse"
+      }
+    ]
+  },
+  "official_60": {
+    "best": 2.6906723100018395,
+    "mean": 6.426354046157347,
+    "bt": 0,
+    "t": 10,
+    "w": 18,
+    "l1_inst": 6,
+    "l1_hits": 17,
+    "per_lay": {
+      "Layout1": [
+        0.6279434850863422,
+        4.038452285332143
+      ],
+      "Layout2": [
+        4.8011463195247615,
+        8.485931803910052
+      ],
+      "Layout3": [
+        3.06124104847277,
+        6.804369841922825
+      ],
+      "Layout4": [
+        2.2723583869234845,
+        6.376662253464367
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.8,
+        "std": 1.9321835661585918,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 76.1,
+        "std": 2.378141197564929,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 72.7,
+        "std": 1.5670212364724212,
+        "hits": 7,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.9,
+        "std": 0.9944289260117531,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 84.7,
+        "std": 2.496664441476534,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 95.0,
+        "mean": 101.5,
+        "std": 3.5355339059327378,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 84.1,
+        "std": 1.449137674618944,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 57.0,
+        "mean": 59.7,
+        "std": 1.4944341180973262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 63.0,
+        "mean": 64.7,
+        "std": 1.5670212364724212,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 59.0,
+        "mean": 60.1,
+        "std": 0.8755950357709131,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 51.0,
+        "std": 1.563471919941143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 60,
+        "best": 65.0,
+        "mean": 68.1,
+        "std": 2.6853512081497106,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 88.7,
+        "std": 2.406010991015812,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 72.0,
+        "mean": 73.5,
+        "std": 1.1785113019775793,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 63.0,
+        "std": 1.0540925533894598,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.8,
+        "std": 0.7888106377466154,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 65.8,
+        "std": 1.8135294011647258,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 54.0,
+        "mean": 55.3,
+        "std": 1.2516655570345725,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 70.0,
+        "mean": 73.7,
+        "std": 1.946506842754191,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 90.0,
+        "mean": 94.4,
+        "std": 2.875181153713043,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 75.0,
+        "mean": 76.7,
+        "std": 1.766981104093143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.2,
+        "std": 1.0327955589886446,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 87.3,
+        "std": 1.946506842754191,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 82.0,
+        "mean": 84.8,
+        "std": 1.8737959096740262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 66.0,
+        "mean": 69.1,
+        "std": 1.8529256146249728,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 97.0,
+        "mean": 101.1,
+        "std": 2.923088169119167,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 107.0,
+        "mean": 113.6,
+        "std": 4.695151163109069,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 88.0,
+        "mean": 91.5,
+        "std": 1.7159383568311668,
+        "hits": 0,
+        "tag": "worse"
+      }
+    ]
+  },
+  "dyn": {
+    "best": 1.9048347056534554,
+    "mean": 5.461330178942855,
+    "bt": 0,
+    "t": 14,
+    "w": 14,
+    "l1_inst": 6,
+    "l1_hits": 18,
+    "per_lay": {
+      "Layout1": [
+        1.2558869701726845,
+        4.096562099623182
+      ],
+      "Layout2": [
+        2.617414665779871,
+        7.130607285300498
+      ],
+      "Layout3": [
+        2.227893586849026,
+        5.523926518377398
+      ],
+      "Layout4": [
+        1.51814359981224,
+        5.094224812470343
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.5,
+        "std": 1.7795130420052185,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 76.7,
+        "std": 2.4517567397911058,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 74.6,
+        "std": 2.1186998109427604,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.3,
+        "std": 1.1595018087284057,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 83.9,
+        "std": 2.8067379246694513,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 99.0,
+        "mean": 101.5,
+        "std": 1.9578900207451218,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 83.6,
+        "std": 1.3498971154211057,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 59.2,
+        "std": 1.6865480854231356,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.7,
+        "std": 1.4944341180973262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 60.5,
+        "std": 2.0138409955990952,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 50.0,
+        "std": 1.3333333333333333,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 61,
+        "best": 63.0,
+        "mean": 66.3,
+        "std": 2.406010991015812,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 87.5,
+        "std": 2.0682789409984763,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 71.0,
+        "mean": 72.9,
+        "std": 1.3703203194062976,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 62.7,
+        "std": 1.636391694484477,
+        "hits": 8,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.0,
+        "std": 0.816496580927726,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 64.0,
+        "mean": 66.3,
+        "std": 1.766981104093143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 52.0,
+        "mean": 54.0,
+        "std": 1.8856180831641267,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 69.0,
+        "mean": 73.6,
+        "std": 2.3190036174568114,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 88.0,
+        "mean": 91.2,
+        "std": 2.5298221281347035,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 74.0,
+        "mean": 75.5,
+        "std": 1.2692955176439846,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.6,
+        "std": 0.8432740427115678,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 86.6,
+        "std": 2.2211108331943574,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 81.0,
+        "mean": 82.5,
+        "std": 1.6499158227686108,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 64.0,
+        "mean": 68.3,
+        "std": 2.3118054512532935,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 96.0,
+        "mean": 100.5,
+        "std": 2.173067468400883,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 106.0,
+        "mean": 109.9,
+        "std": 3.5103022978402048,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 89.0,
+        "mean": 91.3,
+        "std": 1.3374935098492586,
+        "hits": 0,
+        "tag": "worse"
+      }
+    ]
+  },
+  "dyn_60": {
+    "best": 1.966310115489521,
+    "mean": 5.526025729294143,
+    "bt": 0,
+    "t": 14,
+    "w": 14,
+    "l1_inst": 6,
+    "l1_hits": 18,
+    "per_lay": {
+      "Layout1": [
+        1.2558869701726845,
+        4.096562099623182
+      ],
+      "Layout2": [
+        2.8633163051241333,
+        7.38938948670565
+      ],
+      "Layout3": [
+        2.227893586849026,
+        5.523926518377398
+      ],
+      "Layout4": [
+        1.51814359981224,
+        5.094224812470343
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.5,
+        "std": 1.7795130420052185,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 76.7,
+        "std": 2.4517567397911058,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 74.6,
+        "std": 2.1186998109427604,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.3,
+        "std": 1.1595018087284057,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 83.9,
+        "std": 2.8067379246694513,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 99.0,
+        "mean": 101.5,
+        "std": 1.9578900207451218,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 83.6,
+        "std": 1.3498971154211057,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 59.2,
+        "std": 1.6865480854231356,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.7,
+        "std": 1.4944341180973262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 60.5,
+        "std": 2.0138409955990952,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 50.0,
+        "std": 1.3333333333333333,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 60,
+        "best": 63.0,
+        "mean": 66.3,
+        "std": 2.406010991015812,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 87.5,
+        "std": 2.0682789409984763,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 71.0,
+        "mean": 72.9,
+        "std": 1.3703203194062976,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 62.7,
+        "std": 1.636391694484477,
+        "hits": 8,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.0,
+        "std": 0.816496580927726,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 64.0,
+        "mean": 66.3,
+        "std": 1.766981104093143,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 52.0,
+        "mean": 54.0,
+        "std": 1.8856180831641267,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 69.0,
+        "mean": 73.6,
+        "std": 2.3190036174568114,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 88.0,
+        "mean": 91.2,
+        "std": 2.5298221281347035,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 74.0,
+        "mean": 75.5,
+        "std": 1.2692955176439846,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.6,
+        "std": 0.8432740427115678,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 86.6,
+        "std": 2.2211108331943574,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 81.0,
+        "mean": 82.5,
+        "std": 1.6499158227686108,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 64.0,
+        "mean": 68.3,
+        "std": 2.3118054512532935,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 96.0,
+        "mean": 100.5,
+        "std": 2.173067468400883,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 106.0,
+        "mean": 109.9,
+        "std": 3.5103022978402048,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 89.0,
+        "mean": 91.3,
+        "std": 1.3374935098492586,
+        "hits": 0,
+        "tag": "worse"
+      }
+    ]
+  },
+  "dyn_route": {
+    "best": 1.6039284797896263,
+    "mean": 5.059449105511998,
+    "bt": 0,
+    "t": 15,
+    "w": 13,
+    "l1_inst": 6,
+    "l1_hits": 23,
+    "per_lay": {
+      "Layout1": [
+        0.7849293563579278,
+        3.463911316994059
+      ],
+      "Layout2": [
+        2.851606703250597,
+        7.361677974445719
+      ],
+      "Layout3": [
+        1.5894414846966898,
+        4.850252934156154
+      ],
+      "Layout4": [
+        1.1897363748532908,
+        4.561954196452058
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.5,
+        "std": 1.7795130420052185,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 75.7,
+        "std": 2.0027758514399734,
+        "hits": 5,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 72.9,
+        "std": 1.449137674618944,
+        "hits": 6,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.7,
+        "std": 1.4944341180973262,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 83.7,
+        "std": 1.766981104093143,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 96.0,
+        "mean": 100.9,
+        "std": 2.282785822435191,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 83.2,
+        "std": 1.0327955589886446,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 58.8,
+        "std": 1.9321835661585918,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.4,
+        "std": 1.429840705968481,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 61.4,
+        "std": 2.716206504995115,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 50.0,
+        "std": 1.0540925533894598,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 61,
+        "best": 64.0,
+        "mean": 66.6,
+        "std": 1.505545305418162,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 87.5,
+        "std": 1.509230856356236,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 71.0,
+        "mean": 73.4,
+        "std": 2.0110804171997807,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 62.6,
+        "std": 1.0749676997731399,
+        "hits": 7,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.1,
+        "std": 0.9944289260117531,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.6,
+        "std": 1.7126976771553506,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 52.0,
+        "mean": 53.9,
+        "std": 1.7919573407620817,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 69.0,
+        "mean": 73.0,
+        "std": 2.4037008503093262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 87.0,
+        "mean": 90.4,
+        "std": 2.590581230363393,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 74.0,
+        "mean": 75.6,
+        "std": 1.2649110640673518,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.6,
+        "std": 0.8432740427115678,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 86.9,
+        "std": 2.024845673131659,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 81.0,
+        "mean": 81.8,
+        "std": 0.6324555320336759,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 64.0,
+        "mean": 68.1,
+        "std": 2.0789954839350235,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 96.0,
+        "mean": 99.6,
+        "std": 2.590581230363393,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 106.0,
+        "mean": 109.8,
+        "std": 3.521363372331802,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 87.0,
+        "mean": 89.7,
+        "std": 1.946506842754191,
+        "hits": 2,
+        "tag": "tie"
+      }
+    ]
+  },
+  "dyn_route_60": {
+    "best": 1.66637968978182,
+    "mean": 5.124437395910125,
+    "bt": 0,
+    "t": 15,
+    "w": 13,
+    "l1_inst": 6,
+    "l1_hits": 23,
+    "per_lay": {
+      "Layout1": [
+        0.7849293563579278,
+        3.463911316994059
+      ],
+      "Layout2": [
+        3.1014115432193714,
+        7.621631136038225
+      ],
+      "Layout3": [
+        1.5894414846966898,
+        4.850252934156154
+      ],
+      "Layout4": [
+        1.1897363748532908,
+        4.561954196452058
+      ]
+    },
+    "details": [
+      {
+        "js": "Jobset01",
+        "lay": "Layout1",
+        "ex": "EX11",
+        "ref": 70,
+        "best": 70.0,
+        "mean": 71.5,
+        "std": 1.7795130420052185,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout1",
+        "ex": "EX21",
+        "ref": 74,
+        "best": 74.0,
+        "mean": 75.7,
+        "std": 2.0027758514399734,
+        "hits": 5,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout1",
+        "ex": "EX41",
+        "ref": 72,
+        "best": 72.0,
+        "mean": 72.9,
+        "std": 1.449137674618944,
+        "hits": 6,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout1",
+        "ex": "EX51",
+        "ref": 59,
+        "best": 59.0,
+        "mean": 60.7,
+        "std": 1.4944341180973262,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout1",
+        "ex": "EX71",
+        "ref": 81,
+        "best": 81.0,
+        "mean": 83.7,
+        "std": 1.766981104093143,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout1",
+        "ex": "EX81",
+        "ref": 91,
+        "best": 96.0,
+        "mean": 100.9,
+        "std": 2.282785822435191,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout1",
+        "ex": "EX91",
+        "ref": 82,
+        "best": 82.0,
+        "mean": 83.2,
+        "std": 1.0327955589886446,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout2",
+        "ex": "EX12",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 58.8,
+        "std": 1.9321835661585918,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout2",
+        "ex": "EX22",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.4,
+        "std": 1.429840705968481,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout2",
+        "ex": "EX42",
+        "ref": 56,
+        "best": 56.0,
+        "mean": 61.4,
+        "std": 2.716206504995115,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout2",
+        "ex": "EX52",
+        "ref": 47,
+        "best": 49.0,
+        "mean": 50.0,
+        "std": 1.0540925533894598,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout2",
+        "ex": "EX72",
+        "ref": 60,
+        "best": 64.0,
+        "mean": 66.6,
+        "std": 1.505545305418162,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout2",
+        "ex": "EX82",
+        "ref": 80,
+        "best": 85.0,
+        "mean": 87.5,
+        "std": 1.509230856356236,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout2",
+        "ex": "EX92",
+        "ref": 69,
+        "best": 71.0,
+        "mean": 73.4,
+        "std": 2.0110804171997807,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout3",
+        "ex": "EX13",
+        "ref": 62,
+        "best": 62.0,
+        "mean": 62.6,
+        "std": 1.0749676997731399,
+        "hits": 7,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout3",
+        "ex": "EX23",
+        "ref": 67,
+        "best": 67.0,
+        "mean": 68.1,
+        "std": 0.9944289260117531,
+        "hits": 3,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout3",
+        "ex": "EX43",
+        "ref": 61,
+        "best": 62.0,
+        "mean": 64.6,
+        "std": 1.7126976771553506,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout3",
+        "ex": "EX53",
+        "ref": 52,
+        "best": 52.0,
+        "mean": 53.9,
+        "std": 1.7919573407620817,
+        "hits": 4,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout3",
+        "ex": "EX73",
+        "ref": 66,
+        "best": 69.0,
+        "mean": 73.0,
+        "std": 2.4037008503093262,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout3",
+        "ex": "EX83",
+        "ref": 84,
+        "best": 87.0,
+        "mean": 90.4,
+        "std": 2.590581230363393,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout3",
+        "ex": "EX93",
+        "ref": 73,
+        "best": 74.0,
+        "mean": 75.6,
+        "std": 1.2649110640673518,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset01",
+        "lay": "Layout4",
+        "ex": "EX14",
+        "ref": 78,
+        "best": 78.0,
+        "mean": 79.6,
+        "std": 0.8432740427115678,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset02",
+        "lay": "Layout4",
+        "ex": "EX24",
+        "ref": 84,
+        "best": 84.0,
+        "mean": 86.9,
+        "std": 2.024845673131659,
+        "hits": 2,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset04",
+        "lay": "Layout4",
+        "ex": "EX44",
+        "ref": 80,
+        "best": 81.0,
+        "mean": 81.8,
+        "std": 0.6324555320336759,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset05",
+        "lay": "Layout4",
+        "ex": "EX54",
+        "ref": 64,
+        "best": 64.0,
+        "mean": 68.1,
+        "std": 2.0789954839350235,
+        "hits": 1,
+        "tag": "tie"
+      },
+      {
+        "js": "Jobset07",
+        "lay": "Layout4",
+        "ex": "EX74",
+        "ref": 94,
+        "best": 96.0,
+        "mean": 99.6,
+        "std": 2.590581230363393,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset08",
+        "lay": "Layout4",
+        "ex": "EX84",
+        "ref": 101,
+        "best": 106.0,
+        "mean": 109.8,
+        "std": 3.521363372331802,
+        "hits": 0,
+        "tag": "worse"
+      },
+      {
+        "js": "Jobset09",
+        "lay": "Layout4",
+        "ex": "EX94",
+        "ref": 87,
+        "best": 87.0,
+        "mean": 89.7,
+        "std": 1.946506842754191,
+        "hits": 2,
+        "tag": "tie"
+      }
+    ]
+  }
+}

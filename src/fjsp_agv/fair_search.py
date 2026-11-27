@@ -31,8 +31,8 @@ from .lns_v1 import _relocate_critical_in_sequence
 from .lns_v3 import _agv_wait_destroy, _empty_travel_destroy
 
 
-def _eval(inst: FJSPAGVInstance, chrom: Chromosome) -> float:
-    return decode(inst, chrom, validate=False).cmax
+def _eval(inst: FJSPAGVInstance, chrom: Chromosome, agv_mode: str = "position") -> float:
+    return decode(inst, chrom, validate=False, agv_mode=agv_mode).cmax
 
 
 @dataclass
@@ -57,6 +57,9 @@ class FairConfig:
     use_transport_ruin: bool = True
     use_adaptive_destroy: bool = True
     audit_best: bool = True
+    agv_mode: str = "position"  # position | operation | dynamic
+    use_job_route: bool = False
+    job_route_prob: float = 0.30
 
 
 @dataclass
@@ -74,9 +77,10 @@ class FairResult:
 
 
 class _Budget:
-    def __init__(self, limit: int) -> None:
+    def __init__(self, limit: int, agv_mode: str = "position") -> None:
         self.limit = int(limit)
         self.used = 0
+        self.agv_mode = agv_mode
 
     def remaining(self) -> int:
         return self.limit - self.used
@@ -88,7 +92,7 @@ class _Budget:
         if self.used >= self.limit:
             return None
         self.used += 1
-        return _eval(inst, chrom)
+        return _eval(inst, chrom, self.agv_mode)
 
 
 def _run_ga(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.Random):
@@ -175,7 +179,9 @@ def _choose_destroyed(
     return set(rng.sample(range(n), k))
 
 
-def _current_agv(inst: FJSPAGVInstance, chrom: Chromosome, g: int) -> int:
+def _current_agv(inst: FJSPAGVInstance, chrom: Chromosome, g: int, agv_mode: str = "position") -> int:
+    if agv_mode == "operation":
+        return chrom.agv_assign[g]
     pos = _seq_positions_for_globals(inst, chrom, {g})
     if not pos:
         return 1
@@ -190,13 +196,17 @@ def _apply_pair(
     g: int,
     machine: int | None,
     agv_id: int | None,
+    agv_mode: str = "position",
 ) -> Chromosome:
     if machine is not None:
         mach[g] = machine
     tmp = Chromosome(tuple(seq), tuple(mach), tuple(agv))
     if agv_id is not None:
-        for i in _seq_positions_for_globals(inst, tmp, {g}):
-            agv[i] = agv_id
+        if agv_mode == "operation":
+            agv[g] = agv_id
+        else:
+            for i in _seq_positions_for_globals(inst, tmp, {g}):
+                agv[i] = agv_id
     return Chromosome(tuple(seq), tuple(mach), tuple(agv))
 
 
@@ -245,14 +255,19 @@ def _repair_destroyed(
         machines = list(inst.operations[g].machines())
         vehicles = list(range(1, inst.n_agvs + 1))
         cur_m = mach[g]
-        cur_a = _current_agv(inst, cur, g)
+        cur_a = _current_agv(inst, cur, g, bud.agv_mode)
+        # Dynamic AGV assignment leaves vehicle genes unused; only machines are searched.
+        if bud.agv_mode == "dynamic" and mode in ("agv", "sequential", "joint"):
+            local_mode = "machine" if mode != "agv" else "agv"
+        else:
+            local_mode = mode
 
         def score(m: int, a: int) -> float | None:
             nonlocal seq, mach, agv
-            cand = _apply_pair(inst, seq, mach, agv, g, m, a)
+            cand = _apply_pair(inst, seq, mach, agv, g, m, a, bud.agv_mode)
             return bud.ev(inst, cand)
 
-        if mode == "machine":
+        if local_mode == "machine":
             best_m, best_sc = cur_m, None
             for m in machines:
                 sc = score(m, cur_a)
@@ -260,9 +275,9 @@ def _repair_destroyed(
                     break
                 if best_sc is None or sc + 1e-12 < best_sc:
                     best_m, best_sc = m, sc
-            cur = _apply_pair(inst, seq, mach, agv, g, best_m, cur_a)
+            cur = _apply_pair(inst, seq, mach, agv, g, best_m, cur_a, bud.agv_mode)
             seq, mach, agv = list(cur.op_sequence), list(cur.machine_assign), list(cur.agv_assign)
-        elif mode == "agv":
+        elif local_mode == "agv":
             best_a, best_sc = cur_a, None
             for a in vehicles:
                 sc = score(cur_m, a)
@@ -270,9 +285,9 @@ def _repair_destroyed(
                     break
                 if best_sc is None or sc + 1e-12 < best_sc:
                     best_a, best_sc = a, sc
-            cur = _apply_pair(inst, seq, mach, agv, g, cur_m, best_a)
+            cur = _apply_pair(inst, seq, mach, agv, g, cur_m, best_a, bud.agv_mode)
             seq, mach, agv = list(cur.op_sequence), list(cur.machine_assign), list(cur.agv_assign)
-        elif mode == "sequential":
+        elif local_mode == "sequential":
             best_m, best_sc = cur_m, None
             for m in machines:
                 sc = score(m, cur_a)
@@ -288,7 +303,7 @@ def _repair_destroyed(
                     break
                 if best_sc2 is None or sc + 1e-12 < best_sc2:
                     best_a, best_sc2 = a, sc
-            cur = _apply_pair(inst, seq, mach, agv, g, best_m, best_a)
+            cur = _apply_pair(inst, seq, mach, agv, g, best_m, best_a, bud.agv_mode)
             seq, mach, agv = list(cur.op_sequence), list(cur.machine_assign), list(cur.agv_assign)
         else:  # joint
             best_m, best_a, best_sc = cur_m, cur_a, None
@@ -302,9 +317,89 @@ def _repair_destroyed(
                         best_m, best_a, best_sc = m, a, sc
                 if bud.remaining() <= 0:
                     break
-            cur = _apply_pair(inst, seq, mach, agv, g, best_m, best_a)
+            cur = _apply_pair(inst, seq, mach, agv, g, best_m, best_a, bud.agv_mode)
             seq, mach, agv = list(cur.op_sequence), list(cur.machine_assign), list(cur.agv_assign)
     return cur
+
+
+
+def _job_route_search(
+    inst: FJSPAGVInstance,
+    chrom: Chromosome,
+    rng: random.Random,
+    bud: _Budget,
+    *,
+    max_routes: int = 64,
+) -> Chromosome | None:
+    """Enumerate machine routes of one job, then rebind AGVs, scored by full decode.
+
+    Reuses the job-level path idea explored in earlier corridor / path-map scripts,
+    but charges every decode to the common budget.
+    """
+    if bud.remaining() <= 0:
+        return None
+    from itertools import product
+
+    # Prefer a job that currently sits on the critical path.
+    if bud.allow():
+        bud.used += 1
+        sched = decode(inst, chrom, validate=False, agv_mode=bud.agv_mode)
+        crit_jobs = {e.job_id for e in sched.events if e.global_index in set(sched.critical_globals)}
+    else:
+        crit_jobs = set()
+    jobs = list(crit_jobs) or list(range(1, inst.n_jobs + 1))
+    job_id = rng.choice(jobs)
+    ops = inst.jobs[job_id - 1].operations
+    routes = list(product(*[tuple(op.machines()) for op in ops]))
+    if len(routes) > max_routes:
+        routes = list(routes)
+        rng.shuffle(routes)
+        routes = routes[:max_routes]
+    seq = list(chrom.op_sequence)
+    base_mach = list(chrom.machine_assign)
+    base_agv = list(chrom.agv_assign)
+    best_c, best_sc = None, None
+    n = len(ops)
+    if bud.agv_mode == "dynamic":
+        agv_opts: list[tuple[int, ...]] = [tuple(base_agv[op.global_index] for op in ops)]
+    elif inst.n_agvs ** n <= 16:
+        agv_opts = list(product(range(1, inst.n_agvs + 1), repeat=n))
+    else:
+        current = []
+        for op in ops:
+            if bud.agv_mode == "operation":
+                current.append(base_agv[op.global_index])
+            else:
+                pos = _seq_positions_for_globals(inst, chrom, {op.global_index})
+                current.append(base_agv[pos[0]] if pos else 1)
+        agv_opts = [tuple(current)]
+        for _ in range(7):
+            agv_opts.append(tuple(rng.randint(1, inst.n_agvs) for _ in range(n)))
+
+    for route in routes:
+        if bud.remaining() <= 0:
+            break
+        mach = base_mach[:]
+        for op, mid in zip(ops, route):
+            mach[op.global_index] = mid
+        for av in agv_opts:
+            if bud.remaining() <= 0:
+                break
+            agv = base_agv[:]
+            for op, aid in zip(ops, av):
+                if bud.agv_mode == "operation":
+                    agv[op.global_index] = aid
+                else:
+                    tmp = Chromosome(tuple(seq), tuple(mach), tuple(agv))
+                    for i in _seq_positions_for_globals(inst, tmp, {op.global_index}):
+                        agv[i] = aid
+            cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
+            sc = bud.ev(inst, cand)
+            if sc is None:
+                break
+            if best_sc is None or sc + 1e-12 < best_sc:
+                best_c, best_sc = cand, sc
+    return best_c
 
 
 def _run_lns(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.Random) -> FairResult:
@@ -353,6 +448,20 @@ def _run_lns(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.R
 
     while bud.remaining() > 0:
         parent_c, parent = pool[rng.randrange(len(pool))]
+        if cfg.use_job_route and rng.random() < cfg.job_route_prob and bud.remaining() > 0:
+            routed = _job_route_search(inst, parent, rng, bud)
+            if routed is not None:
+                sc_r = bud.ev(inst, routed)
+                if sc_r is not None and sc_r + 1e-12 < parent_c:
+                    parent, parent_c = routed, sc_r
+                    if sc_r + 1e-12 < best_c:
+                        best, best_c = routed, sc_r
+                        history.append(best_c)
+                        stagnate = 0
+                        destroy_frac = cfg.destroy_frac0
+                    pool.append((sc_r, routed))
+                    pool.sort(key=lambda x: x[0])
+                    pool = pool[: cfg.pool_size]
         k = max(2, int(round(destroy_frac * inst.n_ops)))
         destroyed = _choose_destroyed(
             inst, parent, rng, k, use_transport=cfg.use_transport_ruin, bud=bud
@@ -403,7 +512,7 @@ def _run_lns(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.R
 def run_fair(inst: FJSPAGVInstance, config: FairConfig | None = None) -> FairResult:
     cfg = config or FairConfig()
     rng = random.Random(cfg.seed)
-    bud = _Budget(cfg.max_evaluations)
+    bud = _Budget(cfg.max_evaluations, agv_mode=cfg.agv_mode)
     t0 = time.perf_counter()
     if cfg.method == "ga":
         best, best_c, history, _pop = _run_ga(inst, cfg, bud, rng)
@@ -421,7 +530,7 @@ def run_fair(inst: FJSPAGVInstance, config: FairConfig | None = None) -> FairRes
         result = _run_lns(inst, cfg, bud, rng)
     result.wall_s = time.perf_counter() - t0
     if cfg.audit_best and result.best is not None and math.isfinite(result.best_cmax):
-        audit = check_schedule(inst, result.best)
+        audit = check_schedule(inst, result.best, agv_mode=cfg.agv_mode)
         result.feasible = audit.ok
         result.audit_errors = audit.errors
         if audit.ok and abs(audit.cmax - result.best_cmax) > 1e-7:
@@ -430,7 +539,7 @@ def run_fair(inst: FJSPAGVInstance, config: FairConfig | None = None) -> FairRes
 
 
 def config_for(method: str, seed: int, budget: int = 40000) -> FairConfig:
-    """Named protocol configurations used by the P0 scripts."""
+    """Named protocol configurations used by the P0/P1 scripts."""
     common = dict(seed=seed, max_evaluations=budget, pop_size=50, warm_evals=2000, audit_best=True)
     if method == "ga":
         return FairConfig(method="ga", repair_mode="ga", use_transport_ruin=False, **common)
@@ -456,6 +565,45 @@ def config_for(method: str, seed: int, budget: int = 40000) -> FairConfig:
             repair_mode=method,
             use_transport_ruin=True,
             use_adaptive_destroy=True,
+            **common,
+        )
+    # Encoding / neighborhood variants of official TJ-LNS (same budget, same shell).
+    if method == "tj_lns_op":
+        return FairConfig(
+            method="tj_lns_op",
+            repair_mode="joint",
+            use_transport_ruin=True,
+            use_adaptive_destroy=True,
+            agv_mode="operation",
+            **common,
+        )
+    if method == "tj_lns_dyn":
+        return FairConfig(
+            method="tj_lns_dyn",
+            repair_mode="joint",
+            use_transport_ruin=True,
+            use_adaptive_destroy=True,
+            agv_mode="dynamic",
+            **common,
+        )
+    if method == "tj_lns_route":
+        return FairConfig(
+            method="tj_lns_route",
+            repair_mode="joint",
+            use_transport_ruin=True,
+            use_adaptive_destroy=True,
+            agv_mode="position",
+            use_job_route=True,
+            **common,
+        )
+    if method == "tj_lns_op_route":
+        return FairConfig(
+            method="tj_lns_op_route",
+            repair_mode="joint",
+            use_transport_ruin=True,
+            use_adaptive_destroy=True,
+            agv_mode="operation",
+            use_job_route=True,
             **common,
         )
     raise ValueError(f"unknown method {method}")

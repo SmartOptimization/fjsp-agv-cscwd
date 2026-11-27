@@ -271,10 +271,6 @@ def main() -> int:
     lines.append("")
 
     lines.append("\\subsection{Results on 28 Instances}")
-    lines.append("Table~\\ref{tab:jia} reports TJ-LNS on all 28 EX instances beside the published IVNDGA values of Jia et al.~\\cite{b12}")
-    lines.append("and, where a number appears in their Table~6, the MILP of Homayouni and Fontes~\\cite{b11}.")
-    lines.append("A dash in the MILP column means that table reported no valid solution.")
-    lines.append("Hits are counted against the IVNDGA value, which on Layouts 2--4 is a published reference and not a certificate obtained here.")
     lines.append("\\begin{table}[!t]")
     lines.append("\\centering")
     lines.append("\\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\\cite{b11,b12}. TJ-LNS uses $110{,}000$ evaluations and 10 seeds. Hits are counted against the IVNDGA value.}")
@@ -299,13 +295,19 @@ def main() -> int:
             milp = MILP.get((js, lay))
             milp_s = str(milp) if milp is not None else "---"
             jia = JIA[(js, lay)]
+            jia_s = f"{jia}$^{{\\dagger}}$" if (js, lay) == ("Jobset07", "Layout2") else str(jia)
             lines.append(
-                f"{exname(js, lay)} & {milp_s} & {jia} & {fmt(b, keepint=True)} & {fmt(m, 2)} & {fmt(s, 2)} & {hits(xs, jia)} \\\\"
+                f"{exname(js, lay)} & {milp_s} & {jia_s} & {fmt(b, keepint=True)} & {fmt(m, 2)} & {fmt(s, 2)} & {hits(xs, jia)} \\\\"
             )
             n_shown += 1
     lines.append("\\bottomrule")
+    lines.append(r"\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\")
     lines.append("\\end{tabular}")
     lines.append("\\end{table}")
+    lines.append("Table~\\ref{tab:jia} reports TJ-LNS on all 28 EX instances beside the published IVNDGA values of Jia et al.~\\cite{b12}")
+    lines.append("and, where a number appears in their Table~6, the MILP of Homayouni and Fontes~\\cite{b11}.")
+    lines.append("A dash in the MILP column means that table reported no valid solution.")
+    lines.append("Hits are counted against the IVNDGA value, which on Layouts 2--4 is a published reference and not a certificate obtained here.")
     lines.append("")
     if missing:
         lines.append("% incomplete cells: " + ", ".join(f"{a}+{b}/{c}={d}" for a, b, c, d in missing))
