@@ -63,6 +63,9 @@ class LNS3Config:
     use_population: bool = True  # pool_size>1 + extra randoms
     use_empty_travel: bool = True  # empty-travel bottleneck ruin
     use_crit_rebind: bool = True  # critical machine×AGV rebind intensifier
+    # Repair neighbourhood used by polish and critical rebind. Default "joint"
+    # preserves the original machine×AGV enumeration.
+    repair_mode: str = "joint"  # joint | machine | agv | sequential
     # Internal multi-restarts (share remaining budget; elitist keep best)
     n_restarts: int = 0
     restart_stagnate: int = 55
@@ -152,7 +155,7 @@ def _travel_aware_machine_pick(inst, mach_assign, g: int, rng) -> int:
     return scored[0][1]
 
 
-def _crit_machine_agv_rebind(inst, best, best_c, rng, budget: int):
+def _crit_machine_agv_rebind(inst, best, best_c, rng, budget: int, repair_mode: str = "joint"):
     """Exhaustive-ish rebind of critical ops: travel-aware machine + all AGVs."""
     used = 0
     improves = 0
@@ -190,32 +193,63 @@ def _crit_machine_agv_rebind(inst, best, best_c, rng, budget: int):
             ),
         )
         pos_list = _seq_positions_for_globals(inst, best, {g})
-        for m in ranked:
-            for alpha in range(1, inst.n_agvs + 1):
-                if used >= budget:
-                    break
-                mach[g] = m
-                for i in pos_list:
-                    agv[i] = alpha
-                cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
-                sc = _eval_sched(inst, cand).cmax
+        cur_a = best.agv_assign[pos_list[0]] if pos_list else 1
+        cur_m = best.machine_assign[g]
+        if repair_mode == "machine":
+            pairs = [(m, cur_a) for m in ranked]
+        elif repair_mode == "agv":
+            pairs = [(cur_m, alpha) for alpha in range(1, inst.n_agvs + 1)]
+        elif repair_mode == "sequential":
+            pairs = [(m, cur_a) for m in ranked]
+        else:
+            pairs = [(m, alpha) for m in ranked for alpha in range(1, inst.n_agvs + 1)]
+        improved_here = False
+        for m, alpha in pairs:
+            if used >= budget:
+                break
+            mach[g] = m
+            for i in pos_list:
+                agv[i] = alpha
+            cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
+            sc = _eval_sched(inst, cand).cmax
+            used += 1
+            if sc + 1e-12 < best_c:
+                best, best_c = cand, sc
+                improves += 1
+                improved_here = True
+                sched = _eval_sched(inst, best)
                 used += 1
-                if sc + 1e-12 < best_c:
-                    best, best_c = cand, sc
-                    improves += 1
-                    # refresh critical set
-                    sched = _eval_sched(inst, best)
+                crit = list(sched.critical_globals)
+                rng.shuffle(crit)
+                break
+        if improved_here:
+            if repair_mode == "sequential" and used < budget:
+                # second stage: fix the new machine, search AGVs
+                mach = list(best.machine_assign)
+                seq = list(best.op_sequence)
+                agv = list(best.agv_assign)
+                pos_list = _seq_positions_for_globals(inst, best, {g})
+                for alpha in range(1, inst.n_agvs + 1):
+                    if used >= budget:
+                        break
+                    for i in pos_list:
+                        agv[i] = alpha
+                    cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
+                    sc = _eval_sched(inst, cand).cmax
                     used += 1
-                    crit = list(sched.critical_globals)
-                    rng.shuffle(crit)
-                    break
-            else:
-                continue
+                    if sc + 1e-12 < best_c:
+                        best, best_c = cand, sc
+                        improves += 1
+                        sched = _eval_sched(inst, best)
+                        used += 1
+                        crit = list(sched.critical_globals)
+                        rng.shuffle(crit)
+                        break
             break
     return best, best_c, used, improves
 
 
-def _ruin_recreate(inst, chrom, rng, jg, budget: int, frac: float, passes: int, *, allow_agv_wait: bool = True, allow_empty_travel: bool = True):
+def _ruin_recreate(inst, chrom, rng, jg, budget: int, frac: float, passes: int, *, allow_agv_wait: bool = True, allow_empty_travel: bool = True, repair_mode: str = "joint"):
 
     n = inst.n_ops
     k = max(2, int(round(frac * n)))
@@ -285,10 +319,10 @@ def _ruin_recreate(inst, chrom, rng, jg, budget: int, frac: float, passes: int, 
 
     cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
     polish_budget = min(budget, max(30, 12 * len(destroyed)))
-    return _multi_order_polish(inst, cand, destroyed, rng, polish_budget, passes)
+    return _multi_order_polish(inst, cand, destroyed, rng, polish_budget, passes, repair_mode=repair_mode)
 
 
-def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool = True):
+def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool = True, repair_mode: str = "joint"):
     used = 0
     improves = 0
     if budget < 25:
@@ -333,7 +367,7 @@ def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool =
             improves += 1
     left = budget - used
     if use_crit_rebind and left > 30:
-        best, best_c, u, imp = _crit_machine_agv_rebind(inst, best, best_c, rng, left)
+        best, best_c, u, imp = _crit_machine_agv_rebind(inst, best, best_c, rng, left, repair_mode=repair_mode)
         used += u
         improves += imp
     return best, best_c, used, improves
@@ -384,7 +418,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
         if left < 5:
             break
         cand, sc, u = _multi_order_polish(
-            inst, c, focus, rng, min(left, 80 if inst.n_ops > 30 else 150), passes=2
+            inst, c, focus, rng, min(left, 80 if inst.n_ops > 30 else 150), passes=2, repair_mode=cfg.repair_mode
         )
         evaluations += u
         pool.append((sc, cand))
@@ -422,6 +456,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
             inst, parent, rng, jg, left, destroy_frac, cfg.repair_passes,
             allow_agv_wait=cfg.use_agv_wait,
             allow_empty_travel=cfg.use_empty_travel,
+            repair_mode=cfg.repair_mode,
         )
         evaluations += used
 
@@ -454,6 +489,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
             best, best_c, u, imp = _intensify_elite(
                 inst, best, best_c, rng, min(left, 800),
                 use_crit_rebind=cfg.use_crit_rebind,
+                repair_mode=cfg.repair_mode,
             )
             evaluations += u
             if imp:
@@ -477,7 +513,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
                 rng.sample(range(inst.n_ops), min(20, inst.n_ops))
             )
             cand, sc, u = _multi_order_polish(
-                inst, c0, focus, rng, min(left, 200), passes=3
+                inst, c0, focus, rng, min(left, 200), passes=3, repair_mode=cfg.repair_mode
             )
             evaluations += u
             pool.append((sc, cand))
@@ -513,7 +549,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
                 rng.sample(range(inst.n_ops), min(25, inst.n_ops))
             )
             cand, sc, u = _multi_order_polish(
-                inst, c0, focus, rng, min(rb, left), passes=3
+                inst, c0, focus, rng, min(rb, left), passes=3, repair_mode=cfg.repair_mode
             )
             evaluations += u
             pool.append((sc, cand))
@@ -524,6 +560,7 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
                     inst, best, rng, jg, min(left, rb), 0.85, cfg.repair_passes,
                     allow_agv_wait=cfg.use_agv_wait,
                     allow_empty_travel=cfg.use_empty_travel,
+                    repair_mode=cfg.repair_mode,
                 )
                 evaluations += u2
                 pool.append((sc2, cand2))
@@ -543,7 +580,8 @@ def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSRe
     left = cfg.max_evaluations - evaluations
     if left > 40:
         best, best_c, u, imp = _intensify_elite(
-            inst, best, best_c, rng, left, use_crit_rebind=cfg.use_crit_rebind
+            inst, best, best_c, rng, left, use_crit_rebind=cfg.use_crit_rebind,
+            repair_mode=cfg.repair_mode,
         )
         evaluations += u
         accepted += imp

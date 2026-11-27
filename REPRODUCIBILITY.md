@@ -1,6 +1,6 @@
 # Reproducibility (CSCWD 2027 FJSP–AGV)
 
-**Stamp:** 2026-11-06 13:40:00 CST (Asia/Shanghai)  
+**Stamp:** 2026-11-27 21:07:02 CST (Asia/Shanghai) — official same-budget P0 study added  
 **Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)  
 **Scope:** how to smoke-run LNS / Exact and where key numbers live. **No EasyChair submit. No PR #1 merge.**
 
@@ -22,6 +22,25 @@ cd "$ROOT"
 ```
 
 Instances: `data/instances/Bilge/`, `data/instances/DeroussiNorre/`, Brandimarte under the same tree.
+
+
+## Official same-budget experiment (P0, 2026-11-27)
+
+This is the study reported in Tables I–III of the current paper.
+
+```bash
+PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0.py --phase all28 --workers 2 --budget 110000
+# If results/fair_p0/runs.csv is already complete:
+PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0.py --summarize
+PYTHONPATH=src python3 scripts/fjsp_agv_fair_p0_tables.py
+```
+
+- Budget: **110,000** decoder evaluations per run (GA warm-start and the LNS v2 prefix of TJ-LNS are charged to the same budget).
+- Seeds: `{1,2,3,4,5,6,7,8,9,42}` (n=10).
+- Methods: `ga`, `lns` (LNS v2), `tj_lns` (LNS v3, joint repair). Ablation on Layout1 only: `machine`, `agv`, `sequential`.
+- Completeness of the committed CSV: 1050 runs at budget 110000, plus 6 leftover 40k smoke rows. **Summaries must filter `budget==110000`.**
+- Phase wall of the committed all28 job: 3735.1 s on two workers (2026-11-27 20:00–21:02 CST Asia/Shanghai). Every 110k row has `feasible=1` and `n_errors=0`.
+- Layout1 gaps use our CP-SAT model-OPTIMAL makespans. Layouts 2–4 use Jia et al. 2025 Table 6 IVNDGA as a published reference, not as our certificate.
 
 ## Smoke runs (fast)
 

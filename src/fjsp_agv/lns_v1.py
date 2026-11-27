@@ -113,8 +113,9 @@ def _greedy_linked_repair(
     destroyed: set[int],
     rng: random.Random,
     eval_budget_left: int,
+    repair_mode: str = "joint",
 ) -> tuple[Chromosome, float, int]:
-    """For each destroyed op (shuffled), try all machine×AGV; keep best Cmax."""
+    """Repair destroyed operations; default joint = all machine×AGV pairs by Cmax."""
     best = chrom
     best_c = _eval_sched(inst, best).cmax
     used = 1
@@ -131,21 +132,45 @@ def _greedy_linked_repair(
         base_a = list(best.agv_assign)
         local_best = best
         local_c = best_c
-        for mid in inst.operations[g].machines():
-            for aid in range(1, inst.n_agvs + 1):
+        machines = list(inst.operations[g].machines())
+        vehicles = list(range(1, inst.n_agvs + 1))
+        cur_a = base_a[sp]
+        cur_m = base_m[g]
+
+        def consider(mid, aid):
+            nonlocal used, local_best, local_c
+            if used >= eval_budget_left:
+                return
+            trial_m = base_m[:]
+            trial_a = base_a[:]
+            trial_m[g] = mid
+            trial_a[sp] = aid
+            trial = Chromosome(best.op_sequence, tuple(trial_m), tuple(trial_a))
+            c = _eval_sched(inst, trial).cmax
+            used += 1
+            if c + 1e-12 < local_c:
+                local_best, local_c = trial, c
+
+        if repair_mode == "machine":
+            for mid in machines:
+                consider(mid, cur_a)
+        elif repair_mode == "agv":
+            for aid in vehicles:
+                consider(cur_m, aid)
+        elif repair_mode == "sequential":
+            for mid in machines:
+                consider(mid, cur_a)
+            best_m = list(local_best.machine_assign)[g]
+            for aid in vehicles:
+                consider(best_m, aid)
+        else:  # joint: identical loop order to the original implementation
+            for mid in machines:
+                for aid in vehicles:
+                    consider(mid, aid)
+                    if used >= eval_budget_left:
+                        break
                 if used >= eval_budget_left:
                     break
-                trial_m = base_m[:]
-                trial_a = base_a[:]
-                trial_m[g] = mid
-                trial_a[sp] = aid
-                trial = Chromosome(best.op_sequence, tuple(trial_m), tuple(trial_a))
-                c = _eval_sched(inst, trial).cmax
-                used += 1
-                if c + 1e-12 < local_c:
-                    local_best, local_c = trial, c
-            if used >= eval_budget_left:
-                break
         best, best_c = local_best, local_c
     return best, best_c, used
 

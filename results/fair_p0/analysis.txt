@@ -1,0 +1,54 @@
+LAYOUT1 HIT TOTALS (vs CP-SAT, 70 runs = 7 inst x 10 seeds)
+  ga: instances with best=opt 5/7, runs 6/70
+  lns: instances with best=opt 4/7, runs 13/70
+  tj_lns: instances with best=opt 6/7, runs 17/70
+
+LAYOUT1 MEAN WINS (lower mean better) among GA/LNS/TJ-LNS
+  Jobset01: ga=73.70, lns=71.60, tj_lns=71.80  winner=lns
+  Jobset02: ga=80.20, lns=76.00, tj_lns=76.10  winner=lns
+  Jobset04: ga=76.90, lns=72.30, tj_lns=72.70  winner=lns
+  Jobset05: ga=63.50, lns=61.60, tj_lns=60.90  winner=tj_lns
+  Jobset07: ga=89.80, lns=85.50, tj_lns=84.70  winner=tj_lns
+  Jobset08: ga=103.60, lns=101.00, tj_lns=101.50  winner=lns
+  Jobset09: ga=85.70, lns=84.90, tj_lns=84.10  winner=tj_lns
+
+ABLATION: modes that reach CP-SAT opt
+  Jobset01 opt=70: machine(1/10), agv(2/10), sequential(3/10), tj_lns(4/10)
+  Jobset02 opt=74: machine(2/10), agv(2/10), sequential(3/10), tj_lns(3/10)
+  Jobset04 opt=72: machine(7/10), agv(5/10), sequential(6/10), tj_lns(7/10)
+  Jobset05 opt=59: sequential(1/10), tj_lns(1/10)
+  Jobset07 opt=81: tj_lns(1/10)
+  Jobset08 opt=91: none
+  Jobset09 opt=82: machine(2/10), agv(1/10), sequential(3/10), tj_lns(1/10)
+
+TJ-LNS vs IVNDGA on completed 10-seed instances: 28/28
+  best equals IVNDGA: 10
+  best better: 0
+  best worse: 18
+  worse instances:
+    Jobset08+Layout1: best=95 mean=101.50 jia=91 delta=+4
+    Jobset01+Layout2: best=57 mean=59.70 jia=56 delta=+1
+    Jobset02+Layout2: best=63 mean=64.70 jia=61 delta=+2
+    Jobset04+Layout2: best=59 mean=60.10 jia=56 delta=+3
+    Jobset05+Layout2: best=49 mean=51.00 jia=47 delta=+2
+    Jobset07+Layout2: best=65 mean=68.10 jia=61 delta=+4
+    Jobset08+Layout2: best=85 mean=88.70 jia=80 delta=+5
+    Jobset09+Layout2: best=72 mean=73.50 jia=69 delta=+3
+    Jobset04+Layout3: best=62 mean=65.80 jia=61 delta=+1
+    Jobset05+Layout3: best=54 mean=55.30 jia=52 delta=+2
+    Jobset07+Layout3: best=70 mean=73.70 jia=66 delta=+4
+    Jobset08+Layout3: best=90 mean=94.40 jia=84 delta=+6
+    Jobset09+Layout3: best=75 mean=76.70 jia=73 delta=+2
+    Jobset04+Layout4: best=82 mean=84.80 jia=80 delta=+2
+    Jobset05+Layout4: best=66 mean=69.10 jia=64 delta=+2
+    Jobset07+Layout4: best=97 mean=101.10 jia=94 delta=+3
+    Jobset08+Layout4: best=107 mean=113.60 jia=101 delta=+6
+    Jobset09+Layout4: best=88 mean=91.50 jia=87 delta=+1
+
+MEAN WALL (s) over all completed 110k rows of each method:
+  ga: n=280 mean=7.71 total=2157.7
+  lns: n=280 mean=6.94 total=1943.1
+  tj_lns: n=280 mean=6.95 total=1946.8
+  machine: n=70 mean=6.71 total=469.6
+  agv: n=70 mean=6.81 total=476.4
+  sequential: n=70 mean=6.74 total=471.7

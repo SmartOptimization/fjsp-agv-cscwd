@@ -161,7 +161,7 @@ def _apply_job_consolidation(inst, mach: list[int], jobs: list[int], jg, rng) ->
                 mach[g] = preferred[0] if preferred else rng.choice(opts)
 
 
-def _multi_order_polish(inst, chrom, focus, rng, budget, passes):
+def _multi_order_polish(inst, chrom, focus, rng, budget, passes, repair_mode: str = "joint"):
     best, best_c = chrom, _eval_sched(inst, chrom).cmax
     used = 1
     if budget <= used or not focus:
@@ -171,7 +171,7 @@ def _multi_order_polish(inst, chrom, focus, rng, budget, passes):
         left = min(per, budget - used)
         if left <= 1:
             break
-        cand, c, u = _greedy_linked_repair(inst, best, focus, rng, left)
+        cand, c, u = _greedy_linked_repair(inst, best, focus, rng, left, repair_mode=repair_mode)
         used += u
         if c + 1e-12 < best_c:
             best, best_c = cand, c
