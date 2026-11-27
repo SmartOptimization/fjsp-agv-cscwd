@@ -1,0 +1,3 @@
+# Exact CP-SAT certificates use OR-Tools. Heuristic TJ-LNS / GA / decoder
+# need only the Python standard library.
+ortools>=9.8
