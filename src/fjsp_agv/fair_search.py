@@ -330,31 +330,58 @@ def _job_route_search(
     bud: _Budget,
     *,
     max_routes: int = 64,
+    job_select: str = "uniform_critical",
+    route_gen: str = "enum",
+    lambda_h: float = 1.0,
+    n_beam: int = 32,
+    n_random: int = 16,
+    partial_span: int = 0,
 ) -> Chromosome | None:
-    """Enumerate machine routes of one job, then rebind AGVs, scored by full decode.
+    """Enumerate or screen machine routes of one job, scored by full decode.
 
-    Reuses the job-level path idea explored in earlier corridor / path-map scripts,
-    but charges every decode to the common budget.
+    Default flags (enum, uniform critical job, whole-job route) preserve the
+    v4 operator. Every decode is charged to the common budget. If the budget
+    is exhausted mid-evaluation, the last unevaluated candidate is discarded.
     """
     if bud.remaining() <= 0:
         return None
     from itertools import product
+    from .job_route import record_call, score_mix_routes, select_job, vary_operations
 
+    used0 = bud.used
     # Prefer a job that currently sits on the critical path.
     if bud.allow():
         bud.used += 1
         sched = decode(inst, chrom, validate=False, agv_mode=bud.agv_mode)
         crit_jobs = {e.job_id for e in sched.events if e.global_index in set(sched.critical_globals)}
     else:
+        sched = None
         crit_jobs = set()
-    jobs = list(crit_jobs) or list(range(1, inst.n_jobs + 1))
-    job_id = rng.choice(jobs)
-    ops = inst.jobs[job_id - 1].operations
-    routes = list(product(*[tuple(op.machines()) for op in ops]))
-    if len(routes) > max_routes:
-        routes = list(routes)
-        rng.shuffle(routes)
-        routes = routes[:max_routes]
+    if sched is not None and job_select == "transport_bottleneck":
+        job_id = select_job(inst, sched, rng, mode="transport_bottleneck")
+    else:
+        jobs = list(crit_jobs) or list(range(1, inst.n_jobs + 1))
+        job_id = rng.choice(jobs)
+    if sched is not None and partial_span:
+        ops = vary_operations(inst, job_id, sched, rng, partial_span=partial_span)
+    else:
+        ops = inst.jobs[job_id - 1].operations
+    if route_gen == "score_mix":
+        prev_loc = 0
+        if partial_span and ops and ops[0].op_index > 0:
+            prev_op = inst.jobs[job_id - 1].operations[ops[0].op_index - 1]
+            prev_loc = int(chrom.machine_assign[prev_op.global_index])
+        routes = score_mix_routes(
+            inst, tuple(ops), rng,
+            max_routes=max_routes, lambda_h=lambda_h, n_beam=n_beam,
+            n_random=n_random, prev_loc=prev_loc,
+        )
+    else:
+        routes = list(product(*[tuple(op.machines()) for op in ops]))
+        if len(routes) > max_routes:
+            routes = list(routes)
+            rng.shuffle(routes)
+            routes = routes[:max_routes]
     seq = list(chrom.op_sequence)
     base_mach = list(chrom.machine_assign)
     base_agv = list(chrom.agv_assign)
@@ -399,6 +426,7 @@ def _job_route_search(
                 break
             if best_sc is None or sc + 1e-12 < best_sc:
                 best_c, best_sc = cand, sc
+    record_call(bud.used - used0)
     return best_c
 
 

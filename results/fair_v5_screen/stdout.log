@@ -1,0 +1,94 @@
+fair_v5 suite=screen budget=110000 total=84 done=0 pending=84 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v5_screen
+ok Jobset01 Layout1 tr_lns seed=1 best=70.0 wall=5.8387s
+ok Jobset01 Layout1 tr_lns seed=2 best=71.0 wall=5.9943s
+ok Jobset01 Layout1 tr_lns seed=42 best=71.0 wall=5.7644s
+ok Jobset01 Layout1 tr_lns_bottleneck seed=1 best=70.0 wall=5.8254s
+ok Jobset01 Layout1 tr_lns_bottleneck seed=2 best=71.0 wall=5.743s
+ok Jobset01 Layout1 tr_lns_bottleneck seed=42 best=71.0 wall=5.7826s
+ok Jobset01 Layout1 tr_lns_adapt seed=1 best=70.0 wall=5.8117s
+ok Jobset01 Layout1 tr_lns_adapt seed=2 best=70.0 wall=5.8894s
+ok Jobset01 Layout1 tr_lns_adapt seed=42 best=74.0 wall=5.7617s
+ok Jobset01 Layout1 tr_lns_combo seed=1 best=70.0 wall=5.7763s
+progress 10/84 ok=10 err=0
+ok Jobset01 Layout1 tr_lns_combo seed=2 best=71.0 wall=5.733s
+ok Jobset01 Layout1 tr_lns_combo seed=42 best=71.0 wall=5.7682s
+ok Jobset02 Layout1 tr_lns seed=1 best=75.0 wall=6.4546s
+ok Jobset02 Layout1 tr_lns seed=2 best=74.0 wall=6.362s
+ok Jobset02 Layout1 tr_lns seed=42 best=80.0 wall=6.6204s
+ok Jobset02 Layout1 tr_lns_bottleneck seed=1 best=79.0 wall=6.6305s
+ok Jobset02 Layout1 tr_lns_bottleneck seed=2 best=74.0 wall=6.4077s
+ok Jobset02 Layout1 tr_lns_bottleneck seed=42 best=76.0 wall=6.6701s
+ok Jobset02 Layout1 tr_lns_adapt seed=1 best=79.0 wall=6.6075s
+ok Jobset02 Layout1 tr_lns_adapt seed=2 best=78.0 wall=6.6655s
+progress 20/84 ok=20 err=0
+ok Jobset02 Layout1 tr_lns_adapt seed=42 best=78.0 wall=6.7476s
+ok Jobset02 Layout1 tr_lns_combo seed=1 best=79.0 wall=6.8973s
+ok Jobset02 Layout1 tr_lns_combo seed=2 best=74.0 wall=6.4489s
+ok Jobset02 Layout1 tr_lns_combo seed=42 best=77.0 wall=6.4415s
+ok Jobset04 Layout1 tr_lns seed=1 best=72.0 wall=7.7057s
+ok Jobset04 Layout1 tr_lns seed=2 best=73.0 wall=7.729s
+ok Jobset04 Layout1 tr_lns seed=42 best=72.0 wall=7.7057s
+ok Jobset04 Layout1 tr_lns_bottleneck seed=1 best=73.0 wall=7.8584s
+ok Jobset04 Layout1 tr_lns_bottleneck seed=2 best=72.0 wall=7.5964s
+ok Jobset04 Layout1 tr_lns_bottleneck seed=42 best=73.0 wall=7.7298s
+progress 30/84 ok=30 err=0
+ok Jobset04 Layout1 tr_lns_adapt seed=1 best=73.0 wall=8.161s
+ok Jobset04 Layout1 tr_lns_adapt seed=2 best=72.0 wall=7.9649s
+ok Jobset04 Layout1 tr_lns_adapt seed=42 best=73.0 wall=7.8518s
+ok Jobset04 Layout1 tr_lns_combo seed=1 best=73.0 wall=7.9154s
+ok Jobset04 Layout1 tr_lns_combo seed=2 best=72.0 wall=7.7252s
+ok Jobset04 Layout1 tr_lns_combo seed=42 best=74.0 wall=7.8782s
+ok Jobset05 Layout1 tr_lns seed=1 best=61.0 wall=5.7406s
+ok Jobset05 Layout1 tr_lns seed=2 best=61.0 wall=5.7797s
+ok Jobset05 Layout1 tr_lns seed=42 best=59.0 wall=5.6886s
+ok Jobset05 Layout1 tr_lns_bottleneck seed=1 best=61.0 wall=5.7278s
+progress 40/84 ok=40 err=0
+ok Jobset05 Layout1 tr_lns_bottleneck seed=2 best=61.0 wall=5.7183s
+ok Jobset05 Layout1 tr_lns_bottleneck seed=42 best=59.0 wall=5.7728s
+ok Jobset05 Layout1 tr_lns_adapt seed=1 best=61.0 wall=5.7587s
+ok Jobset05 Layout1 tr_lns_adapt seed=2 best=61.0 wall=5.7225s
+ok Jobset05 Layout1 tr_lns_adapt seed=42 best=59.0 wall=5.795s
+ok Jobset05 Layout1 tr_lns_combo seed=1 best=61.0 wall=5.8211s
+ok Jobset05 Layout1 tr_lns_combo seed=2 best=61.0 wall=5.785s
+ok Jobset05 Layout1 tr_lns_combo seed=42 best=59.0 wall=5.9325s
+ok Jobset07 Layout1 tr_lns seed=1 best=82.0 wall=7.5418s
+ok Jobset07 Layout1 tr_lns seed=2 best=82.0 wall=7.471s
+progress 50/84 ok=50 err=0
+ok Jobset07 Layout1 tr_lns seed=42 best=82.0 wall=7.6231s
+ok Jobset07 Layout1 tr_lns_bottleneck seed=1 best=82.0 wall=7.5648s
+ok Jobset07 Layout1 tr_lns_bottleneck seed=2 best=82.0 wall=7.3801s
+ok Jobset07 Layout1 tr_lns_bottleneck seed=42 best=82.0 wall=7.5681s
+ok Jobset07 Layout1 tr_lns_adapt seed=1 best=82.0 wall=7.824s
+ok Jobset07 Layout1 tr_lns_adapt seed=2 best=82.0 wall=7.4298s
+ok Jobset07 Layout1 tr_lns_adapt seed=42 best=82.0 wall=7.6911s
+ok Jobset07 Layout1 tr_lns_combo seed=1 best=82.0 wall=7.5553s
+ok Jobset07 Layout1 tr_lns_combo seed=2 best=82.0 wall=7.7651s
+ok Jobset07 Layout1 tr_lns_combo seed=42 best=82.0 wall=7.7137s
+progress 60/84 ok=60 err=0
+ok Jobset08 Layout1 tr_lns seed=1 best=98.0 wall=8.446s
+ok Jobset08 Layout1 tr_lns seed=2 best=97.0 wall=8.3577s
+ok Jobset08 Layout1 tr_lns seed=42 best=97.0 wall=8.1466s
+ok Jobset08 Layout1 tr_lns_bottleneck seed=1 best=100.0 wall=8.2879s
+ok Jobset08 Layout1 tr_lns_bottleneck seed=2 best=98.0 wall=8.3433s
+ok Jobset08 Layout1 tr_lns_bottleneck seed=42 best=99.0 wall=8.3675s
+ok Jobset08 Layout1 tr_lns_adapt seed=1 best=96.0 wall=8.2958s
+ok Jobset08 Layout1 tr_lns_adapt seed=2 best=96.0 wall=8.2204s
+ok Jobset08 Layout1 tr_lns_adapt seed=42 best=99.0 wall=8.3455s
+ok Jobset08 Layout1 tr_lns_combo seed=1 best=99.0 wall=8.3624s
+progress 70/84 ok=70 err=0
+ok Jobset08 Layout1 tr_lns_combo seed=2 best=97.0 wall=8.4872s
+ok Jobset08 Layout1 tr_lns_combo seed=42 best=99.0 wall=8.3671s
+ok Jobset09 Layout1 tr_lns seed=1 best=84.0 wall=7.3179s
+ok Jobset09 Layout1 tr_lns seed=2 best=86.0 wall=7.4016s
+ok Jobset09 Layout1 tr_lns seed=42 best=82.0 wall=7.0424s
+ok Jobset09 Layout1 tr_lns_bottleneck seed=1 best=84.0 wall=7.0993s
+ok Jobset09 Layout1 tr_lns_bottleneck seed=2 best=84.0 wall=7.5362s
+ok Jobset09 Layout1 tr_lns_bottleneck seed=42 best=83.0 wall=7.1504s
+ok Jobset09 Layout1 tr_lns_adapt seed=1 best=84.0 wall=7.1473s
+ok Jobset09 Layout1 tr_lns_adapt seed=2 best=82.0 wall=7.2917s
+progress 80/84 ok=80 err=0
+ok Jobset09 Layout1 tr_lns_adapt seed=42 best=83.0 wall=7.3762s
+ok Jobset09 Layout1 tr_lns_combo seed=1 best=84.0 wall=7.2598s
+ok Jobset09 Layout1 tr_lns_combo seed=2 best=85.0 wall=7.2201s
+ok Jobset09 Layout1 tr_lns_combo seed=42 best=83.0 wall=7.2169s
+finished suite=screen ok=84 err=0 elapsed=295.3s

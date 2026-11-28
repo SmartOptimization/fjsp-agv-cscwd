@@ -1,0 +1,146 @@
+\subsection{Comparison with Existing Algorithms}
+\label{sec:compare}
+Table~\ref{tab:cmp} reports Layout1 under a common evaluation budget and the same earliest-delivery decoder. Table~\ref{tab:all28} summarises the same comparison on all 28 EX instances.
+
+\begin{table}[!t]
+\centering
+\caption{Same-budget comparison on Layout1 ($110{,}000$ evaluations, 10 seeds, same earliest-delivery decoder). The reference is the CP-SAT optimum. Hits count matching runs. Wall is the mean runtime of TR-LNS, in seconds.}
+\label{tab:cmp}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lr rrr rrr rrr r}
+\toprule
+ &  & \multicolumn{3}{c}{GA} & \multicolumn{3}{c}{LNS} & \multicolumn{3}{c}{TR-LNS} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Inst. & Ref. & Best & Mean & Hits & Best & Mean & Hits & Best & Mean & Hits & Wall \\
+\midrule
+J1 & 70 & 70 & 73.50 & 1 & 70 & 71.50 & 4 & 70 & 70.80 & 4 & 6.24 \\
+J2 & 74 & 74 & 77.20 & 3 & 74 & 76.30 & 2 & 74 & 75.60 & 5 & 7.16 \\
+J4 & 72 & 72 & 75.40 & 2 & 72 & 72.20 & 8 & 72 & 72.60 & 7 & 8.25 \\
+J5 & 59 & 59 & 61.50 & 2 & 59 & 60.90 & 1 & 59 & 60.60 & 2 & 6.02 \\
+J7 & 81 & 81 & 86.00 & 1 & 81 & 82.30 & 1 & 81 & 82.30 & 1 & 24.23 \\
+J8 & 91 & 98 & 102.30 & 0 & 97 & 99.10 & 0 & 97 & 98.70 & 0 & 8.90 \\
+J9 & 82 & 82 & 84.90 & 1 & 82 & 83.90 & 2 & 82 & 83.30 & 4 & 8.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{All 28 EX instances, same budget and earliest-delivery decoder. RPD is versus the 28 IVNDGA values. Hits count instance-seed pairs that match the IVNDGA value, out of 280.}
+\label{tab:all28}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Mean std & Time (s) & Hits \\
+\midrule
+GA & 2.11\% & 7.12\% & 2.59 & 11.50 & 25/280 \\
+LNS & 1.87\% & 4.59\% & 1.36 & 11.39 & 49/280 \\
+TR-LNS & 1.51\% & 4.20\% & 1.41 & 12.37 & 60/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cmp} shows that all three methods reach 6 of the seven Layout1 optima, but not with the same reliability: $23$ of $70$ hits for TR-LNS, $18$ of $70$ for LNS, and $10$ of $70$ for the genetic algorithm (mean runtimes $9.83$\,s, $7.48$\,s, and $11.42$\,s on Layout1; $12.37$\,s, $11.39$\,s, and $11.50$\,s over all 28 instances). Table~\ref{tab:all28} gives best/mean RPD $1.51\%$/$4.20\%$ for TR-LNS, $1.87\%$/$4.59\%$ for LNS, and $2.11\%$/$7.12\%$ for the genetic algorithm. A Wilcoxon test on the 28 per-instance means, with the alternative that TR-LNS is smaller than LNS, gives $p=0.00166$ ($17$/$5$/$6$); a jobset-grouped test on the seven jobset means is consistent in direction ($5$/$1$/$1$, $p=0.03125$). No method reported here reaches the certified $91$ of Jobset08.
+
+\subsection{Ablation Study}
+\label{sec:abl}
+Table~\ref{tab:abl} separates earliest-delivery assignment from job-level route reconstruction on all 28 instances.
+
+\begin{table}[!t]
+\centering
+\caption{$2\times 2$ ablation on all 28 EX instances ($110{,}000$ evaluations, 10 seeds). V1 is the position-based predecessor without job-level routes; V2 adds earliest-delivery assignment; V3 adds job-level routes on the position-based decoder; V4 is the proposed algorithm. RPD is versus the 28 IVNDGA values. Hits (L1) are Layout1 runs matching the CP-SAT optimum, out of 70.}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Variant & Dyn. & Route & Best RPD & Mean RPD & Time (s) & L1 hits \\
+\midrule
+V1 & No & No & 2.63\% & 6.36\% & 6.95 & 17/70 \\
+V2 & Yes & No & 1.67\% & 4.23\% & 9.67 & 20/70 \\
+V3 & No & Yes & 2.31\% & 6.14\% & 10.29 & 20/70 \\
+V4 & Yes & Yes & 1.51\% & 4.20\% & 12.37 & 23/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+V1 has a best (mean) RPD of $2.63\%$ $(6.36\%)$ and $17$ of $70$ Layout1 hits; V2 and V3 give $1.67\%$/$4.23\%$ and $2.31\%$/$6.14\%$; V4 reaches $1.51\%$ ($4.20\%$). Relative to V1, V4 improves all $28$ per-instance means (Wilcoxon $p=1.884\times10^{-6}$); best values are $14$/$12$/$2$, and the Layout1 best RPD moves from $0.63\%$ to $0.94\%$ because Jobset08 moves from $95$ to $97$. Most of the mean-RPD reduction is already present in V2. Relative to V2, V4 means are mixed $13$/$2$/$13$ ($p=0.4949$; jobset-grouped $4$/$1$/$2$, $p=0.5$). The route operator improves best RPD and Layout1 reliability ($23$ versus $20$ of $70$ hits) but is not the main source of the drop from V1 to V4.
+
+\subsection{Results on 28 Instances}
+\label{sec:all28}
+Table~\ref{tab:jia} places TR-LNS next to the published IVNDGA values, which remain the primary literature column.
+
+\begin{table}[!t]
+\centering
+\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\cite{b11,b12}. TR-LNS: $110{,}000$ evaluations, 10 seeds, earliest-delivery assignment, and job-level route reconstruction. Hits are against the IVNDGA value.}
+\label{tab:jia}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Inst. & MILP & IVNDGA & Best & Mean & Std & Hits \\
+\midrule
+EX11 & 70 & 70 & 70 & 70.80 & 0.92 & 4/10 \\
+EX21 & --- & 74 & 74 & 75.60 & 2.22 & 5/10 \\
+EX41 & --- & 72 & 72 & 72.60 & 1.26 & 7/10 \\
+EX51 & 59 & 59 & 59 & 60.60 & 0.84 & 2/10 \\
+EX71 & --- & 81 & 81 & 82.30 & 0.82 & 1/10 \\
+EX81 & --- & 91 & 97 & 98.70 & 1.34 & 0/10 \\
+EX91 & --- & 82 & 82 & 83.30 & 1.34 & 4/10 \\
+EX12 & 56 & 56 & 56 & 58.60 & 1.90 & 2/10 \\
+EX22 & 61 & 61 & 63 & 64.10 & 0.99 & 0/10 \\
+EX42 & --- & 56 & 56 & 59.60 & 1.58 & 1/10 \\
+EX52 & 47 & 47 & 48 & 49.40 & 0.70 & 0/10 \\
+EX72 & --- & 61$^{\dagger}$ & 64 & 66.50 & 1.96 & 0/10 \\
+EX82 & --- & 80 & 85 & 86.50 & 1.43 & 0/10 \\
+EX92 & 69 & 69 & 69 & 72.60 & 1.43 & 1/10 \\
+EX13 & 62 & 62 & 62 & 62.30 & 0.48 & 7/10 \\
+EX23 & --- & 67 & 67 & 68.00 & 0.94 & 4/10 \\
+EX43 & --- & 61 & 61 & 63.90 & 2.13 & 1/10 \\
+EX53 & 52 & 52 & 52 & 53.70 & 1.34 & 3/10 \\
+EX73 & --- & 66 & 69 & 71.80 & 1.62 & 0/10 \\
+EX83 & --- & 84 & 86 & 90.60 & 2.95 & 0/10 \\
+EX93 & --- & 73 & 74 & 74.90 & 0.88 & 0/10 \\
+EX14 & 78 & 78 & 78 & 78.60 & 0.97 & 7/10 \\
+EX24 & --- & 84 & 84 & 86.50 & 1.08 & 1/10 \\
+EX44 & --- & 80 & 80 & 80.80 & 1.14 & 6/10 \\
+EX54 & 64 & 64 & 67 & 68.70 & 1.06 & 0/10 \\
+EX74 & --- & 94 & 95 & 98.10 & 2.38 & 0/10 \\
+EX84 & --- & 101 & 106 & 108.20 & 1.62 & 0/10 \\
+EX94 & --- & 87 & 87 & 89.30 & 2.21 & 4/10 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\
+\end{tabular}
+\end{table}
+
+The best TR-LNS value equals the published figure on $17$ of $28$ instances and never improves on it ($0$ better, $17$ ties, $11$ worse). If the EX72 reference is updated from $61$ to the later published feasible record of $60$~\cite{b17}, replayed as feasible on the files used here, the best (mean) RPD becomes $1.57\%$ ($4.26\%$). The gap is largest on the Jobset08 layouts ($97$ versus $91$ on Layout1; $85$, $86$, and $106$ versus $80$, $84$, and $101$ on Layouts 2--4). The raw files of~\cite{b12} were not available.
+
+\subsection{Mid-size FAST Instances}
+\label{sec:mid}
+To test whether job-level route reconstruction has a clearer edge on larger shops, six FAST Brandimarte extensions were run with the original processing files and the published travel matrix of matching machine count. Two homogeneous AGVs are assumed (the FAST header stores flexibility, not a vehicle count). Jobs and AGVs start at the LU depot, $C_{\max}$ is the last operation finish, and the budget and decoder are as in Section~\ref{sec:exp}. Seeds are $\{1,\ldots,5\}$. The comparison is intra-method: unread Homayouni or Meng tables are not used as references.
+
+\begin{table}[!t]
+\centering
+\caption{Six FAST Brandimarte extensions, $110{,}000$ evaluations, five seeds, two AGVs, same earliest-delivery decoder. Entries are best/mean makespan. Means of instance bests and means are unweighted.}
+\label{tab:mid}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrr cccc}
+\toprule
+Inst. & Ops & $m$ & GA & LNS & V2 & TR-LNS \\
+\midrule
+Mk01 & 55 & 6 & 189/196.4 & 190/198.4 & 190/198.4 & 189/196.4 \\
+Mk02 & 58 & 6 & 146/153.6 & 141/143.6 & 139/144.8 & 138/147.2 \\
+Mk04 & 90 & 8 & 267/276.0 & 278/280.8 & 278/280.8 & 278/280.2 \\
+Mk05 & 106 & 4 & 336/344.6 & 334/348.0 & 334/346.0 & 338/348.8 \\
+Mk07 & 100 & 5 & 325/342.8 & 313/329.6 & 319/335.0 & 314/333.4 \\
+Mk03 & 150 & 8 & 410/434.4 & 421/437.0 & 432/441.6 & 430/449.4 \\
+\midrule
+Avg. & & & 278.8/291.3 & 279.5/289.6 & 282.0/291.1 & 281.2/292.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mid} does not show a clearer advantage for the job-level route operator than on the 28 EX set. TR-LNS versus V2 means are mixed ($3$/$0$/$3$, $p=0.8438$). Conventional LNS has the lowest unweighted mean of instance means ($289.6$), then V2 ($291.1$), the genetic algorithm ($291.3$), and TR-LNS ($292.6$); no method is uniformly best. On the 30 TR-LNS runs the route operator used $1.29\%$ of the evaluations, with a $6.0\%$ strict-improvement rate, so the neighborhood is active but does not yield a better average incumbent. A limited Layout1 screen of bottleneck selection, a stagnation trigger, and a travel-and-processing candidate screen did not improve on the bounded-enumeration operator (seven instances, three seeds) and was not adopted.

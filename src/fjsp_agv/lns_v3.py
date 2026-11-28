@@ -74,6 +74,13 @@ class LNS3Config:
     agv_mode: str = "position"  # position | operation | dynamic
     use_job_route: bool = False
     job_route_prob: float = 0.30
+    job_route_gen: str = "enum"  # enum | score_mix
+    job_route_lambda: float = 1.0
+    job_route_beam: int = 32
+    job_route_n_random: int = 16
+    job_route_select: str = "uniform_critical"  # uniform_critical | transport_bottleneck
+    job_route_trigger: str = "fixed"  # fixed | stagnation
+    job_route_partial: int = 0  # 0 = whole job; 2–4 = max consecutive ops
 
 
 
@@ -475,21 +482,39 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
         else:
             parent_c, parent = pool[rng.randrange(min(len(pool), max(2, pool_cap // 2)))]
 
-        if cfg.use_job_route and left > 40 and rng.random() < cfg.job_route_prob:
+        route_p = cfg.job_route_prob
+        if cfg.job_route_trigger == "stagnation":
+            route_p = 0.10 + 0.70 * min(max(stagnate, 0), 8) / 8.0
+        if cfg.use_job_route and left > 40 and rng.random() < route_p:
             from .fair_search import _Budget, _job_route_search
+            from .job_route import n_changed_machines, record_outcome
 
             cap = min(left - 10, 400)
             bud = _Budget(cap, agv_mode=cfg.agv_mode)
-            routed = _job_route_search(inst, parent, rng, bud)
+            routed = _job_route_search(
+                inst, parent, rng, bud,
+                job_select=cfg.job_route_select,
+                route_gen=cfg.job_route_gen,
+                lambda_h=cfg.job_route_lambda,
+                n_beam=cfg.job_route_beam,
+                n_random=cfg.job_route_n_random,
+                partial_span=cfg.job_route_partial,
+            )
             evaluations += bud.used
             left = cfg.max_evaluations - evaluations
             if routed is not None and left > 0:
                 sc_r = decode(inst, routed, validate=False, agv_mode=cfg.agv_mode).cmax
                 evaluations += 1
                 left = cfg.max_evaluations - evaluations
+                n_ch = n_changed_machines(
+                    parent.machine_assign, routed.machine_assign,
+                    range(len(parent.machine_assign)),
+                )
+                record_outcome(parent_c, sc_r, n_ch)
                 if sc_r + 1e-12 < parent_c:
                     parent, parent_c = routed, sc_r
                 if sc_r + 1e-12 < best_c:
+                    # Update the global best immediately so a later destroy cannot drop it.
                     best, best_c = routed, sc_r
                     history.append(best_c)
                     stagnate = 0

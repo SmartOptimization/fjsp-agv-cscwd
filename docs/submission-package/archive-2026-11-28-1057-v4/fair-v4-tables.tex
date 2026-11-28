@@ -1,0 +1,107 @@
+\subsection{Comparison with Existing Algorithms}
+\label{sec:compare}
+\begin{table}[!t]
+\centering
+\caption{Same-budget comparison on Layout1 ($110{,}000$ evaluations, 10 seeds, same earliest-delivery decoder). The reference is the CP-SAT optimum. Hits count matching runs. Wall is the mean runtime of TR-LNS, in seconds.}
+\label{tab:cmp}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lr rrr rrr rrr r}
+\toprule
+ &  & \multicolumn{3}{c}{GA} & \multicolumn{3}{c}{LNS} & \multicolumn{3}{c}{TR-LNS} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Inst. & Ref. & Best & Mean & Hits & Best & Mean & Hits & Best & Mean & Hits & Wall \\
+\midrule
+J1 & 70 & 70 & 73.50 & 1 & 70 & 71.50 & 4 & 70 & 70.80 & 4 & 6.24 \\
+J2 & 74 & 74 & 77.20 & 3 & 74 & 76.30 & 2 & 74 & 75.60 & 5 & 7.16 \\
+J4 & 72 & 72 & 75.40 & 2 & 72 & 72.20 & 8 & 72 & 72.60 & 7 & 8.25 \\
+J5 & 59 & 59 & 61.50 & 2 & 59 & 60.90 & 1 & 59 & 60.60 & 2 & 6.02 \\
+J7 & 81 & 81 & 86.00 & 1 & 81 & 82.30 & 1 & 81 & 82.30 & 1 & 24.23 \\
+J8 & 91 & 98 & 102.30 & 0 & 97 & 99.10 & 0 & 97 & 98.70 & 0 & 8.90 \\
+J9 & 82 & 82 & 84.90 & 1 & 82 & 83.90 & 2 & 82 & 83.30 & 4 & 8.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+\label{sec:abl}
+\begin{table}[!t]
+\centering
+\caption{$2\times 2$ ablation on all 28 EX instances ($110{,}000$ evaluations, 10 seeds). V1 is the position-based predecessor without job-level routes; V2 adds earliest-delivery assignment; V3 adds job-level routes on the position-based decoder; V4 is the proposed algorithm. RPD is versus the 28 IVNDGA values. Hits (L1) are Layout1 runs matching the CP-SAT optimum, out of 70.}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Variant & Dyn. & Route & Best RPD & Mean RPD & Time (s) & L1 hits \\
+\midrule
+V1 & No & No & 2.63\% & 6.36\% & 6.95 & 17/70 \\
+V2 & Yes & No & 1.67\% & 4.23\% & 9.67 & 20/70 \\
+V3 & No & Yes & 2.31\% & 6.14\% & 10.29 & 20/70 \\
+V4 & Yes & Yes & 1.51\% & 4.20\% & 12.37 & 23/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results on 28 Instances}
+\label{sec:all28}
+\begin{table}[!t]
+\centering
+\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\cite{b11,b12}. TR-LNS: $110{,}000$ evaluations, 10 seeds, earliest-delivery assignment, and job-level route reconstruction. Hits are against the IVNDGA value.}
+\label{tab:jia}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Inst. & MILP & IVNDGA & Best & Mean & Std & Hits \\
+\midrule
+EX11 & 70 & 70 & 70 & 70.80 & 0.92 & 4/10 \\
+EX21 & --- & 74 & 74 & 75.60 & 2.22 & 5/10 \\
+EX41 & --- & 72 & 72 & 72.60 & 1.26 & 7/10 \\
+EX51 & 59 & 59 & 59 & 60.60 & 0.84 & 2/10 \\
+EX71 & --- & 81 & 81 & 82.30 & 0.82 & 1/10 \\
+EX81 & --- & 91 & 97 & 98.70 & 1.34 & 0/10 \\
+EX91 & --- & 82 & 82 & 83.30 & 1.34 & 4/10 \\
+EX12 & 56 & 56 & 56 & 58.60 & 1.90 & 2/10 \\
+EX22 & 61 & 61 & 63 & 64.10 & 0.99 & 0/10 \\
+EX42 & --- & 56 & 56 & 59.60 & 1.58 & 1/10 \\
+EX52 & 47 & 47 & 48 & 49.40 & 0.70 & 0/10 \\
+EX72 & --- & 61$^{\dagger}$ & 64 & 66.50 & 1.96 & 0/10 \\
+EX82 & --- & 80 & 85 & 86.50 & 1.43 & 0/10 \\
+EX92 & 69 & 69 & 69 & 72.60 & 1.43 & 1/10 \\
+EX13 & 62 & 62 & 62 & 62.30 & 0.48 & 7/10 \\
+EX23 & --- & 67 & 67 & 68.00 & 0.94 & 4/10 \\
+EX43 & --- & 61 & 61 & 63.90 & 2.13 & 1/10 \\
+EX53 & 52 & 52 & 52 & 53.70 & 1.34 & 3/10 \\
+EX73 & --- & 66 & 69 & 71.80 & 1.62 & 0/10 \\
+EX83 & --- & 84 & 86 & 90.60 & 2.95 & 0/10 \\
+EX93 & --- & 73 & 74 & 74.90 & 0.88 & 0/10 \\
+EX14 & 78 & 78 & 78 & 78.60 & 0.97 & 7/10 \\
+EX24 & --- & 84 & 84 & 86.50 & 1.08 & 1/10 \\
+EX44 & --- & 80 & 80 & 80.80 & 1.14 & 6/10 \\
+EX54 & 64 & 64 & 67 & 68.70 & 1.06 & 0/10 \\
+EX74 & --- & 94 & 95 & 98.10 & 2.38 & 0/10 \\
+EX84 & --- & 101 & 106 & 108.20 & 1.62 & 0/10 \\
+EX94 & --- & 87 & 87 & 89.30 & 2.21 & 4/10 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{All 28 EX instances, same budget and earliest-delivery decoder. RPD is versus the 28 IVNDGA values. Hits count instance-seed pairs that match the IVNDGA value, out of 280.}
+\label{tab:all28}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Mean std & Time (s) & Hits \\
+\midrule
+GA & 2.11\% & 7.12\% & 2.59 & 11.50 & 25/280 \\
+LNS & 1.87\% & 4.59\% & 1.36 & 11.39 & 49/280 \\
+TR-LNS & 1.51\% & 4.20\% & 1.41 & 12.37 & 60/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

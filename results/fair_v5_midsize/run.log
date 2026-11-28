@@ -1,0 +1,2 @@
+2026-11-28 13:21:47 CST fair_v5 suite=midsize budget=110000 total=120 done=0 pending=120 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v5_midsize
+2026-11-28 14:16:06 CST finished suite=midsize ok=120 err=0 elapsed=3101.4s

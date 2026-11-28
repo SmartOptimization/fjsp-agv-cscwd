@@ -1,6 +1,6 @@
 # Reproducibility (CSCWD 2027 FJSP–AGV)
 
-**Stamp:** 2026-11-28 10:57:45 CST Asia/Shanghai — official tables from fair v4 (`tr_lns`) + same-decoder baselines + $2\times 2$ ablation (V1 reused from fair P0; V3 newly run)
+**Stamp:** 2026-11-28 14:31:40 CST Asia/Shanghai — v5 package; official EX tables remain fair v4 (`tr_lns`); new mid-size and Layout1 screen CSVs under `results/fair_v5_*`
 **Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)
 **Scope:** how to smoke-run LNS / Exact and where key numbers live. **No EasyChair submit. No PR #1 merge.**
 
@@ -13,12 +13,17 @@
 - The proposed algorithm in the current paper is TR-LNS (`tr_lns`: earliest-delivery AGV assignment + job-level route). It does **not** improve on any published IVNDGA value. Jobset08 Layout1 proposed best is 97, not the certified 91 and not the position-based V1 best of 95. Meng 2025 Table VIII and Yao 2025’s 15 proved EX instances remain unread.
 - Most of the mean-RPD reduction from the position-based predecessor (V1: 2.63%/6.36%) to TR-LNS (1.51%/4.20%) is already present when earliest-delivery assignment is used alone (V2: 1.67%/4.23%). The job-route operator is a modest Best-RPD / Layout1 hit-rate edge (V4 vs V2 means 13/2/13, Wilcoxon p=0.4949).
 
+- v5 mid-size (FAST Brandimarte Mk01, Mk02, Mk04, Mk05, Mk07, Mk03; 2 AGVs; 110,000 evaluations; 5 seeds) does not show a clearer job-route edge: unweighted mean of instance means is LNS 289.57, V2 291.10, GA 291.30, V4 292.57 (V4 vs V2 3/0/3, p=0.8438). See `results/fair_v5_midsize/`.
+- A Layout1 screen of bottleneck selection, a stagnation trigger, and a travel-and-processing candidate screen did not beat v4 `tr_lns` (`results/fair_v5_screen/`). Those variants were not adopted; the 28 EX tables were not rerun.
+- The full Meng 2025 paper was not obtained. Do not treat Meng GitHub feasible records as proved optima. A published MkT03 record of 313 did not replay on this parse.
+
+
 ## Environment
 
 ```bash
-# System Python used for the v4 runs
+# System Python used for the v4 EX runs and the v5 mid-size / screen runs
 python3 -c "import sys,ortools; print(sys.version); print(ortools.__version__)"
-# Box used for the v4 paper: Python 3.13.5, OR-Tools 9.15.6755, Linux KVM, Intel Xeon, 8 cores at 2.40 GHz, two concurrent workers.
+# Box used for the v4 EX paper and the v5 mid-size/screen runs: Python 3.13.5, OR-Tools 9.15.6755, Linux KVM, Intel Xeon, 8 cores at 2.40 GHz, two concurrent workers.
 ROOT=/workspace/fjsp-agv-cscwd
 cd "$ROOT"
 ```

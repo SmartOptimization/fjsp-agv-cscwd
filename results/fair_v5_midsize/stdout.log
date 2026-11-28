@@ -1,0 +1,134 @@
+fair_v5 suite=midsize budget=110000 total=120 done=0 pending=120 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v5_midsize
+ok Mk01 FAST ga seed=1 best=189.0 wall=25.2751s
+ok Mk01 FAST ga seed=2 best=192.0 wall=25.4773s
+ok Mk01 FAST ga seed=3 best=196.0 wall=25.6387s
+ok Mk01 FAST ga seed=4 best=210.0 wall=25.7292s
+ok Mk01 FAST lns seed=1 best=190.0 wall=24.1s
+ok Mk01 FAST ga seed=5 best=195.0 wall=25.457s
+ok Mk01 FAST lns seed=2 best=203.0 wall=23.9441s
+ok Mk01 FAST lns seed=3 best=199.0 wall=24.44s
+ok Mk01 FAST lns seed=4 best=203.0 wall=24.0558s
+ok Mk01 FAST lns seed=5 best=197.0 wall=24.1409s
+progress 10/120 ok=10 err=0
+ok Mk01 FAST tr_lns_dyn seed=1 best=190.0 wall=23.7833s
+ok Mk01 FAST tr_lns_dyn seed=2 best=203.0 wall=23.8454s
+ok Mk01 FAST tr_lns_dyn seed=3 best=199.0 wall=24.5502s
+ok Mk01 FAST tr_lns_dyn seed=4 best=203.0 wall=25.0262s
+ok Mk01 FAST tr_lns_dyn seed=5 best=197.0 wall=24.1829s
+ok Mk01 FAST tr_lns seed=1 best=190.0 wall=24.0317s
+ok Mk01 FAST tr_lns seed=2 best=203.0 wall=23.8401s
+ok Mk01 FAST tr_lns seed=3 best=189.0 wall=24.1544s
+ok Mk01 FAST tr_lns seed=4 best=203.0 wall=24.3171s
+ok Mk01 FAST tr_lns seed=5 best=197.0 wall=24.1669s
+progress 20/120 ok=20 err=0
+ok Mk02 FAST ga seed=1 best=155.0 wall=26.1075s
+ok Mk02 FAST ga seed=2 best=147.0 wall=25.6365s
+ok Mk02 FAST ga seed=3 best=161.0 wall=25.8246s
+ok Mk02 FAST ga seed=4 best=159.0 wall=25.6489s
+ok Mk02 FAST ga seed=5 best=146.0 wall=25.2496s
+ok Mk02 FAST lns seed=1 best=148.0 wall=24.7832s
+ok Mk02 FAST lns seed=2 best=144.0 wall=24.2659s
+ok Mk02 FAST lns seed=3 best=141.0 wall=24.6558s
+ok Mk02 FAST lns seed=4 best=143.0 wall=24.5856s
+ok Mk02 FAST lns seed=5 best=142.0 wall=24.5403s
+progress 30/120 ok=30 err=0
+ok Mk02 FAST tr_lns_dyn seed=1 best=148.0 wall=24.8048s
+ok Mk02 FAST tr_lns_dyn seed=2 best=139.0 wall=24.7086s
+ok Mk02 FAST tr_lns_dyn seed=3 best=144.0 wall=24.8808s
+ok Mk02 FAST tr_lns_dyn seed=4 best=145.0 wall=24.8669s
+ok Mk02 FAST tr_lns_dyn seed=5 best=148.0 wall=25.0605s
+ok Mk02 FAST tr_lns seed=1 best=156.0 wall=25.1622s
+ok Mk02 FAST tr_lns seed=2 best=150.0 wall=26.5441s
+ok Mk02 FAST tr_lns seed=3 best=138.0 wall=27.1238s
+ok Mk02 FAST tr_lns seed=4 best=144.0 wall=30.0067s
+ok Mk02 FAST tr_lns seed=5 best=148.0 wall=29.5024s
+progress 40/120 ok=40 err=0
+ok Mk04 FAST ga seed=1 best=267.0 wall=48.4847s
+ok Mk04 FAST ga seed=2 best=271.0 wall=47.9686s
+ok Mk04 FAST ga seed=3 best=289.0 wall=48.3194s
+ok Mk04 FAST ga seed=4 best=281.0 wall=48.4954s
+ok Mk04 FAST lns seed=1 best=286.0 wall=48.1884s
+ok Mk04 FAST ga seed=5 best=272.0 wall=51.0276s
+ok Mk04 FAST lns seed=2 best=278.0 wall=47.3884s
+ok Mk04 FAST lns seed=3 best=280.0 wall=46.9472s
+ok Mk04 FAST lns seed=4 best=279.0 wall=46.1118s
+ok Mk04 FAST lns seed=5 best=281.0 wall=46.2324s
+progress 50/120 ok=50 err=0
+ok Mk04 FAST tr_lns_dyn seed=1 best=286.0 wall=45.785s
+ok Mk04 FAST tr_lns_dyn seed=2 best=278.0 wall=45.8199s
+ok Mk04 FAST tr_lns_dyn seed=3 best=280.0 wall=45.7933s
+ok Mk04 FAST tr_lns_dyn seed=4 best=279.0 wall=45.574s
+ok Mk04 FAST tr_lns_dyn seed=5 best=281.0 wall=45.5151s
+ok Mk04 FAST tr_lns seed=1 best=283.0 wall=45.299s
+ok Mk04 FAST tr_lns seed=2 best=278.0 wall=44.9161s
+ok Mk04 FAST tr_lns seed=3 best=280.0 wall=45.3246s
+ok Mk04 FAST tr_lns seed=4 best=279.0 wall=44.7156s
+ok Mk04 FAST tr_lns seed=5 best=281.0 wall=44.6453s
+progress 60/120 ok=60 err=0
+ok Mk05 FAST ga seed=1 best=351.0 wall=55.7418s
+ok Mk05 FAST ga seed=2 best=342.0 wall=56.5123s
+ok Mk05 FAST ga seed=3 best=356.0 wall=56.4338s
+ok Mk05 FAST ga seed=4 best=336.0 wall=56.4585s
+ok Mk05 FAST ga seed=5 best=338.0 wall=56.4959s
+ok Mk05 FAST lns seed=1 best=345.0 wall=54.8967s
+ok Mk05 FAST lns seed=2 best=342.0 wall=54.81s
+ok Mk05 FAST lns seed=3 best=334.0 wall=54.8687s
+ok Mk05 FAST lns seed=4 best=369.0 wall=55.3751s
+ok Mk05 FAST lns seed=5 best=350.0 wall=55.3215s
+progress 70/120 ok=70 err=0
+ok Mk05 FAST tr_lns_dyn seed=1 best=345.0 wall=55.0234s
+ok Mk05 FAST tr_lns_dyn seed=2 best=347.0 wall=55.2676s
+ok Mk05 FAST tr_lns_dyn seed=3 best=334.0 wall=54.6933s
+ok Mk05 FAST tr_lns_dyn seed=4 best=353.0 wall=54.9143s
+ok Mk05 FAST tr_lns_dyn seed=5 best=351.0 wall=55.0825s
+ok Mk05 FAST tr_lns seed=1 best=346.0 wall=54.8151s
+ok Mk05 FAST tr_lns seed=2 best=344.0 wall=54.9842s
+ok Mk05 FAST tr_lns seed=3 best=338.0 wall=55.2612s
+ok Mk05 FAST tr_lns seed=4 best=369.0 wall=55.0689s
+ok Mk05 FAST tr_lns seed=5 best=347.0 wall=55.1843s
+progress 80/120 ok=80 err=0
+ok Mk07 FAST ga seed=1 best=325.0 wall=64.8522s
+ok Mk07 FAST ga seed=2 best=377.0 wall=65.5294s
+ok Mk07 FAST ga seed=3 best=353.0 wall=53.0283s
+ok Mk07 FAST ga seed=4 best=332.0 wall=52.4333s
+ok Mk07 FAST lns seed=1 best=313.0 wall=48.6976s
+ok Mk07 FAST ga seed=5 best=327.0 wall=50.4088s
+ok Mk07 FAST lns seed=3 best=322.0 wall=48.5147s
+ok Mk07 FAST lns seed=2 best=330.0 wall=49.1351s
+ok Mk07 FAST lns seed=4 best=347.0 wall=48.7723s
+ok Mk07 FAST lns seed=5 best=336.0 wall=49.6288s
+progress 90/120 ok=90 err=0
+ok Mk07 FAST tr_lns_dyn seed=1 best=319.0 wall=49.4237s
+ok Mk07 FAST tr_lns_dyn seed=2 best=334.0 wall=49.8544s
+ok Mk07 FAST tr_lns_dyn seed=3 best=319.0 wall=48.8231s
+ok Mk07 FAST tr_lns_dyn seed=4 best=347.0 wall=50.1275s
+ok Mk07 FAST tr_lns_dyn seed=5 best=356.0 wall=77.272s
+ok Mk07 FAST tr_lns seed=1 best=319.0 wall=77.5042s
+ok Mk07 FAST tr_lns seed=2 best=329.0 wall=51.1219s
+ok Mk07 FAST tr_lns seed=3 best=314.0 wall=51.2513s
+ok Mk07 FAST tr_lns seed=4 best=347.0 wall=51.1512s
+ok Mk07 FAST tr_lns seed=5 best=358.0 wall=51.8609s
+progress 100/120 ok=100 err=0
+ok Mk03 FAST ga seed=1 best=451.0 wall=101.8312s
+ok Mk03 FAST ga seed=2 best=439.0 wall=101.6912s
+ok Mk03 FAST ga seed=3 best=438.0 wall=98.4832s
+ok Mk03 FAST ga seed=4 best=410.0 wall=98.4215s
+ok Mk03 FAST ga seed=5 best=434.0 wall=99.0181s
+ok Mk03 FAST lns seed=1 best=421.0 wall=95.4023s
+ok Mk03 FAST lns seed=2 best=457.0 wall=109.9611s
+ok Mk03 FAST lns seed=3 best=431.0 wall=109.7914s
+ok Mk03 FAST lns seed=4 best=431.0 wall=98.0778s
+ok Mk03 FAST lns seed=5 best=445.0 wall=99.2279s
+progress 110/120 ok=110 err=0
+ok Mk03 FAST tr_lns_dyn seed=1 best=432.0 wall=96.5708s
+ok Mk03 FAST tr_lns_dyn seed=2 best=457.0 wall=97.4081s
+ok Mk03 FAST tr_lns_dyn seed=3 best=443.0 wall=101.183s
+ok Mk03 FAST tr_lns_dyn seed=4 best=443.0 wall=101.4079s
+ok Mk03 FAST tr_lns_dyn seed=5 best=433.0 wall=104.8845s
+ok Mk03 FAST tr_lns seed=1 best=430.0 wall=107.2095s
+ok Mk03 FAST tr_lns seed=2 best=481.0 wall=112.2195s
+ok Mk03 FAST tr_lns seed=3 best=447.0 wall=113.058s
+ok Mk03 FAST tr_lns seed=4 best=434.0 wall=109.2356s
+ok Mk03 FAST tr_lns seed=5 best=455.0 wall=108.8173s
+progress 120/120 ok=120 err=0
+finished suite=midsize ok=120 err=0 elapsed=3101.4s

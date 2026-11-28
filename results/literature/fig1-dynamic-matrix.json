@@ -1,0 +1,376 @@
+{
+  "stamp": "2026-11-28 13:13:24 CST",
+  "decoder": "dynamic earliest-delivery; ties = smaller AGV id; A genes ignored",
+  "instance": "Jobset05+Layout2 (EX52)",
+  "job": 5,
+  "eligible": {
+    "O5_1": [
+      3,
+      4,
+      2
+    ],
+    "O5_2": [
+      1,
+      2,
+      4
+    ]
+  },
+  "incumbent_cmax": 57.0,
+  "incumbent_route": [
+    2,
+    2
+  ],
+  "improved_cmax": 56.0,
+  "improved_route": [
+    4,
+    4
+  ],
+  "note": "(a) single_op_neighbours are every one-operation machine change of the whole incumbent schedule, not only job 5. (b) job5_route_matrix is the Cartesian product of job 5's eligible machines; only those two machines vary.",
+  "single_op_neighbours": {
+    "n": 26,
+    "n_better": 0,
+    "n_equal": 0,
+    "n_worse": 26,
+    "all": [
+      {
+        "job_id": 1,
+        "op": 1,
+        "g": 0,
+        "from_m": 2,
+        "to_m": 1,
+        "cmax": 58.0,
+        "delta": 1.0
+      },
+      {
+        "job_id": 1,
+        "op": 1,
+        "g": 0,
+        "from_m": 2,
+        "to_m": 3,
+        "cmax": 63.0,
+        "delta": 6.0
+      },
+      {
+        "job_id": 1,
+        "op": 2,
+        "g": 1,
+        "from_m": 4,
+        "to_m": 2,
+        "cmax": 69.0,
+        "delta": 12.0
+      },
+      {
+        "job_id": 1,
+        "op": 2,
+        "g": 1,
+        "from_m": 4,
+        "to_m": 3,
+        "cmax": 64.0,
+        "delta": 7.0
+      },
+      {
+        "job_id": 1,
+        "op": 3,
+        "g": 2,
+        "from_m": 4,
+        "to_m": 2,
+        "cmax": 68.0,
+        "delta": 11.0
+      },
+      {
+        "job_id": 1,
+        "op": 3,
+        "g": 2,
+        "from_m": 4,
+        "to_m": 1,
+        "cmax": 82.0,
+        "delta": 25.0
+      },
+      {
+        "job_id": 2,
+        "op": 1,
+        "g": 3,
+        "from_m": 3,
+        "to_m": 1,
+        "cmax": 61.0,
+        "delta": 4.0
+      },
+      {
+        "job_id": 2,
+        "op": 1,
+        "g": 3,
+        "from_m": 3,
+        "to_m": 2,
+        "cmax": 67.0,
+        "delta": 10.0
+      },
+      {
+        "job_id": 2,
+        "op": 2,
+        "g": 4,
+        "from_m": 3,
+        "to_m": 2,
+        "cmax": 77.0,
+        "delta": 20.0
+      },
+      {
+        "job_id": 2,
+        "op": 2,
+        "g": 4,
+        "from_m": 3,
+        "to_m": 4,
+        "cmax": 62.0,
+        "delta": 5.0
+      },
+      {
+        "job_id": 2,
+        "op": 3,
+        "g": 5,
+        "from_m": 1,
+        "to_m": 2,
+        "cmax": 72.0,
+        "delta": 15.0
+      },
+      {
+        "job_id": 2,
+        "op": 3,
+        "g": 5,
+        "from_m": 1,
+        "to_m": 3,
+        "cmax": 68.0,
+        "delta": 11.0
+      },
+      {
+        "job_id": 3,
+        "op": 1,
+        "g": 6,
+        "from_m": 3,
+        "to_m": 1,
+        "cmax": 58.0,
+        "delta": 1.0
+      },
+      {
+        "job_id": 3,
+        "op": 1,
+        "g": 6,
+        "from_m": 3,
+        "to_m": 4,
+        "cmax": 58.0,
+        "delta": 1.0
+      },
+      {
+        "job_id": 3,
+        "op": 2,
+        "g": 7,
+        "from_m": 3,
+        "to_m": 4,
+        "cmax": 83.0,
+        "delta": 26.0
+      },
+      {
+        "job_id": 3,
+        "op": 2,
+        "g": 7,
+        "from_m": 3,
+        "to_m": 2,
+        "cmax": 75.0,
+        "delta": 18.0
+      },
+      {
+        "job_id": 3,
+        "op": 3,
+        "g": 8,
+        "from_m": 3,
+        "to_m": 1,
+        "cmax": 68.0,
+        "delta": 11.0
+      },
+      {
+        "job_id": 3,
+        "op": 3,
+        "g": 8,
+        "from_m": 3,
+        "to_m": 2,
+        "cmax": 66.0,
+        "delta": 9.0
+      },
+      {
+        "job_id": 4,
+        "op": 1,
+        "g": 9,
+        "from_m": 2,
+        "to_m": 4,
+        "cmax": 76.0,
+        "delta": 19.0
+      },
+      {
+        "job_id": 4,
+        "op": 1,
+        "g": 9,
+        "from_m": 2,
+        "to_m": 3,
+        "cmax": 76.0,
+        "delta": 19.0
+      },
+      {
+        "job_id": 4,
+        "op": 2,
+        "g": 10,
+        "from_m": 2,
+        "to_m": 3,
+        "cmax": 72.0,
+        "delta": 15.0
+      },
+      {
+        "job_id": 4,
+        "op": 2,
+        "g": 10,
+        "from_m": 2,
+        "to_m": 1,
+        "cmax": 84.0,
+        "delta": 27.0
+      },
+      {
+        "job_id": 5,
+        "op": 1,
+        "g": 11,
+        "from_m": 2,
+        "to_m": 3,
+        "cmax": 75.0,
+        "delta": 18.0
+      },
+      {
+        "job_id": 5,
+        "op": 1,
+        "g": 11,
+        "from_m": 2,
+        "to_m": 4,
+        "cmax": 65.0,
+        "delta": 8.0
+      },
+      {
+        "job_id": 5,
+        "op": 2,
+        "g": 12,
+        "from_m": 2,
+        "to_m": 1,
+        "cmax": 66.0,
+        "delta": 9.0
+      },
+      {
+        "job_id": 5,
+        "op": 2,
+        "g": 12,
+        "from_m": 2,
+        "to_m": 4,
+        "cmax": 66.0,
+        "delta": 9.0
+      }
+    ]
+  },
+  "job5_route_matrix": {
+    "row_axis": "O5,1 eligible machines in instance order",
+    "col_axis": "O5,2 eligible machines in instance order",
+    "rows": [
+      {
+        "first_machine": 3,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 73.0,
+            "delta": 16.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 75.0,
+            "delta": 18.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 73.0,
+            "delta": 16.0
+          }
+        ]
+      },
+      {
+        "first_machine": 4,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 63.0,
+            "delta": 6.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 65.0,
+            "delta": 8.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 56.0,
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "first_machine": 2,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 66.0,
+            "delta": 9.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 57.0,
+            "delta": 0.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 66.0,
+            "delta": 9.0
+          }
+        ]
+      }
+    ],
+    "known_cells": {
+      "(M2,M2)": 57.0,
+      "(M4,M2)": 65.0,
+      "(M2,M4)": 66.0,
+      "(M4,M4)": 56.0
+    }
+  },
+  "chromosome": {
+    "op_sequence": [
+      1,
+      2,
+      2,
+      5,
+      5,
+      3,
+      4,
+      1,
+      4,
+      1,
+      2,
+      3,
+      3
+    ],
+    "machine_assign": [
+      2,
+      4,
+      4,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "audit_ok": true
+}

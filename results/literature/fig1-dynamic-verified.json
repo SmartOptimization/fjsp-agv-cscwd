@@ -664,5 +664,91 @@
         "finish": 54.0
       }
     ]
-  }
+  },
+  "job5_route_matrix": {
+    "row_axis": "O5,1 eligible machines in instance order",
+    "col_axis": "O5,2 eligible machines in instance order",
+    "rows": [
+      {
+        "first_machine": 3,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 73.0,
+            "delta": 16.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 75.0,
+            "delta": 18.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 73.0,
+            "delta": 16.0
+          }
+        ]
+      },
+      {
+        "first_machine": 4,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 63.0,
+            "delta": 6.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 65.0,
+            "delta": 8.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 56.0,
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "first_machine": 2,
+        "cells": [
+          {
+            "second_machine": 1,
+            "cmax": 66.0,
+            "delta": 9.0
+          },
+          {
+            "second_machine": 2,
+            "cmax": 57.0,
+            "delta": 0.0
+          },
+          {
+            "second_machine": 4,
+            "cmax": 66.0,
+            "delta": 9.0
+          }
+        ]
+      }
+    ],
+    "known_cells": {
+      "(M2,M2)": 57.0,
+      "(M4,M2)": 65.0,
+      "(M2,M4)": 66.0,
+      "(M4,M4)": 56.0
+    }
+  },
+  "note": "(a) single_op_neighbours are every one-operation machine change of the whole incumbent schedule, not only job 5. (b) job5_route_matrix is the Cartesian product of job 5's eligible machines; only those two machines vary.",
+  "eligible": {
+    "O5_1": [
+      3,
+      4,
+      2
+    ],
+    "O5_2": [
+      1,
+      2,
+      4
+    ]
+  },
+  "matrix_stamp": "2026-11-28 13:13:24 CST"
 }
