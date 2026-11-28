@@ -1,0 +1,94 @@
+=== v6 diagnosis start 2026-11-28 21:27:49 CST Asia/Shanghai
+-- critical path (includes a few short LNS runs)
+critical aggregates {
+  "all_random": {
+    "n": 120,
+    "mean_official": 10.641666666666667,
+    "mean_tight": 9.008333333333333,
+    "mean_jaccard": 0.8672283231474408,
+    "sum_false_agv": 127,
+    "n_cases_with_false_agv": 76,
+    "sum_job_dom_bind": 441,
+    "sum_transport_bind": 1263,
+    "mean_extra_official": 1.6333333333333333
+  },
+  "all_short_lns": {
+    "n": 4,
+    "mean_official": 8.25,
+    "mean_tight": 7.25,
+    "mean_jaccard": 0.9,
+    "sum_false_agv": 2,
+    "n_cases_with_false_agv": 1,
+    "sum_job_dom_bind": 6,
+    "sum_transport_bind": 31,
+    "mean_extra_official": 1.0
+  },
+  "cp": {
+    "n": 2,
+    "mean_official": 8.0,
+    "mean_tight": 8.0,
+    "mean_jaccard": 1.0,
+    "sum_false_agv": 0,
+    "n_cases_with_false_agv": 0,
+    "sum_job_dom_bind": 2,
+    "sum_transport_bind": 18,
+    "mean_extra_official": 0.0
+  },
+  "Jobset08_random": {
+    "n": 40,
+    "mean_official": 13.1,
+    "mean_tight": 10.725,
+    "mean_jaccard": 0.8368378374076902,
+    "sum_false_agv": 55,
+    "n_cases_with_false_agv": 32,
+    "sum_job_dom_bind": 199,
+    "sum_transport_bind": 477,
+    "mean_extra_official": 2.375
+  },
+  "Jobset05_random": {
+    "n": 30,
+    "mean_official": 8.433333333333334,
+    "mean_tight": 7.3,
+    "mean_jaccard": 0.8841750841750842,
+    "sum_false_agv": 22,
+    "n_cases_with_false_agv": 16,
+    "sum_job_dom_bind": 90,
+    "sum_transport_bind": 266,
+    "mean_extra_official": 1.1333333333333333
+  },
+  "Jobset01_random": {
+    "n": 30,
+    "mean_official": 8.866666666666667,
+    "mean_tight": 7.5,
+    "mean_jaccard": 0.8632479557479557,
+    "sum_false_agv": 35,
+    "n_cases_with_false_agv": 19,
+    "sum_job_dom_bind": 98,
+    "sum_transport_bind": 271,
+    "mean_extra_official": 1.3666666666666667
+  },
+  "Jobset07_random": {
+    "n": 20,
+    "mean_official": 11.7,
+    "mean_tight": 10.4,
+    "mean_jaccard": 0.9085597041847041,
+    "sum_false_agv": 15,
+    "n_cases_with_false_agv": 9,
+    "sum_job_dom_bind": 54,
+    "sum_transport_bind": 249,
+    "mean_extra_official": 1.3
+  }
+}
+-- budget CSVs
+-- Jobset08 structure + probes (includes one 110k LNS)
+-- SA/elite + budget instrumented 110k runs
+Traceback (most recent call last):
+  File "/workspace/fjsp-agv-cscwd/scripts/fjsp_agv_v6_diagnose.py", line 703, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/fjsp-agv-cscwd/scripts/fjsp_agv_v6_diagnose.py", line 697, in main
+    sa = phase_sa_elite_and_budget_runs()
+  File "/workspace/fjsp-agv-cscwd/scripts/fjsp_agv_v6_diagnose.py", line 382, in phase_sa_elite_and_budget_runs
+    f"drop={rec['sa_worse_drop_rate']} dup={rec['dup_rate']:.3f}", flush=True)
+                                           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

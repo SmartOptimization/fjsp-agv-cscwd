@@ -336,6 +336,8 @@ def _job_route_search(
     n_beam: int = 32,
     n_random: int = 16,
     partial_span: int = 0,
+    seq_repair: int = 0,
+    seq_routes: int = 4,
 ) -> Chromosome | None:
     """Enumerate or screen machine routes of one job, scored by full decode.
 
@@ -386,6 +388,7 @@ def _job_route_search(
     base_mach = list(chrom.machine_assign)
     base_agv = list(chrom.agv_assign)
     best_c, best_sc = None, None
+    scored: list = []
     n = len(ops)
     if bud.agv_mode == "dynamic":
         agv_opts: list[tuple[int, ...]] = [tuple(base_agv[op.global_index] for op in ops)]
@@ -426,6 +429,27 @@ def _job_route_search(
                 break
             if best_sc is None or sc + 1e-12 < best_sc:
                 best_c, best_sc = cand, sc
+            scored.append((sc, cand, job_id))
+    if seq_repair > 0 and scored and bud.remaining() > 0:
+        from .job_route import sample_job_reinsertions
+        scored.sort(key=lambda x: x[0])
+        # Sequence-optimise the best few routes, including ones that did not
+        # improve under the parent sequence.
+        for sc0, base, jid in scored[: max(1, int(seq_routes))]:
+            if bud.remaining() <= 0:
+                break
+            trials = sample_job_reinsertions(
+                base.op_sequence, jid, rng, max_trials=int(seq_repair),
+            )
+            for new_seq in trials:
+                if bud.remaining() <= 0:
+                    break
+                cand = Chromosome(new_seq, base.machine_assign, base.agv_assign)
+                sc = bud.ev(inst, cand)
+                if sc is None:
+                    break
+                if best_sc is None or sc + 1e-12 < best_sc:
+                    best_c, best_sc = cand, sc
     record_call(bud.used - used0)
     return best_c
 

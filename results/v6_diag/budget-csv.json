@@ -1,0 +1,89 @@
+{
+  "stamp": "2026-11-28 21:27:52 CST Asia/Shanghai",
+  "files": {
+    "fair_v4": {
+      "n": 560,
+      "min_evals": 109991,
+      "max_evals": 110000,
+      "mean_evals": 109998.74821428572,
+      "n_lt_110000": 300,
+      "n_eq_110000": 260,
+      "n_gt_110000": 0,
+      "mean_wall_s": 11.020474285714286,
+      "mean_decode_per_s": 9981.308005670484,
+      "by_cell_mean_evals": {
+        "Jobset01|Layout1|tr_lns_dyn": 109999.3,
+        "Jobset01|Layout1|tr_lns": 109998.1,
+        "Jobset01|Layout2|tr_lns_dyn": 109998.9,
+        "Jobset01|Layout2|tr_lns": 109998.0,
+        "Jobset01|Layout3|tr_lns_dyn": 109999.5,
+        "Jobset01|Layout3|tr_lns": 109997.4,
+        "Jobset01|Layout4|tr_lns_dyn": 109997.5,
+        "Jobset01|Layout4|tr_lns": 109998.8
+      }
+    },
+    "fair_v4_baselines": {
+      "n": 560,
+      "min_evals": 109993,
+      "max_evals": 110000,
+      "mean_evals": 109999.57857142857,
+      "n_lt_110000": 97,
+      "n_eq_110000": 463,
+      "n_gt_110000": 0,
+      "mean_wall_s": 11.446828571428572,
+      "mean_decode_per_s": 9609.61177019711,
+      "by_cell_mean_evals": {
+        "Jobset01|Layout1|ga": 110000.0,
+        "Jobset01|Layout1|lns": 109999.7,
+        "Jobset01|Layout2|ga": 110000.0,
+        "Jobset01|Layout2|lns": 109998.7,
+        "Jobset01|Layout3|ga": 110000.0,
+        "Jobset01|Layout3|lns": 109998.9,
+        "Jobset01|Layout4|ga": 110000.0,
+        "Jobset01|Layout4|lns": 109998.8
+      }
+    },
+    "fair_v5_midsize": {
+      "n": 120,
+      "min_evals": 109996,
+      "max_evals": 110000,
+      "mean_evals": 109999.075,
+      "n_lt_110000": 52,
+      "n_eq_110000": 68,
+      "n_gt_110000": 0,
+      "mean_wall_s": 51.643054166666666,
+      "mean_decode_per_s": 2129.9877936150333,
+      "by_cell_mean_evals": {
+        "Mk01|FAST|ga": 110000.0,
+        "Mk01|FAST|lns": 109999.6,
+        "Mk01|FAST|tr_lns_dyn": 109999.0,
+        "Mk01|FAST|tr_lns": 109998.2,
+        "Mk02|FAST|ga": 110000.0,
+        "Mk02|FAST|lns": 109999.8,
+        "Mk02|FAST|tr_lns_dyn": 109998.0,
+        "Mk02|FAST|tr_lns": 109998.4
+      }
+    },
+    "fair_v5_screen": {
+      "n": 84,
+      "min_evals": 109991,
+      "max_evals": 110000,
+      "mean_evals": 109998.58333333333,
+      "n_lt_110000": 43,
+      "n_eq_110000": 41,
+      "n_gt_110000": 0,
+      "mean_wall_s": 7.022875000000001,
+      "mean_decode_per_s": 15662.899216251653,
+      "by_cell_mean_evals": {
+        "Jobset01|Layout1|tr_lns": 109997.33333333333,
+        "Jobset01|Layout1|tr_lns_bottleneck": 109998.33333333333,
+        "Jobset01|Layout1|tr_lns_adapt": 109995.66666666667,
+        "Jobset01|Layout1|tr_lns_combo": 109999.33333333333,
+        "Jobset02|Layout1|tr_lns": 109999.0,
+        "Jobset02|Layout1|tr_lns_bottleneck": 109999.0,
+        "Jobset02|Layout1|tr_lns_adapt": 109998.33333333333,
+        "Jobset02|Layout1|tr_lns_combo": 109997.0
+      }
+    }
+  }
+}

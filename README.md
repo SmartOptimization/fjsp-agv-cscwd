@@ -12,7 +12,7 @@ Headline results vs Jia et al. 2025 IVNDGA: TR-LNS best/mean RPD 1.51% (4.20%), 
 
 This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Meng 2025 Table VIII and Yao 2025’s list of 15 proved EX instances were not read.
 
-The compiled 6-page named PDF (CreationDate 2026-11-28 14:31:40 CST Asia/Shanghai, md5 `bb4e55a4ce7482eff1ea85369b4412a3`) is in `docs/ieee-build/` and `docs/submission-package/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). See `docs/camera-ready-delta-2026-11-28-v5.md`. The v4 10:57 CST build (md5 `d6d0d58f122c7789f27ffe1e1286caea`) is archived at `docs/ieee-build/archive-2026-11-28-1057-v4/`.
+The compiled 6-page named PDF (CreationDate 2026-11-28 21:37:03 CST Asia/Shanghai, md5 `5f8a67423a395b7c9814d199ef17183f`) is in `docs/ieee-build/` and `docs/submission-package/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). See `docs/camera-ready-delta-2026-11-28-v6.md`. The v5 14:31 CST build (md5 `bb4e55a4ce7482eff1ea85369b4412a3`) is archived at `docs/ieee-build/archive-2026-11-28-1431-v5/`.
 
 ## Layout
 
@@ -24,6 +24,7 @@ The compiled 6-page named PDF (CreationDate 2026-11-28 14:31:40 CST Asia/Shangha
 - `results/fair_v4_baselines/` — same-decoder GA and conventional LNS, 110k / 10-seed
 - `results/fair_v5_midsize/` — FAST Brandimarte mid-size (Mk01, Mk02, Mk04, Mk05, Mk07, Mk03), 2 AGVs, 110k / 5 seeds
 - `results/fair_v5_screen/` — Layout1 flag screen (not adopted)
+- `results/fair_v6_screen/` — mixed-set joint route-and-sequence screen (not adopted)
 - `results/fair_p1_ablation/` — V3 (`tr_lns_route_pos`), 110k / 10-seed
 - `results/fair_p0/` — position-based V1 archive (`tj_lns`, filter `budget==110000`)
 - `results/fair_p1/`, `results/fair_p1_baselines/` — v3 archives, not the v4 official numbers

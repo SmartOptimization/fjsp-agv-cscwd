@@ -1,6 +1,6 @@
 # Reproducibility (CSCWD 2027 FJSP–AGV)
 
-**Stamp:** 2026-11-28 14:31:40 CST Asia/Shanghai — v5 package; official EX tables remain fair v4 (`tr_lns`); new mid-size and Layout1 screen CSVs under `results/fair_v5_*`
+**Stamp:** 2026-11-28 21:37:03 CST Asia/Shanghai — v6 package; official method and EX/mid-size CSVs unchanged from v5; joint screen in `results/fair_v6_screen/` (not adopted)
 **Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)
 **Scope:** how to smoke-run LNS / Exact and where key numbers live. **No EasyChair submit. No PR #1 merge.**
 

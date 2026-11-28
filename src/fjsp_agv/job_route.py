@@ -199,3 +199,108 @@ def n_changed_machines(parent_m: Iterable[int], cand_m: Iterable[int], gs: Itera
     pm = list(parent_m)
     cm = list(cand_m)
     return sum(1 for g in gs if pm[g] != cm[g])
+
+
+def job_positions(seq: list[int] | tuple[int, ...], job_id: int) -> list[int]:
+    return [i for i, j in enumerate(seq) if j == job_id]
+
+
+def place_job_at(seq: list[int] | tuple[int, ...], job_id: int, positions: Iterable[int]) -> tuple[int, ...]:
+    """Rebuild a job-permutation sequence with job_id tokens at the given positions."""
+    n = len(seq)
+    pos = sorted(int(p) for p in positions)
+    if len(pos) != sum(1 for j in seq if j == job_id):
+        raise ValueError("position count must match the job token count")
+    if len(set(pos)) != len(pos) or any(p < 0 or p >= n for p in pos):
+        raise ValueError("invalid reinsertion positions")
+    others = [j for j in seq if j != job_id]
+    out = [0] * n
+    oi = 0
+    job_at = set(pos)
+    for i in range(n):
+        if i in job_at:
+            out[i] = job_id
+        else:
+            out[i] = others[oi]
+            oi += 1
+    return tuple(out)
+
+
+def sample_job_reinsertions(
+    seq: tuple[int, ...],
+    job_id: int,
+    rng: random.Random,
+    *,
+    max_trials: int,
+) -> list[tuple[int, ...]]:
+    """Limited sequence neighbours that only relocate the tokens of one job.
+
+    Single-occurrence relocations are enumerated when the legal window is
+    small, then a few full multi-occurrence re-placements are sampled.
+    The original sequence is not included.
+    """
+    n = len(seq)
+    pos0 = job_positions(seq, job_id)
+    k = len(pos0)
+    if k == 0 or max_trials <= 0:
+        return []
+    seen: set[tuple[int, ...]] = {tuple(seq)}
+    out: list[tuple[int, ...]] = []
+
+    def add(new_seq: tuple[int, ...]) -> None:
+        if new_seq not in seen:
+            seen.add(new_seq)
+            out.append(new_seq)
+
+    # Relocate one occurrence at a time, keeping the others fixed (and
+    # therefore keeping precedence). Legal slots are between the previous
+    # and next token of the same job, in the sequence with that token removed.
+    for occ in range(k):
+        removed = list(seq)
+        old = pos0[occ]
+        removed.pop(old)
+        lo = pos0[occ - 1] + 1 if occ > 0 else 0
+        # after pop, indices >= old shift left by 1
+        if occ > 0 and old < lo:
+            pass
+        hi_unadj = (pos0[occ + 1] - 1) if occ + 1 < k else n - 1
+        # legal insertion index in the reduced sequence is 0..n-1, mapping
+        # back so the token is not placed outside [prev, next].
+        # In the reduced sequence of length n-1, insert at r means the new
+        # position in the full sequence is r.
+        legal = []
+        for r in range(n):
+            # r is the insertion index in the reduced sequence
+            if r < 0 or r > n - 1:
+                continue
+            # reconstruct positions of this job after insert
+            tmp = removed[:r] + [job_id] + removed[r:]
+            new_pos = job_positions(tmp, job_id)
+            # precedence: the occ-th occurrence moved, others stay in order
+            if new_pos == pos0:
+                continue
+            legal.append(tuple(tmp))
+        # Dedup and cap this occupancy's moves
+        uniq = []
+        seen_l: set[tuple[int, ...]] = set()
+        for s in legal:
+            if s not in seen_l:
+                seen_l.add(s)
+                uniq.append(s)
+        if len(uniq) > max_trials:
+            rng.shuffle(uniq)
+            uniq = uniq[:max_trials]
+        for s in uniq:
+            add(s)
+            if len(out) >= max_trials:
+                return out
+
+    # A few random combinations of k distinct positions
+    tries = 0
+    while len(out) < max_trials and tries < max_trials * 6:
+        tries += 1
+        pick = tuple(sorted(rng.sample(range(n), k)))
+        if pick == tuple(pos0):
+            continue
+        add(place_job_at(seq, job_id, pick))
+    return out

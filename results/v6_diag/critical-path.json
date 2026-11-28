@@ -1,0 +1,2494 @@
+{
+  "stamp": "2026-11-28 21:27:49 CST Asia/Shanghai",
+  "cases": [],
+  "aggregates": {
+    "all_random": {
+      "n": 120,
+      "mean_official": 10.641666666666667,
+      "mean_tight": 9.008333333333333,
+      "mean_jaccard": 0.8672283231474408,
+      "sum_false_agv": 127,
+      "n_cases_with_false_agv": 76,
+      "sum_job_dom_bind": 441,
+      "sum_transport_bind": 1263,
+      "mean_extra_official": 1.6333333333333333
+    },
+    "all_short_lns": {
+      "n": 4,
+      "mean_official": 8.25,
+      "mean_tight": 7.25,
+      "mean_jaccard": 0.9,
+      "sum_false_agv": 2,
+      "n_cases_with_false_agv": 1,
+      "sum_job_dom_bind": 6,
+      "sum_transport_bind": 31,
+      "mean_extra_official": 1.0
+    },
+    "cp": {
+      "n": 2,
+      "mean_official": 8.0,
+      "mean_tight": 8.0,
+      "mean_jaccard": 1.0,
+      "sum_false_agv": 0,
+      "n_cases_with_false_agv": 0,
+      "sum_job_dom_bind": 2,
+      "sum_transport_bind": 18,
+      "mean_extra_official": 0.0
+    },
+    "Jobset08_random": {
+      "n": 40,
+      "mean_official": 13.1,
+      "mean_tight": 10.725,
+      "mean_jaccard": 0.8368378374076902,
+      "sum_false_agv": 55,
+      "n_cases_with_false_agv": 32,
+      "sum_job_dom_bind": 199,
+      "sum_transport_bind": 477,
+      "mean_extra_official": 2.375
+    },
+    "Jobset05_random": {
+      "n": 30,
+      "mean_official": 8.433333333333334,
+      "mean_tight": 7.3,
+      "mean_jaccard": 0.8841750841750842,
+      "sum_false_agv": 22,
+      "n_cases_with_false_agv": 16,
+      "sum_job_dom_bind": 90,
+      "sum_transport_bind": 266,
+      "mean_extra_official": 1.1333333333333333
+    },
+    "Jobset01_random": {
+      "n": 30,
+      "mean_official": 8.866666666666667,
+      "mean_tight": 7.5,
+      "mean_jaccard": 0.8632479557479557,
+      "sum_false_agv": 35,
+      "n_cases_with_false_agv": 19,
+      "sum_job_dom_bind": 98,
+      "sum_transport_bind": 271,
+      "mean_extra_official": 1.3666666666666667
+    },
+    "Jobset07_random": {
+      "n": 20,
+      "mean_official": 11.7,
+      "mean_tight": 10.4,
+      "mean_jaccard": 0.9085597041847041,
+      "sum_false_agv": 15,
+      "n_cases_with_false_agv": 9,
+      "sum_job_dom_bind": 54,
+      "sum_transport_bind": 249,
+      "mean_extra_official": 1.3
+    }
+  },
+  "examples": [
+    {
+      "cmax": 91.0,
+      "n_ops": 20,
+      "n_official": 9,
+      "n_tight": 9,
+      "official_minus_tight": [],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 1,
+      "n_false_agv_pred": 0,
+      "false_agv_examples": [],
+      "jaccard": 1.0,
+      "label": "J08-L1 CP chrom dynamic"
+    },
+    {
+      "cmax": 91.0,
+      "n_ops": 20,
+      "n_official": 7,
+      "n_tight": 7,
+      "official_minus_tight": [],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 1,
+      "n_false_agv_pred": 0,
+      "false_agv_examples": [],
+      "jaccard": 1.0,
+      "label": "J08-L1 CP chrom position"
+    },
+    {
+      "cmax": 197.0,
+      "n_ops": 20,
+      "n_official": 15,
+      "n_tight": 12,
+      "official_minus_tight": [
+        3,
+        9,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 18,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 3,
+          "slack_at_pickup": 18.0
+        }
+      ],
+      "jaccard": 0.8,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 152.0,
+      "n_ops": 20,
+      "n_official": 17,
+      "n_tight": 9,
+      "official_minus_tight": [
+        2,
+        5,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 17,
+          "job": 6,
+          "op": 1,
+          "agv_pred": 16,
+          "slack_at_pickup": 9.0
+        },
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 5,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.5294117647058824,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 191.0,
+      "n_ops": 20,
+      "n_official": 12,
+      "n_tight": 10,
+      "official_minus_tight": [
+        5,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 14,
+          "slack_at_pickup": 11.0
+        },
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 5,
+          "slack_at_pickup": 26.0
+        }
+      ],
+      "jaccard": 0.8333333333333334,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 219.0,
+      "n_ops": 20,
+      "n_official": 16,
+      "n_tight": 14,
+      "official_minus_tight": [
+        11,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 5.0
+        },
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 11,
+          "slack_at_pickup": 13.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 156.0,
+      "n_ops": 20,
+      "n_official": 15,
+      "n_tight": 10,
+      "official_minus_tight": [
+        7,
+        9,
+        17,
+        18,
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 9,
+          "slack_at_pickup": 6.0
+        },
+        {
+          "g": 19,
+          "job": 6,
+          "op": 3,
+          "agv_pred": 7,
+          "slack_at_pickup": 39.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 19,
+          "slack_at_pickup": 2.0
+        }
+      ],
+      "jaccard": 0.6666666666666666,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 159.0,
+      "n_ops": 20,
+      "n_official": 10,
+      "n_tight": 9,
+      "official_minus_tight": [
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 2,
+          "slack_at_pickup": 11.0
+        }
+      ],
+      "jaccard": 0.9,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 155.0,
+      "n_ops": 20,
+      "n_official": 18,
+      "n_tight": 9,
+      "official_minus_tight": [
+        2,
+        7,
+        8,
+        11,
+        13,
+        16,
+        17,
+        18,
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 4,
+      "false_agv_examples": [
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 13,
+          "slack_at_pickup": 4.0
+        },
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 11,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 8,
+          "slack_at_pickup": 8.0
+        },
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 2,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.5,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 186.0,
+      "n_ops": 20,
+      "n_official": 20,
+      "n_tight": 10,
+      "official_minus_tight": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 15,
+      "n_job_ready_dominates_and_transport_binds": 7,
+      "n_false_agv_pred": 6,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 9.0
+        },
+        {
+          "g": 17,
+          "job": 6,
+          "op": 1,
+          "agv_pred": 16,
+          "slack_at_pickup": 14.0
+        },
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 3.0
+        },
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 14,
+          "slack_at_pickup": 18.0
+        },
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 11.0
+        },
+        {
+          "g": 19,
+          "job": 6,
+          "op": 3,
+          "agv_pred": 15,
+          "slack_at_pickup": 17.0
+        }
+      ],
+      "jaccard": 0.5,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 159.0,
+      "n_ops": 20,
+      "n_official": 11,
+      "n_tight": 10,
+      "official_minus_tight": [
+        7
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 18,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 7,
+          "slack_at_pickup": 27.0
+        }
+      ],
+      "jaccard": 0.9090909090909091,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 165.0,
+      "n_ops": 20,
+      "n_official": 11,
+      "n_tight": 9,
+      "official_minus_tight": [
+        7,
+        11
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 14,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 11,
+          "slack_at_pickup": 13.0
+        }
+      ],
+      "jaccard": 0.8181818181818182,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 198.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 11,
+      "official_minus_tight": [
+        9,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 13,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 9,
+          "slack_at_pickup": 9.0
+        }
+      ],
+      "jaccard": 0.8461538461538461,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 185.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 11,
+      "official_minus_tight": [
+        0,
+        1,
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 7.0
+        },
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 7.0
+        }
+      ],
+      "jaccard": 0.7857142857142857,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 199.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 12,
+      "official_minus_tight": [
+        6,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 18,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 14,
+          "slack_at_pickup": 25.0
+        }
+      ],
+      "jaccard": 0.8571428571428571,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 147.0,
+      "n_ops": 20,
+      "n_official": 10,
+      "n_tight": 8,
+      "official_minus_tight": [
+        13,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 13,
+          "slack_at_pickup": 13.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 14,
+          "slack_at_pickup": 26.0
+        }
+      ],
+      "jaccard": 0.8,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 154.0,
+      "n_ops": 20,
+      "n_official": 10,
+      "n_tight": 9,
+      "official_minus_tight": [
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 14,
+          "slack_at_pickup": 8.0
+        }
+      ],
+      "jaccard": 0.9,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 216.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 12,
+      "official_minus_tight": [
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 8,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 14,
+          "slack_at_pickup": 19.0
+        }
+      ],
+      "jaccard": 0.9230769230769231,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 205.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 11,
+      "official_minus_tight": [
+        0,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 0,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.8461538461538461,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 141.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 9,
+      "official_minus_tight": [
+        0,
+        6,
+        7,
+        13,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 14,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 7,
+          "slack_at_pickup": 16.0
+        }
+      ],
+      "jaccard": 0.6428571428571429,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 182.0,
+      "n_ops": 20,
+      "n_official": 12,
+      "n_tight": 11,
+      "official_minus_tight": [
+        9
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 14,
+      "n_job_ready_dominates_and_transport_binds": 7,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 17,
+          "job": 6,
+          "op": 1,
+          "agv_pred": 9,
+          "slack_at_pickup": 2.0
+        }
+      ],
+      "jaccard": 0.9166666666666666,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 182.0,
+      "n_ops": 20,
+      "n_official": 16,
+      "n_tight": 11,
+      "official_minus_tight": [
+        0,
+        1,
+        3,
+        6,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 16,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 0,
+          "slack_at_pickup": 15.0
+        },
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 1,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.6875,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 164.0,
+      "n_ops": 20,
+      "n_official": 11,
+      "n_tight": 10,
+      "official_minus_tight": [
+        10
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 10,
+          "slack_at_pickup": 28.0
+        }
+      ],
+      "jaccard": 0.9090909090909091,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 179.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 11,
+      "official_minus_tight": [
+        1,
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 18,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 24.0
+        }
+      ],
+      "jaccard": 0.8461538461538461,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 168.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 11,
+      "official_minus_tight": [
+        0,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 0,
+          "slack_at_pickup": 21.0
+        },
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 14,
+          "slack_at_pickup": 13.0
+        }
+      ],
+      "jaccard": 0.8461538461538461,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 210.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 11,
+      "official_minus_tight": [
+        2,
+        5,
+        8
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 5,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.7857142857142857,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 196.0,
+      "n_ops": 20,
+      "n_official": 15,
+      "n_tight": 11,
+      "official_minus_tight": [
+        8,
+        17,
+        18,
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 13,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 17,
+          "slack_at_pickup": 25.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 19,
+          "slack_at_pickup": 10.0
+        },
+        {
+          "g": 15,
+          "job": 5,
+          "op": 3,
+          "agv_pred": 8,
+          "slack_at_pickup": 27.0
+        }
+      ],
+      "jaccard": 0.7333333333333333,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 196.0,
+      "n_ops": 20,
+      "n_official": 12,
+      "n_tight": 11,
+      "official_minus_tight": [
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 19,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.9166666666666666,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 166.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 10,
+      "official_minus_tight": [
+        0,
+        6,
+        8
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 0,
+          "slack_at_pickup": 16.0
+        },
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 8,
+          "slack_at_pickup": 15.0
+        }
+      ],
+      "jaccard": 0.7692307692307693,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 204.0,
+      "n_ops": 20,
+      "n_official": 12,
+      "n_tight": 11,
+      "official_minus_tight": [
+        15
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 7,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 11,
+          "job": 4,
+          "op": 2,
+          "agv_pred": 15,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.9166666666666666,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 209.0,
+      "n_ops": 20,
+      "n_official": 13,
+      "n_tight": 12,
+      "official_minus_tight": [
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 19,
+          "job": 6,
+          "op": 3,
+          "agv_pred": 14,
+          "slack_at_pickup": 27.0
+        }
+      ],
+      "jaccard": 0.9230769230769231,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 209.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 11,
+      "official_minus_tight": [
+        3,
+        6,
+        18
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 6,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 9.0
+        },
+        {
+          "g": 14,
+          "job": 5,
+          "op": 2,
+          "agv_pred": 18,
+          "slack_at_pickup": 30.0
+        }
+      ],
+      "jaccard": 0.7857142857142857,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 157.0,
+      "n_ops": 20,
+      "n_official": 14,
+      "n_tight": 8,
+      "official_minus_tight": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        14
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 19,
+          "job": 6,
+          "op": 3,
+          "agv_pred": 4,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.5714285714285714,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 181.0,
+      "n_ops": 20,
+      "n_official": 15,
+      "n_tight": 14,
+      "official_minus_tight": [
+        18
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 18,
+          "slack_at_pickup": 22.0
+        }
+      ],
+      "jaccard": 0.9333333333333333,
+      "label": "Jobset08-Layout1 random"
+    },
+    {
+      "cmax": 108.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 7,
+      "official_minus_tight": [
+        3,
+        9
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 17.0
+        }
+      ],
+      "jaccard": 0.7777777777777778,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 100.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 9,
+      "official_minus_tight": [
+        5
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 12,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 5,
+          "slack_at_pickup": 10.0
+        }
+      ],
+      "jaccard": 0.9,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 96.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 8,
+      "official_minus_tight": [
+        0,
+        4,
+        5
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 7,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 5,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.7272727272727273,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 80.0,
+      "n_ops": 13,
+      "n_official": 6,
+      "n_tight": 5,
+      "official_minus_tight": [
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 8,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 8.0
+        }
+      ],
+      "jaccard": 0.8333333333333334,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 95.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        3
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 6,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 15.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 98.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 7,
+      "official_minus_tight": [
+        0,
+        6,
+        7,
+        11
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 11,
+          "slack_at_pickup": 18.0
+        }
+      ],
+      "jaccard": 0.6363636363636364,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 109.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 8,
+      "official_minus_tight": [
+        0,
+        4
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 13.0
+        },
+        {
+          "g": 12,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 4,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.8,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 90.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 6,
+      "official_minus_tight": [
+        0,
+        4,
+        6,
+        11
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 8,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 11,
+          "slack_at_pickup": 10.0
+        },
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 4,
+          "slack_at_pickup": 9.0
+        }
+      ],
+      "jaccard": 0.6,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 91.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 10,
+      "official_minus_tight": [
+        0
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.9090909090909091,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 99.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        10
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 10,
+          "slack_at_pickup": 2.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 89.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 6,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 2.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 79.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 7,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 2,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 92.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 10,
+      "official_minus_tight": [
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.9090909090909091,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 93.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 7,
+      "official_minus_tight": [
+        11,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 8,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 12,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.7777777777777778,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 79.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 5,
+      "official_minus_tight": [
+        0,
+        1,
+        6,
+        7,
+        11,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 12,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 11,
+          "slack_at_pickup": 5.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.45454545454545453,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 111.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 7,
+      "official_minus_tight": [
+        2,
+        8,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 18.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 8,
+          "slack_at_pickup": 18.0
+        }
+      ],
+      "jaccard": 0.7,
+      "label": "Jobset05-Layout2 random"
+    },
+    {
+      "cmax": 130.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 135.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 9,
+      "official_minus_tight": [
+        3
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.9,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 150.0,
+      "n_ops": 13,
+      "n_official": 12,
+      "n_tight": 10,
+      "official_minus_tight": [
+        5,
+        7
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 7,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 5,
+          "slack_at_pickup": 15.0
+        }
+      ],
+      "jaccard": 0.8333333333333334,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 125.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 8,
+      "official_minus_tight": [
+        3
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.8888888888888888,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 134.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 7,
+      "official_minus_tight": [
+        2,
+        6
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 7,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 6,
+          "slack_at_pickup": 8.0
+        },
+        {
+          "g": 12,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 2,
+          "slack_at_pickup": 15.0
+        }
+      ],
+      "jaccard": 0.7777777777777778,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 118.0,
+      "n_ops": 13,
+      "n_official": 7,
+      "n_tight": 5,
+      "official_minus_tight": [
+        1,
+        10
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 10,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.7142857142857143,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 116.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 7,
+      "official_minus_tight": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 4,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 8.0
+        },
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 1,
+          "slack_at_pickup": 5.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 8,
+          "slack_at_pickup": 3.0
+        },
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 5,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.6363636363636364,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 131.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 2,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 140.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 8,
+      "official_minus_tight": [
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.8888888888888888,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 106.0,
+      "n_ops": 13,
+      "n_official": 7,
+      "n_tight": 6,
+      "official_minus_tight": [
+        9
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 5,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 9,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.8571428571428571,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 153.0,
+      "n_ops": 13,
+      "n_official": 12,
+      "n_tight": 8,
+      "official_minus_tight": [
+        5,
+        6,
+        7,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 4,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 6,
+          "slack_at_pickup": 11.0
+        },
+        {
+          "g": 12,
+          "job": 5,
+          "op": 1,
+          "agv_pred": 7,
+          "slack_at_pickup": 24.0
+        },
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 7.0
+        },
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 5,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.6666666666666666,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 139.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 8,
+      "official_minus_tight": [
+        1,
+        2,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 9,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 26.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 12,
+          "slack_at_pickup": 16.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 2,
+          "slack_at_pickup": 11.0
+        }
+      ],
+      "jaccard": 0.7272727272727273,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 133.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 8,
+      "official_minus_tight": [
+        4
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 8,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 4,
+          "slack_at_pickup": 19.0
+        }
+      ],
+      "jaccard": 0.8888888888888888,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 134.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 7,
+      "official_minus_tight": [
+        1,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 10.0
+        }
+      ],
+      "jaccard": 0.7777777777777778,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 125.0,
+      "n_ops": 13,
+      "n_official": 10,
+      "n_tight": 7,
+      "official_minus_tight": [
+        3,
+        4,
+        6
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 18.0
+        },
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 4,
+          "slack_at_pickup": 2.0
+        }
+      ],
+      "jaccard": 0.7,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 136.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 7,
+      "official_minus_tight": [
+        3,
+        6,
+        7,
+        12
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 7,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 6,
+          "slack_at_pickup": 17.0
+        },
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 12,
+          "slack_at_pickup": 6.0
+        }
+      ],
+      "jaccard": 0.6363636363636364,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 127.0,
+      "n_ops": 13,
+      "n_official": 12,
+      "n_tight": 10,
+      "official_minus_tight": [
+        1,
+        2
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 2,
+          "job": 1,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 14.0
+        },
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 2,
+          "slack_at_pickup": 4.0
+        }
+      ],
+      "jaccard": 0.8333333333333334,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 128.0,
+      "n_ops": 13,
+      "n_official": 11,
+      "n_tight": 6,
+      "official_minus_tight": [
+        0,
+        1,
+        7,
+        8,
+        11
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 1,
+          "job": 1,
+          "op": 1,
+          "agv_pred": 0,
+          "slack_at_pickup": 8.0
+        },
+        {
+          "g": 8,
+          "job": 3,
+          "op": 2,
+          "agv_pred": 11,
+          "slack_at_pickup": 19.0
+        },
+        {
+          "g": 5,
+          "job": 2,
+          "op": 2,
+          "agv_pred": 8,
+          "slack_at_pickup": 7.0
+        }
+      ],
+      "jaccard": 0.5454545454545454,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 130.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 7,
+      "official_minus_tight": [
+        3
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 5,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 10,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 10.0
+        }
+      ],
+      "jaccard": 0.875,
+      "label": "Jobset01-Layout1 random"
+    },
+    {
+      "cmax": 158.0,
+      "n_ops": 19,
+      "n_official": 15,
+      "n_tight": 9,
+      "official_minus_tight": [
+        0,
+        2,
+        3,
+        9,
+        11,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 15,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 16,
+          "slack_at_pickup": 2.0
+        },
+        {
+          "g": 3,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 11,
+          "slack_at_pickup": 1.0
+        },
+        {
+          "g": 14,
+          "job": 7,
+          "op": 1,
+          "agv_pred": 3,
+          "slack_at_pickup": 11.0
+        }
+      ],
+      "jaccard": 0.6,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 141.0,
+      "n_ops": 19,
+      "n_official": 9,
+      "n_tight": 8,
+      "official_minus_tight": [
+        1
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 12,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 1,
+          "slack_at_pickup": 22.0
+        }
+      ],
+      "jaccard": 0.8888888888888888,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 170.0,
+      "n_ops": 19,
+      "n_official": 16,
+      "n_tight": 11,
+      "official_minus_tight": [
+        0,
+        10,
+        13,
+        14,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 14,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 3,
+      "false_agv_examples": [
+        {
+          "g": 7,
+          "job": 4,
+          "op": 1,
+          "agv_pred": 10,
+          "slack_at_pickup": 5.0
+        },
+        {
+          "g": 14,
+          "job": 7,
+          "op": 1,
+          "agv_pred": 13,
+          "slack_at_pickup": 11.0
+        },
+        {
+          "g": 18,
+          "job": 8,
+          "op": 2,
+          "agv_pred": 0,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.6875,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 157.0,
+      "n_ops": 19,
+      "n_official": 16,
+      "n_tight": 12,
+      "official_minus_tight": [
+        6,
+        7,
+        8,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 14,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 7,
+          "op": 1,
+          "agv_pred": 8,
+          "slack_at_pickup": 7.0
+        },
+        {
+          "g": 18,
+          "job": 8,
+          "op": 2,
+          "agv_pred": 7,
+          "slack_at_pickup": 5.0
+        }
+      ],
+      "jaccard": 0.75,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 146.0,
+      "n_ops": 19,
+      "n_official": 12,
+      "n_tight": 11,
+      "official_minus_tight": [
+        18
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 3,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 12,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 18,
+          "slack_at_pickup": 10.0
+        }
+      ],
+      "jaccard": 0.9166666666666666,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 137.0,
+      "n_ops": 19,
+      "n_official": 11,
+      "n_tight": 10,
+      "official_minus_tight": [
+        10
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 12,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 14,
+          "job": 7,
+          "op": 1,
+          "agv_pred": 10,
+          "slack_at_pickup": 7.0
+        }
+      ],
+      "jaccard": 0.9090909090909091,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 176.0,
+      "n_ops": 19,
+      "n_official": 15,
+      "n_tight": 11,
+      "official_minus_tight": [
+        1,
+        6,
+        7,
+        15
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 13,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 12,
+          "job": 6,
+          "op": 2,
+          "agv_pred": 6,
+          "slack_at_pickup": 18.0
+        },
+        {
+          "g": 18,
+          "job": 8,
+          "op": 2,
+          "agv_pred": 15,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.7333333333333333,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 147.0,
+      "n_ops": 19,
+      "n_official": 14,
+      "n_tight": 11,
+      "official_minus_tight": [
+        10,
+        13,
+        16
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 11,
+      "n_job_ready_dominates_and_transport_binds": 2,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 5,
+          "job": 3,
+          "op": 1,
+          "agv_pred": 10,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.7857142857142857,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 159.0,
+      "n_ops": 19,
+      "n_official": 10,
+      "n_tight": 9,
+      "official_minus_tight": [
+        17
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 17,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 1,
+      "false_agv_examples": [
+        {
+          "g": 3,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 17,
+          "slack_at_pickup": 1.0
+        }
+      ],
+      "jaccard": 0.9,
+      "label": "Jobset07-Layout1 random"
+    },
+    {
+      "cmax": 109.0,
+      "n_ops": 20,
+      "n_official": 10,
+      "n_tight": 6,
+      "official_minus_tight": [
+        13,
+        17,
+        18,
+        19
+      ],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 4,
+      "n_false_agv_pred": 2,
+      "false_agv_examples": [
+        {
+          "g": 19,
+          "job": 6,
+          "op": 3,
+          "agv_pred": 13,
+          "slack_at_pickup": 3.0
+        },
+        {
+          "g": 4,
+          "job": 2,
+          "op": 1,
+          "agv_pred": 19,
+          "slack_at_pickup": 3.0
+        }
+      ],
+      "jaccard": 0.6,
+      "label": "Jobset08-Layout1 short-LNS seed 11 cmax=109.0",
+      "evals": 8000
+    },
+    {
+      "cmax": 49.0,
+      "n_ops": 13,
+      "n_official": 9,
+      "n_tight": 9,
+      "official_minus_tight": [],
+      "tight_minus_official": [],
+      "n_transport_bind": 5,
+      "n_job_ready_dominates_and_transport_binds": 1,
+      "n_false_agv_pred": 0,
+      "false_agv_examples": [],
+      "jaccard": 1.0,
+      "label": "Jobset05-Layout2 short-LNS seed 11 cmax=49.0",
+      "evals": 7998
+    },
+    {
+      "cmax": 74.0,
+      "n_ops": 13,
+      "n_official": 8,
+      "n_tight": 8,
+      "official_minus_tight": [],
+      "tight_minus_official": [],
+      "n_transport_bind": 6,
+      "n_job_ready_dominates_and_transport_binds": 1,
+      "n_false_agv_pred": 0,
+      "false_agv_examples": [],
+      "jaccard": 1.0,
+      "label": "Jobset01-Layout1 short-LNS seed 11 cmax=74.0",
+      "evals": 7999
+    },
+    {
+      "cmax": 88.0,
+      "n_ops": 19,
+      "n_official": 6,
+      "n_tight": 6,
+      "official_minus_tight": [],
+      "tight_minus_official": [],
+      "n_transport_bind": 10,
+      "n_job_ready_dominates_and_transport_binds": 0,
+      "n_false_agv_pred": 0,
+      "false_agv_examples": [],
+      "jaccard": 1.0,
+      "label": "Jobset07-Layout1 short-LNS seed 11 cmax=88.0",
+      "evals": 7997
+    }
+  ]
+}

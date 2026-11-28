@@ -81,6 +81,12 @@ class LNS3Config:
     job_route_select: str = "uniform_critical"  # uniform_critical | transport_bottleneck
     job_route_trigger: str = "fixed"  # fixed | stagnation
     job_route_partial: int = 0  # 0 = whole job; 2–4 = max consecutive ops
+    # Joint route+sequence neighbourhood (default off: official v4/v5 bit-compatible).
+    use_job_route_seq: bool = False
+    job_route_seq_repair: int = 16
+    job_route_seq_routes: int = 4
+    # Optional diagnosis recorder; must not change search decisions or RNG.
+    diag: dict | None = None
 
 
 
@@ -459,6 +465,8 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             history.append(best_c)
             accepted += 1
 
+    if cfg.diag is not None:
+        cfg.diag["phase_v2"] = evaluations
     T = cfg.sa_t0
     stagnate = 0
     destroy_frac = cfg.destroy_frac0
@@ -499,8 +507,13 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 n_beam=cfg.job_route_beam,
                 n_random=cfg.job_route_n_random,
                 partial_span=cfg.job_route_partial,
+                seq_repair=(cfg.job_route_seq_repair if cfg.use_job_route_seq else 0),
+                seq_routes=cfg.job_route_seq_routes,
             )
             evaluations += bud.used
+            if cfg.diag is not None:
+                cfg.diag.setdefault("phase_job_route", 0)
+                cfg.diag["phase_job_route"] += bud.used + (1 if routed is not None else 0)
             left = cfg.max_evaluations - evaluations
             if routed is not None and left > 0:
                 sc_r = decode(inst, routed, validate=False, agv_mode=cfg.agv_mode).cmax
@@ -537,8 +550,27 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             if T > 1e-12 and d < 80 and rng.random() < math.exp(-d / max(T, 1e-12)):
                 accept = True
         if accept:
+            worse = c + 1e-12 >= parent_c
             pool = _pool_insert(pool, c, cand, pool_cap)
             accepted += 1
+            if cfg.diag is not None:
+                d = cfg.diag
+                d["n_accept"] = d.get("n_accept", 0) + 1
+                if worse:
+                    d["n_sa_worse_accept"] = d.get("n_sa_worse_accept", 0) + 1
+                    # Immediately discarded: not in the capped pool after insert.
+                    still = any(
+                        abs(pc - c) <= 1e-12
+                        and pchrom.op_sequence == cand.op_sequence
+                        and pchrom.machine_assign == cand.machine_assign
+                        for pc, pchrom in pool
+                    )
+                    if not still:
+                        d["n_sa_worse_dropped"] = d.get("n_sa_worse_dropped", 0) + 1
+                    else:
+                        d["n_sa_worse_kept"] = d.get("n_sa_worse_kept", 0) + 1
+                else:
+                    d["n_accept_improve_parent"] = d.get("n_accept_improve_parent", 0) + 1
             if c + 1e-12 < best_c:
                 best, best_c = cand, c
                 history.append(best_c)
@@ -548,6 +580,8 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 stagnate += 1
         else:
             stagnate += 1
+            if cfg.diag is not None:
+                cfg.diag["n_reject"] = cfg.diag.get("n_reject", 0) + 1
 
         T *= cfg.sa_cool
 

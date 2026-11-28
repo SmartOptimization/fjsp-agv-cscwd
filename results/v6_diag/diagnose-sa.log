@@ -1,0 +1,10 @@
+=== v6 diagnosis start 2026-11-28 21:29:10 CST Asia/Shanghai phase sa
+-- SA/elite + budget instrumented 110k runs
+[sa/budget] Jobset08 Layout1 best=97.0 evals=109998 drop=0.5357142857142857 dup=0.7768969422423556
+[sa/budget] Jobset08 Layout2 best=88.0 evals=109995 drop=0.5510204081632653 dup=0.5993016150152771
+[sa/budget] Jobset05 Layout2 best=48.0 evals=109997 drop=0.7435897435897436 dup=0.7625434674615003
+[sa/budget] Jobset01 Layout1 best=70.0 evals=110000 drop=0.6458333333333334 dup=0.6103758602435151
+[sa/budget] Jobset07 Layout1 best=83.0 evals=110000 drop=0.5084745762711864 dup=0.5904897090134847
+[sa/budget] Jobset09 Layout1 best=83.0 evals=109999 drop=0.3617021276595745 dup=0.6834355828220859
+wrote /workspace/fjsp-agv-cscwd/docs/v6-notes/p0-diagnosis.md
+=== v6 diagnosis done 2026-11-28 21:29:59 CST Asia/Shanghai

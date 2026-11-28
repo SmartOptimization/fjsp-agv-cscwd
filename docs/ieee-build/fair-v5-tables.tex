@@ -123,7 +123,7 @@ To test whether job-level route reconstruction has a clearer edge on larger shop
 
 \begin{table}[!t]
 \centering
-\caption{Six FAST Brandimarte extensions, $110{,}000$ evaluations, five seeds, two AGVs, same earliest-delivery decoder. Entries are best/mean makespan. Means of instance bests and means are unweighted.}
+\caption{Six FAST Brandimarte extensions, $110{,}000$ evaluations, five seeds, two AGVs, same earliest-delivery decoder. Entries are best/mean makespan. The last row is the unweighted mean, over the six instances, of the normalized deviation of each method's mean from the best mean among the four methods on that instance.}
 \label{tab:mid}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -138,9 +138,9 @@ Mk05 & 106 & 4 & 336/344.6 & 334/348.0 & 334/346.0 & 338/348.8 \\
 Mk07 & 100 & 5 & 325/342.8 & 313/329.6 & 319/335.0 & 314/333.4 \\
 Mk03 & 150 & 8 & 410/434.4 & 421/437.0 & 432/441.6 & 430/449.4 \\
 \midrule
-Avg. & & & 278.8/291.3 & 279.5/289.6 & 282.0/291.1 & 281.2/292.6 \\
+ND (\%)& & & 1.83 & 0.72 & 1.22 & 1.64 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:mid} does not show a clearer advantage for the job-level route operator than on the 28 EX set. TR-LNS versus V2 means are mixed ($3$/$0$/$3$, $p=0.8438$). Conventional LNS has the lowest unweighted mean of instance means ($289.6$), then V2 ($291.1$), the genetic algorithm ($291.3$), and TR-LNS ($292.6$); no method is uniformly best. On the 30 TR-LNS runs the route operator used $1.29\%$ of the evaluations, with a $6.0\%$ strict-improvement rate, so the neighborhood is active but does not yield a better average incumbent. A limited Layout1 screen of bottleneck selection, a stagnation trigger, and a travel-and-processing candidate screen did not improve on the bounded-enumeration operator (seven instances, three seeds) and was not adopted.
+Table~\ref{tab:mid} does not show a clearer advantage for the job-level route operator than on the 28 EX set. Because the six makespans are heterogeneous, comparison uses a per-instance normalized deviation from the best mean among the four methods. Conventional LNS has the lowest unweighted mean ND ($0.72\%$), then V2 ($1.22\%$), TR-LNS ($1.64\%$), and the genetic algorithm ($1.83\%$); no method is uniformly best. TR-LNS versus V2 means remain mixed ($3$/$0$/$3$, $p=0.8438$). On the 30 TR-LNS runs the route operator used $1.29\%$ of the evaluations, with a $6.0\%$ strict-improvement rate, so the neighborhood is active but does not yield a better average incumbent. A mixed-set screen of a joint route-and-sequence neighbourhood (eight instances, three independent seeds, the same budget) was not stably better than V2 or TR-LNS and was not adopted.
