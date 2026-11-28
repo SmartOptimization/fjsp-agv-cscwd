@@ -1,0 +1,30 @@
+diagnosed 20 incumbents
+diagnosed 40 incumbents
+diagnosed 60 incumbents
+diagnosed 80 incumbents
+diagnosed 100 incumbents
+diagnosed 120 incumbents
+diagnosed 140 incumbents
+diagnosed 160 incumbents
+diagnosed 180 incumbents
+diagnosed 200 incumbents
+diagnosed 220 incumbents
+diagnosed 240 incumbents
+diagnosed 260 incumbents
+diagnosed 280 incumbents
+diagnosed 300 incumbents
+diagnosed 320 incumbents
+diagnosed 340 incumbents
+diagnosed 360 incumbents
+diagnosed 380 incumbents
+diagnosed 400 incumbents
+{
+  "n_incumbents": 400,
+  "n_local_opt_single_op": 394,
+  "frac_local_opt": 0.985,
+  "n_multiop_escape": 5,
+  "escape_success_rate_among_local_opt": 0.012690355329949238,
+  "mean_escape_impr": 1.0,
+  "note": "Diagnostic only. Extra decodes are not part of official comparison budgets."
+}
+wrote /workspace/fjsp-agv-cscwd/results/v7_diag/operator-behavior.json

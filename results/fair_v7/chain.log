@@ -1,0 +1,756 @@
+2026-11-28 22:36:35 CST waiting for official pid 2831653
+2026-11-28 23:39:00 CST official finished, starting ablation
+fair_v7 suite=ablation budget=110000 total=560 done=0 pending=560 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v7_ablation
+ok Jobset01 Layout1 tr_lns_pos seed=2 best=74.0 wall=6.2083s
+ok Jobset01 Layout1 tr_lns_pos seed=1 best=74.0 wall=6.426s
+ok Jobset01 Layout1 tr_lns_pos seed=3 best=74.0 wall=6.1118s
+ok Jobset01 Layout1 tr_lns_pos seed=4 best=74.0 wall=6.3202s
+ok Jobset01 Layout1 tr_lns_pos seed=5 best=74.0 wall=5.3411s
+ok Jobset01 Layout1 tr_lns_pos seed=6 best=70.0 wall=5.5467s
+ok Jobset01 Layout1 tr_lns_pos seed=7 best=70.0 wall=5.2383s
+ok Jobset01 Layout1 tr_lns_pos seed=8 best=70.0 wall=5.4791s
+ok Jobset01 Layout1 tr_lns_pos seed=9 best=74.0 wall=5.1268s
+ok Jobset01 Layout1 tr_lns_pos seed=42 best=71.0 wall=5.3966s
+progress 10/560 ok=10 err=0
+ok Jobset01 Layout1 tr_lns_route_pos seed=1 best=74.0 wall=5.274s
+ok Jobset01 Layout1 tr_lns_route_pos seed=2 best=70.0 wall=5.5233s
+ok Jobset01 Layout1 tr_lns_route_pos seed=3 best=74.0 wall=5.2271s
+ok Jobset01 Layout1 tr_lns_route_pos seed=4 best=70.0 wall=5.5733s
+ok Jobset01 Layout1 tr_lns_route_pos seed=5 best=74.0 wall=5.3532s
+ok Jobset01 Layout1 tr_lns_route_pos seed=6 best=70.0 wall=5.8347s
+ok Jobset01 Layout1 tr_lns_route_pos seed=7 best=71.0 wall=5.5999s
+ok Jobset01 Layout1 tr_lns_route_pos seed=8 best=70.0 wall=5.7695s
+ok Jobset01 Layout1 tr_lns_route_pos seed=9 best=71.0 wall=5.5024s
+ok Jobset01 Layout1 tr_lns_route_pos seed=42 best=71.0 wall=5.6708s
+progress 20/560 ok=20 err=0
+ok Jobset01 Layout2 tr_lns_pos seed=1 best=61.0 wall=5.422s
+ok Jobset01 Layout2 tr_lns_pos seed=2 best=60.0 wall=6.0943s
+ok Jobset01 Layout2 tr_lns_pos seed=3 best=60.0 wall=5.3313s
+ok Jobset01 Layout2 tr_lns_pos seed=4 best=60.0 wall=5.4655s
+ok Jobset01 Layout2 tr_lns_pos seed=5 best=61.0 wall=5.1775s
+ok Jobset01 Layout2 tr_lns_pos seed=6 best=57.0 wall=5.5863s
+ok Jobset01 Layout2 tr_lns_pos seed=7 best=59.0 wall=5.5789s
+ok Jobset01 Layout2 tr_lns_pos seed=8 best=60.0 wall=5.8688s
+ok Jobset01 Layout2 tr_lns_pos seed=9 best=60.0 wall=5.4916s
+ok Jobset01 Layout2 tr_lns_pos seed=42 best=60.0 wall=6.1262s
+progress 30/560 ok=30 err=0
+ok Jobset01 Layout2 tr_lns_route_pos seed=1 best=62.0 wall=6.4827s
+ok Jobset01 Layout2 tr_lns_route_pos seed=2 best=60.0 wall=6.2342s
+ok Jobset01 Layout2 tr_lns_route_pos seed=3 best=60.0 wall=6.1132s
+ok Jobset01 Layout2 tr_lns_route_pos seed=4 best=60.0 wall=6.6864s
+ok Jobset01 Layout2 tr_lns_route_pos seed=5 best=61.0 wall=6.6689s
+ok Jobset01 Layout2 tr_lns_route_pos seed=6 best=57.0 wall=6.436s
+ok Jobset01 Layout2 tr_lns_route_pos seed=7 best=60.0 wall=6.9683s
+ok Jobset01 Layout2 tr_lns_route_pos seed=8 best=60.0 wall=6.9125s
+ok Jobset01 Layout2 tr_lns_route_pos seed=9 best=60.0 wall=6.5681s
+ok Jobset01 Layout2 tr_lns_route_pos seed=42 best=61.0 wall=6.714s
+progress 40/560 ok=40 err=0
+ok Jobset01 Layout3 tr_lns_pos seed=1 best=62.0 wall=6.5305s
+ok Jobset01 Layout3 tr_lns_pos seed=2 best=63.0 wall=6.2286s
+ok Jobset01 Layout3 tr_lns_pos seed=3 best=62.0 wall=5.6313s
+ok Jobset01 Layout3 tr_lns_pos seed=4 best=62.0 wall=5.6994s
+ok Jobset01 Layout3 tr_lns_pos seed=5 best=65.0 wall=5.3725s
+ok Jobset01 Layout3 tr_lns_pos seed=6 best=63.0 wall=6.1823s
+ok Jobset01 Layout3 tr_lns_pos seed=7 best=63.0 wall=6.1612s
+ok Jobset01 Layout3 tr_lns_pos seed=9 best=65.0 wall=5.6069s
+ok Jobset01 Layout3 tr_lns_pos seed=8 best=66.0 wall=7.5955s
+ok Jobset01 Layout3 tr_lns_pos seed=42 best=63.0 wall=6.2258s
+progress 50/560 ok=50 err=0
+ok Jobset01 Layout3 tr_lns_route_pos seed=1 best=62.0 wall=6.7082s
+ok Jobset01 Layout3 tr_lns_route_pos seed=2 best=63.0 wall=6.4519s
+ok Jobset01 Layout3 tr_lns_route_pos seed=3 best=62.0 wall=7.105s
+ok Jobset01 Layout3 tr_lns_route_pos seed=4 best=62.0 wall=7.7327s
+ok Jobset01 Layout3 tr_lns_route_pos seed=5 best=63.0 wall=8.4802s
+ok Jobset01 Layout3 tr_lns_route_pos seed=6 best=63.0 wall=6.3593s
+ok Jobset01 Layout3 tr_lns_route_pos seed=7 best=63.0 wall=6.3576s
+ok Jobset01 Layout3 tr_lns_route_pos seed=8 best=67.0 wall=6.6956s
+ok Jobset01 Layout3 tr_lns_route_pos seed=9 best=65.0 wall=6.6677s
+ok Jobset01 Layout3 tr_lns_route_pos seed=42 best=63.0 wall=6.828s
+progress 60/560 ok=60 err=0
+ok Jobset01 Layout4 tr_lns_pos seed=1 best=78.0 wall=7.5014s
+ok Jobset01 Layout4 tr_lns_pos seed=2 best=78.0 wall=6.3105s
+ok Jobset01 Layout4 tr_lns_pos seed=3 best=78.0 wall=6.5991s
+ok Jobset01 Layout4 tr_lns_pos seed=4 best=80.0 wall=6.4103s
+ok Jobset01 Layout4 tr_lns_pos seed=5 best=80.0 wall=6.5563s
+ok Jobset01 Layout4 tr_lns_pos seed=6 best=81.0 wall=6.3928s
+ok Jobset01 Layout4 tr_lns_pos seed=7 best=80.0 wall=7.552s
+ok Jobset01 Layout4 tr_lns_pos seed=8 best=80.0 wall=6.7179s
+ok Jobset01 Layout4 tr_lns_pos seed=9 best=80.0 wall=7.87s
+ok Jobset01 Layout4 tr_lns_pos seed=42 best=80.0 wall=7.3039s
+progress 70/560 ok=70 err=0
+ok Jobset01 Layout4 tr_lns_route_pos seed=1 best=78.0 wall=8.8223s
+ok Jobset01 Layout4 tr_lns_route_pos seed=2 best=78.0 wall=8.6353s
+ok Jobset01 Layout4 tr_lns_route_pos seed=3 best=80.0 wall=7.7126s
+ok Jobset01 Layout4 tr_lns_route_pos seed=4 best=78.0 wall=7.9462s
+ok Jobset01 Layout4 tr_lns_route_pos seed=5 best=80.0 wall=7.8342s
+ok Jobset01 Layout4 tr_lns_route_pos seed=6 best=78.0 wall=7.7811s
+ok Jobset01 Layout4 tr_lns_route_pos seed=7 best=78.0 wall=6.9265s
+ok Jobset01 Layout4 tr_lns_route_pos seed=8 best=80.0 wall=6.3319s
+ok Jobset01 Layout4 tr_lns_route_pos seed=42 best=78.0 wall=6.0311s
+ok Jobset01 Layout4 tr_lns_route_pos seed=9 best=80.0 wall=6.7092s
+progress 80/560 ok=80 err=0
+ok Jobset02 Layout1 tr_lns_pos seed=2 best=81.0 wall=7.2777s
+ok Jobset02 Layout1 tr_lns_pos seed=1 best=80.0 wall=8.0079s
+ok Jobset02 Layout1 tr_lns_pos seed=3 best=76.0 wall=7.0495s
+ok Jobset02 Layout1 tr_lns_pos seed=4 best=74.0 wall=7.1832s
+ok Jobset02 Layout1 tr_lns_pos seed=5 best=75.0 wall=6.8915s
+ok Jobset02 Layout1 tr_lns_pos seed=6 best=79.0 wall=7.0272s
+ok Jobset02 Layout1 tr_lns_pos seed=8 best=74.0 wall=7.2927s
+ok Jobset02 Layout1 tr_lns_pos seed=7 best=79.0 wall=7.8995s
+ok Jobset02 Layout1 tr_lns_pos seed=9 best=81.0 wall=7.6716s
+ok Jobset02 Layout1 tr_lns_pos seed=42 best=76.0 wall=7.9552s
+progress 90/560 ok=90 err=0
+ok Jobset02 Layout1 tr_lns_route_pos seed=1 best=79.0 wall=7.5884s
+ok Jobset02 Layout1 tr_lns_route_pos seed=2 best=81.0 wall=7.5684s
+ok Jobset02 Layout1 tr_lns_route_pos seed=3 best=76.0 wall=7.5776s
+ok Jobset02 Layout1 tr_lns_route_pos seed=4 best=74.0 wall=7.8766s
+ok Jobset02 Layout1 tr_lns_route_pos seed=5 best=75.0 wall=6.668s
+ok Jobset02 Layout1 tr_lns_route_pos seed=6 best=77.0 wall=7.6229s
+ok Jobset02 Layout1 tr_lns_route_pos seed=7 best=79.0 wall=7.0602s
+ok Jobset02 Layout1 tr_lns_route_pos seed=8 best=74.0 wall=7.2834s
+ok Jobset02 Layout1 tr_lns_route_pos seed=9 best=74.0 wall=6.9423s
+ok Jobset02 Layout1 tr_lns_route_pos seed=42 best=80.0 wall=8.0065s
+progress 100/560 ok=100 err=0
+ok Jobset02 Layout2 tr_lns_pos seed=1 best=66.0 wall=6.7466s
+ok Jobset02 Layout2 tr_lns_pos seed=2 best=67.0 wall=7.2812s
+ok Jobset02 Layout2 tr_lns_pos seed=3 best=63.0 wall=7.4959s
+ok Jobset02 Layout2 tr_lns_pos seed=4 best=63.0 wall=7.3737s
+ok Jobset02 Layout2 tr_lns_pos seed=5 best=63.0 wall=7.39s
+ok Jobset02 Layout2 tr_lns_pos seed=6 best=66.0 wall=8.0624s
+ok Jobset02 Layout2 tr_lns_pos seed=7 best=65.0 wall=7.3957s
+ok Jobset02 Layout2 tr_lns_pos seed=8 best=67.0 wall=8.2911s
+ok Jobset02 Layout2 tr_lns_pos seed=9 best=64.0 wall=6.9957s
+ok Jobset02 Layout2 tr_lns_pos seed=42 best=65.0 wall=7.2865s
+progress 110/560 ok=110 err=0
+ok Jobset02 Layout2 tr_lns_route_pos seed=1 best=66.0 wall=7.0127s
+ok Jobset02 Layout2 tr_lns_route_pos seed=2 best=64.0 wall=6.7392s
+ok Jobset02 Layout2 tr_lns_route_pos seed=3 best=63.0 wall=6.0685s
+ok Jobset02 Layout2 tr_lns_route_pos seed=4 best=63.0 wall=6.7846s
+ok Jobset02 Layout2 tr_lns_route_pos seed=5 best=63.0 wall=6.3854s
+ok Jobset02 Layout2 tr_lns_route_pos seed=6 best=66.0 wall=6.6432s
+ok Jobset02 Layout2 tr_lns_route_pos seed=7 best=65.0 wall=6.2995s
+ok Jobset02 Layout2 tr_lns_route_pos seed=9 best=64.0 wall=6.4611s
+ok Jobset02 Layout2 tr_lns_route_pos seed=8 best=66.0 wall=6.9376s
+ok Jobset02 Layout2 tr_lns_route_pos seed=42 best=65.0 wall=6.1954s
+progress 120/560 ok=120 err=0
+ok Jobset02 Layout3 tr_lns_pos seed=1 best=69.0 wall=6.6959s
+ok Jobset02 Layout3 tr_lns_pos seed=2 best=69.0 wall=6.0973s
+ok Jobset02 Layout3 tr_lns_pos seed=3 best=69.0 wall=6.4659s
+ok Jobset02 Layout3 tr_lns_pos seed=4 best=69.0 wall=6.2562s
+ok Jobset02 Layout3 tr_lns_pos seed=5 best=69.0 wall=6.5s
+ok Jobset02 Layout3 tr_lns_pos seed=6 best=69.0 wall=6.3728s
+ok Jobset02 Layout3 tr_lns_pos seed=7 best=67.0 wall=6.6935s
+ok Jobset02 Layout3 tr_lns_pos seed=8 best=69.0 wall=6.211s
+ok Jobset02 Layout3 tr_lns_pos seed=9 best=69.0 wall=6.5632s
+ok Jobset02 Layout3 tr_lns_pos seed=42 best=69.0 wall=6.5105s
+progress 130/560 ok=130 err=0
+ok Jobset02 Layout3 tr_lns_route_pos seed=1 best=69.0 wall=6.9609s
+ok Jobset02 Layout3 tr_lns_route_pos seed=2 best=69.0 wall=6.7839s
+ok Jobset02 Layout3 tr_lns_route_pos seed=3 best=69.0 wall=6.7898s
+ok Jobset02 Layout3 tr_lns_route_pos seed=4 best=70.0 wall=6.4288s
+ok Jobset02 Layout3 tr_lns_route_pos seed=5 best=69.0 wall=6.5847s
+ok Jobset02 Layout3 tr_lns_route_pos seed=6 best=69.0 wall=6.176s
+ok Jobset02 Layout3 tr_lns_route_pos seed=7 best=71.0 wall=6.6178s
+ok Jobset02 Layout3 tr_lns_route_pos seed=8 best=69.0 wall=6.2956s
+ok Jobset02 Layout3 tr_lns_route_pos seed=9 best=69.0 wall=6.5448s
+ok Jobset02 Layout3 tr_lns_route_pos seed=42 best=69.0 wall=6.3773s
+progress 140/560 ok=140 err=0
+ok Jobset02 Layout4 tr_lns_pos seed=1 best=87.0 wall=6.7579s
+ok Jobset02 Layout4 tr_lns_pos seed=2 best=85.0 wall=6.3251s
+ok Jobset02 Layout4 tr_lns_pos seed=3 best=87.0 wall=6.6715s
+ok Jobset02 Layout4 tr_lns_pos seed=4 best=84.0 wall=6.1833s
+ok Jobset02 Layout4 tr_lns_pos seed=5 best=89.0 wall=6.6595s
+ok Jobset02 Layout4 tr_lns_pos seed=6 best=90.0 wall=6.341s
+ok Jobset02 Layout4 tr_lns_pos seed=7 best=89.0 wall=6.6862s
+ok Jobset02 Layout4 tr_lns_pos seed=8 best=87.0 wall=6.7885s
+ok Jobset02 Layout4 tr_lns_pos seed=9 best=87.0 wall=7.582s
+ok Jobset02 Layout4 tr_lns_pos seed=42 best=89.0 wall=7.1646s
+progress 150/560 ok=150 err=0
+ok Jobset02 Layout4 tr_lns_route_pos seed=1 best=87.0 wall=8.1505s
+ok Jobset02 Layout4 tr_lns_route_pos seed=2 best=85.0 wall=6.855s
+ok Jobset02 Layout4 tr_lns_route_pos seed=4 best=84.0 wall=7.2524s
+ok Jobset02 Layout4 tr_lns_route_pos seed=3 best=87.0 wall=7.7824s
+ok Jobset02 Layout4 tr_lns_route_pos seed=5 best=88.0 wall=6.9314s
+ok Jobset02 Layout4 tr_lns_route_pos seed=6 best=87.0 wall=7.6658s
+ok Jobset02 Layout4 tr_lns_route_pos seed=7 best=89.0 wall=6.6734s
+ok Jobset02 Layout4 tr_lns_route_pos seed=8 best=87.0 wall=6.9499s
+ok Jobset02 Layout4 tr_lns_route_pos seed=9 best=87.0 wall=6.9237s
+ok Jobset02 Layout4 tr_lns_route_pos seed=42 best=88.0 wall=7.1447s
+progress 160/560 ok=160 err=0
+ok Jobset04 Layout1 tr_lns_pos seed=1 best=73.0 wall=7.8301s
+ok Jobset04 Layout1 tr_lns_pos seed=2 best=73.0 wall=8.5154s
+ok Jobset04 Layout1 tr_lns_pos seed=3 best=73.0 wall=8.1724s
+ok Jobset04 Layout1 tr_lns_pos seed=4 best=72.0 wall=8.3417s
+ok Jobset04 Layout1 tr_lns_pos seed=5 best=72.0 wall=7.9031s
+ok Jobset04 Layout1 tr_lns_pos seed=6 best=73.0 wall=8.4663s
+ok Jobset04 Layout1 tr_lns_pos seed=7 best=73.0 wall=7.9472s
+ok Jobset04 Layout1 tr_lns_pos seed=8 best=72.0 wall=8.5642s
+ok Jobset04 Layout1 tr_lns_pos seed=9 best=77.0 wall=7.7773s
+ok Jobset04 Layout1 tr_lns_pos seed=42 best=76.0 wall=8.3738s
+progress 170/560 ok=170 err=0
+ok Jobset04 Layout1 tr_lns_route_pos seed=1 best=72.0 wall=8.0513s
+ok Jobset04 Layout1 tr_lns_route_pos seed=2 best=72.0 wall=8.2765s
+ok Jobset04 Layout1 tr_lns_route_pos seed=3 best=73.0 wall=7.9998s
+ok Jobset04 Layout1 tr_lns_route_pos seed=4 best=72.0 wall=8.3594s
+ok Jobset04 Layout1 tr_lns_route_pos seed=5 best=72.0 wall=8.3938s
+ok Jobset04 Layout1 tr_lns_route_pos seed=6 best=73.0 wall=8.9279s
+ok Jobset04 Layout1 tr_lns_route_pos seed=7 best=73.0 wall=8.2279s
+ok Jobset04 Layout1 tr_lns_route_pos seed=8 best=72.0 wall=8.6138s
+ok Jobset04 Layout1 tr_lns_route_pos seed=9 best=72.0 wall=8.1364s
+ok Jobset04 Layout1 tr_lns_route_pos seed=42 best=76.0 wall=8.5663s
+progress 180/560 ok=180 err=0
+ok Jobset04 Layout2 tr_lns_pos seed=1 best=63.0 wall=8.1391s
+ok Jobset04 Layout2 tr_lns_pos seed=2 best=63.0 wall=8.5897s
+ok Jobset04 Layout2 tr_lns_pos seed=3 best=65.0 wall=8.174s
+ok Jobset04 Layout2 tr_lns_pos seed=4 best=63.0 wall=8.3078s
+ok Jobset04 Layout2 tr_lns_pos seed=5 best=63.0 wall=8.4218s
+ok Jobset04 Layout2 tr_lns_pos seed=6 best=59.0 wall=9.7813s
+ok Jobset04 Layout2 tr_lns_pos seed=7 best=60.0 wall=8.901s
+ok Jobset04 Layout2 tr_lns_pos seed=8 best=59.0 wall=9.304s
+ok Jobset04 Layout2 tr_lns_pos seed=9 best=61.0 wall=9.8282s
+ok Jobset04 Layout2 tr_lns_pos seed=42 best=64.0 wall=9.281s
+progress 190/560 ok=190 err=0
+ok Jobset04 Layout2 tr_lns_route_pos seed=1 best=63.0 wall=9.6118s
+ok Jobset04 Layout2 tr_lns_route_pos seed=2 best=63.0 wall=8.7151s
+ok Jobset04 Layout2 tr_lns_route_pos seed=3 best=59.0 wall=8.1408s
+ok Jobset04 Layout2 tr_lns_route_pos seed=4 best=63.0 wall=8.5839s
+ok Jobset04 Layout2 tr_lns_route_pos seed=5 best=63.0 wall=8.2532s
+ok Jobset04 Layout2 tr_lns_route_pos seed=6 best=59.0 wall=9.1762s
+ok Jobset04 Layout2 tr_lns_route_pos seed=7 best=60.0 wall=8.4621s
+ok Jobset04 Layout2 tr_lns_route_pos seed=9 best=61.0 wall=8.9496s
+ok Jobset04 Layout2 tr_lns_route_pos seed=8 best=59.0 wall=9.6794s
+ok Jobset04 Layout2 tr_lns_route_pos seed=42 best=60.0 wall=8.3742s
+progress 200/560 ok=200 err=0
+ok Jobset04 Layout3 tr_lns_pos seed=1 best=67.0 wall=8.3065s
+ok Jobset04 Layout3 tr_lns_pos seed=2 best=68.0 wall=7.9976s
+ok Jobset04 Layout3 tr_lns_pos seed=3 best=67.0 wall=8.2014s
+ok Jobset04 Layout3 tr_lns_pos seed=4 best=68.0 wall=7.787s
+ok Jobset04 Layout3 tr_lns_pos seed=5 best=67.0 wall=8.197s
+ok Jobset04 Layout3 tr_lns_pos seed=6 best=65.0 wall=7.6417s
+ok Jobset04 Layout3 tr_lns_pos seed=7 best=62.0 wall=7.9428s
+ok Jobset04 Layout3 tr_lns_pos seed=8 best=66.0 wall=7.7035s
+ok Jobset04 Layout3 tr_lns_pos seed=9 best=69.0 wall=8.3977s
+ok Jobset04 Layout3 tr_lns_pos seed=42 best=66.0 wall=7.7545s
+progress 210/560 ok=210 err=0
+ok Jobset04 Layout3 tr_lns_route_pos seed=1 best=65.0 wall=8.2282s
+ok Jobset04 Layout3 tr_lns_route_pos seed=2 best=66.0 wall=8.2667s
+ok Jobset04 Layout3 tr_lns_route_pos seed=3 best=68.0 wall=8.4178s
+ok Jobset04 Layout3 tr_lns_route_pos seed=4 best=69.0 wall=7.6327s
+ok Jobset04 Layout3 tr_lns_route_pos seed=5 best=67.0 wall=8.3155s
+ok Jobset04 Layout3 tr_lns_route_pos seed=6 best=65.0 wall=8.282s
+ok Jobset04 Layout3 tr_lns_route_pos seed=7 best=62.0 wall=9.0882s
+ok Jobset04 Layout3 tr_lns_route_pos seed=8 best=66.0 wall=8.0656s
+ok Jobset04 Layout3 tr_lns_route_pos seed=9 best=68.0 wall=8.8758s
+ok Jobset04 Layout3 tr_lns_route_pos seed=42 best=66.0 wall=8.3473s
+progress 220/560 ok=220 err=0
+ok Jobset04 Layout4 tr_lns_pos seed=1 best=81.0 wall=8.9909s
+ok Jobset04 Layout4 tr_lns_pos seed=2 best=86.0 wall=8.3543s
+ok Jobset04 Layout4 tr_lns_pos seed=3 best=87.0 wall=9.1751s
+ok Jobset04 Layout4 tr_lns_pos seed=4 best=81.0 wall=8.6611s
+ok Jobset04 Layout4 tr_lns_pos seed=5 best=86.0 wall=9.1022s
+ok Jobset04 Layout4 tr_lns_pos seed=6 best=82.0 wall=8.4292s
+ok Jobset04 Layout4 tr_lns_pos seed=7 best=83.0 wall=7.9504s
+ok Jobset04 Layout4 tr_lns_pos seed=8 best=86.0 wall=7.9839s
+ok Jobset04 Layout4 tr_lns_pos seed=9 best=84.0 wall=8.0646s
+ok Jobset04 Layout4 tr_lns_pos seed=42 best=87.0 wall=7.6138s
+progress 230/560 ok=230 err=0
+ok Jobset04 Layout4 tr_lns_route_pos seed=1 best=83.0 wall=7.9151s
+ok Jobset04 Layout4 tr_lns_route_pos seed=2 best=87.0 wall=7.6659s
+ok Jobset04 Layout4 tr_lns_route_pos seed=3 best=85.0 wall=8.3198s
+ok Jobset04 Layout4 tr_lns_route_pos seed=4 best=85.0 wall=7.9597s
+ok Jobset04 Layout4 tr_lns_route_pos seed=5 best=86.0 wall=7.9227s
+ok Jobset04 Layout4 tr_lns_route_pos seed=6 best=82.0 wall=7.8549s
+ok Jobset04 Layout4 tr_lns_route_pos seed=7 best=83.0 wall=7.6449s
+ok Jobset04 Layout4 tr_lns_route_pos seed=8 best=86.0 wall=7.3088s
+ok Jobset04 Layout4 tr_lns_route_pos seed=42 best=87.0 wall=7.4081s
+ok Jobset04 Layout4 tr_lns_route_pos seed=9 best=84.0 wall=7.8216s
+progress 240/560 ok=240 err=0
+ok Jobset05 Layout1 tr_lns_pos seed=1 best=65.0 wall=5.5809s
+ok Jobset05 Layout1 tr_lns_pos seed=2 best=61.0 wall=5.772s
+ok Jobset05 Layout1 tr_lns_pos seed=3 best=64.0 wall=5.4822s
+ok Jobset05 Layout1 tr_lns_pos seed=4 best=61.0 wall=5.7785s
+ok Jobset05 Layout1 tr_lns_pos seed=5 best=65.0 wall=5.8081s
+ok Jobset05 Layout1 tr_lns_pos seed=6 best=61.0 wall=5.7714s
+ok Jobset05 Layout1 tr_lns_pos seed=7 best=61.0 wall=5.6313s
+ok Jobset05 Layout1 tr_lns_pos seed=8 best=61.0 wall=5.9332s
+ok Jobset05 Layout1 tr_lns_pos seed=9 best=61.0 wall=5.5809s
+ok Jobset05 Layout1 tr_lns_pos seed=42 best=61.0 wall=6.1389s
+progress 250/560 ok=250 err=0
+ok Jobset05 Layout1 tr_lns_route_pos seed=1 best=64.0 wall=5.6512s
+ok Jobset05 Layout1 tr_lns_route_pos seed=2 best=61.0 wall=6.0165s
+ok Jobset05 Layout1 tr_lns_route_pos seed=3 best=64.0 wall=5.7241s
+ok Jobset05 Layout1 tr_lns_route_pos seed=4 best=61.0 wall=6.0114s
+ok Jobset05 Layout1 tr_lns_route_pos seed=5 best=60.0 wall=5.6727s
+ok Jobset05 Layout1 tr_lns_route_pos seed=6 best=61.0 wall=5.7529s
+ok Jobset05 Layout1 tr_lns_route_pos seed=7 best=61.0 wall=5.3534s
+ok Jobset05 Layout1 tr_lns_route_pos seed=8 best=61.0 wall=5.7707s
+ok Jobset05 Layout1 tr_lns_route_pos seed=9 best=61.0 wall=5.5701s
+ok Jobset05 Layout1 tr_lns_route_pos seed=42 best=61.0 wall=5.764s
+progress 260/560 ok=260 err=0
+ok Jobset05 Layout2 tr_lns_pos seed=1 best=54.0 wall=5.3176s
+ok Jobset05 Layout2 tr_lns_pos seed=2 best=50.0 wall=6.0452s
+ok Jobset05 Layout2 tr_lns_pos seed=3 best=51.0 wall=6.1959s
+ok Jobset05 Layout2 tr_lns_pos seed=4 best=52.0 wall=5.9486s
+ok Jobset05 Layout2 tr_lns_pos seed=5 best=53.0 wall=5.6161s
+ok Jobset05 Layout2 tr_lns_pos seed=6 best=52.0 wall=6.7676s
+ok Jobset05 Layout2 tr_lns_pos seed=7 best=51.0 wall=6.0666s
+ok Jobset05 Layout2 tr_lns_pos seed=8 best=50.0 wall=6.5273s
+ok Jobset05 Layout2 tr_lns_pos seed=9 best=50.0 wall=6.7381s
+ok Jobset05 Layout2 tr_lns_pos seed=42 best=51.0 wall=5.9294s
+progress 270/560 ok=270 err=0
+ok Jobset05 Layout2 tr_lns_route_pos seed=1 best=53.0 wall=5.727s
+ok Jobset05 Layout2 tr_lns_route_pos seed=2 best=50.0 wall=5.8621s
+ok Jobset05 Layout2 tr_lns_route_pos seed=3 best=51.0 wall=5.8326s
+ok Jobset05 Layout2 tr_lns_route_pos seed=4 best=51.0 wall=6.0175s
+ok Jobset05 Layout2 tr_lns_route_pos seed=5 best=51.0 wall=5.6603s
+ok Jobset05 Layout2 tr_lns_route_pos seed=6 best=52.0 wall=6.1532s
+ok Jobset05 Layout2 tr_lns_route_pos seed=7 best=51.0 wall=6.0114s
+ok Jobset05 Layout2 tr_lns_route_pos seed=8 best=50.0 wall=6.4465s
+ok Jobset05 Layout2 tr_lns_route_pos seed=9 best=50.0 wall=6.0134s
+ok Jobset05 Layout2 tr_lns_route_pos seed=42 best=51.0 wall=6.344s
+progress 280/560 ok=280 err=0
+ok Jobset05 Layout3 tr_lns_pos seed=1 best=56.0 wall=5.8766s
+ok Jobset05 Layout3 tr_lns_pos seed=3 best=52.0 wall=6.0317s
+ok Jobset05 Layout3 tr_lns_pos seed=2 best=55.0 wall=6.3265s
+ok Jobset05 Layout3 tr_lns_pos seed=4 best=55.0 wall=5.8665s
+ok Jobset05 Layout3 tr_lns_pos seed=5 best=56.0 wall=6.1018s
+ok Jobset05 Layout3 tr_lns_pos seed=6 best=54.0 wall=5.6869s
+ok Jobset05 Layout3 tr_lns_pos seed=7 best=54.0 wall=5.9218s
+ok Jobset05 Layout3 tr_lns_pos seed=8 best=54.0 wall=5.5922s
+ok Jobset05 Layout3 tr_lns_pos seed=9 best=55.0 wall=6.126s
+ok Jobset05 Layout3 tr_lns_pos seed=42 best=55.0 wall=5.5853s
+progress 290/560 ok=290 err=0
+ok Jobset05 Layout3 tr_lns_route_pos seed=1 best=56.0 wall=6.0061s
+ok Jobset05 Layout3 tr_lns_route_pos seed=2 best=55.0 wall=5.6145s
+ok Jobset05 Layout3 tr_lns_route_pos seed=3 best=52.0 wall=5.8324s
+ok Jobset05 Layout3 tr_lns_route_pos seed=4 best=55.0 wall=5.5272s
+ok Jobset05 Layout3 tr_lns_route_pos seed=5 best=56.0 wall=5.7124s
+ok Jobset05 Layout3 tr_lns_route_pos seed=6 best=54.0 wall=5.6274s
+ok Jobset05 Layout3 tr_lns_route_pos seed=7 best=56.0 wall=5.82s
+ok Jobset05 Layout3 tr_lns_route_pos seed=8 best=54.0 wall=5.784s
+ok Jobset05 Layout3 tr_lns_route_pos seed=9 best=57.0 wall=6.1676s
+ok Jobset05 Layout3 tr_lns_route_pos seed=42 best=55.0 wall=5.8s
+progress 300/560 ok=300 err=0
+ok Jobset05 Layout4 tr_lns_pos seed=1 best=71.0 wall=5.5933s
+ok Jobset05 Layout4 tr_lns_pos seed=2 best=71.0 wall=5.3781s
+ok Jobset05 Layout4 tr_lns_pos seed=3 best=69.0 wall=5.6733s
+ok Jobset05 Layout4 tr_lns_pos seed=4 best=70.0 wall=5.4929s
+ok Jobset05 Layout4 tr_lns_pos seed=5 best=73.0 wall=5.8477s
+ok Jobset05 Layout4 tr_lns_pos seed=6 best=71.0 wall=5.294s
+ok Jobset05 Layout4 tr_lns_pos seed=7 best=69.0 wall=5.7664s
+ok Jobset05 Layout4 tr_lns_pos seed=8 best=71.0 wall=5.6119s
+ok Jobset05 Layout4 tr_lns_pos seed=9 best=66.0 wall=5.6416s
+ok Jobset05 Layout4 tr_lns_pos seed=42 best=67.0 wall=5.3106s
+progress 310/560 ok=310 err=0
+ok Jobset05 Layout4 tr_lns_route_pos seed=1 best=71.0 wall=5.8399s
+ok Jobset05 Layout4 tr_lns_route_pos seed=2 best=71.0 wall=5.8871s
+ok Jobset05 Layout4 tr_lns_route_pos seed=3 best=69.0 wall=6.7153s
+ok Jobset05 Layout4 tr_lns_route_pos seed=4 best=70.0 wall=6.6033s
+ok Jobset05 Layout4 tr_lns_route_pos seed=5 best=69.0 wall=6.379s
+ok Jobset05 Layout4 tr_lns_route_pos seed=6 best=69.0 wall=6.3421s
+ok Jobset05 Layout4 tr_lns_route_pos seed=7 best=69.0 wall=7.0054s
+ok Jobset05 Layout4 tr_lns_route_pos seed=8 best=71.0 wall=6.4738s
+ok Jobset05 Layout4 tr_lns_route_pos seed=9 best=66.0 wall=6.9941s
+ok Jobset05 Layout4 tr_lns_route_pos seed=42 best=67.0 wall=6.8132s
+progress 320/560 ok=320 err=0
+ok Jobset07 Layout1 tr_lns_pos seed=2 best=85.0 wall=9.277s
+ok Jobset07 Layout1 tr_lns_pos seed=1 best=87.0 wall=10.275s
+ok Jobset07 Layout1 tr_lns_pos seed=3 best=89.0 wall=8.5876s
+ok Jobset07 Layout1 tr_lns_pos seed=4 best=85.0 wall=9.2671s
+ok Jobset07 Layout1 tr_lns_pos seed=5 best=82.0 wall=7.8557s
+ok Jobset07 Layout1 tr_lns_pos seed=6 best=87.0 wall=8.484s
+ok Jobset07 Layout1 tr_lns_pos seed=7 best=88.0 wall=8.7703s
+ok Jobset07 Layout1 tr_lns_pos seed=8 best=87.0 wall=8.9078s
+ok Jobset07 Layout1 tr_lns_pos seed=9 best=82.0 wall=9.1283s
+ok Jobset07 Layout1 tr_lns_pos seed=42 best=89.0 wall=9.5925s
+progress 330/560 ok=330 err=0
+ok Jobset07 Layout1 tr_lns_route_pos seed=1 best=87.0 wall=8.7538s
+ok Jobset07 Layout1 tr_lns_route_pos seed=2 best=85.0 wall=9.181s
+ok Jobset07 Layout1 tr_lns_route_pos seed=3 best=89.0 wall=8.3428s
+ok Jobset07 Layout1 tr_lns_route_pos seed=4 best=83.0 wall=8.3348s
+ok Jobset07 Layout1 tr_lns_route_pos seed=5 best=82.0 wall=7.907s
+ok Jobset07 Layout1 tr_lns_route_pos seed=6 best=87.0 wall=8.3389s
+ok Jobset07 Layout1 tr_lns_route_pos seed=7 best=88.0 wall=8.1221s
+ok Jobset07 Layout1 tr_lns_route_pos seed=8 best=87.0 wall=8.0921s
+ok Jobset07 Layout1 tr_lns_route_pos seed=9 best=81.0 wall=7.6474s
+ok Jobset07 Layout1 tr_lns_route_pos seed=42 best=87.0 wall=8.0857s
+progress 340/560 ok=340 err=0
+ok Jobset07 Layout2 tr_lns_pos seed=1 best=67.0 wall=7.6389s
+ok Jobset07 Layout2 tr_lns_pos seed=2 best=66.0 wall=7.997s
+ok Jobset07 Layout2 tr_lns_pos seed=3 best=65.0 wall=8.3029s
+ok Jobset07 Layout2 tr_lns_pos seed=4 best=66.0 wall=8.2212s
+ok Jobset07 Layout2 tr_lns_pos seed=5 best=69.0 wall=7.7641s
+ok Jobset07 Layout2 tr_lns_pos seed=6 best=66.0 wall=7.9745s
+ok Jobset07 Layout2 tr_lns_pos seed=7 best=66.0 wall=7.5783s
+ok Jobset07 Layout2 tr_lns_pos seed=8 best=72.0 wall=7.8778s
+ok Jobset07 Layout2 tr_lns_pos seed=9 best=69.0 wall=7.7662s
+ok Jobset07 Layout2 tr_lns_pos seed=42 best=69.0 wall=8.0817s
+progress 350/560 ok=350 err=0
+ok Jobset07 Layout2 tr_lns_route_pos seed=1 best=70.0 wall=8.1178s
+ok Jobset07 Layout2 tr_lns_route_pos seed=2 best=66.0 wall=8.2001s
+ok Jobset07 Layout2 tr_lns_route_pos seed=3 best=65.0 wall=7.7624s
+ok Jobset07 Layout2 tr_lns_route_pos seed=4 best=66.0 wall=8.1137s
+ok Jobset07 Layout2 tr_lns_route_pos seed=5 best=66.0 wall=7.9321s
+ok Jobset07 Layout2 tr_lns_route_pos seed=6 best=66.0 wall=8.2903s
+ok Jobset07 Layout2 tr_lns_route_pos seed=7 best=71.0 wall=7.7929s
+ok Jobset07 Layout2 tr_lns_route_pos seed=8 best=72.0 wall=8.2552s
+ok Jobset07 Layout2 tr_lns_route_pos seed=9 best=69.0 wall=8.0559s
+ok Jobset07 Layout2 tr_lns_route_pos seed=42 best=68.0 wall=8.3089s
+progress 360/560 ok=360 err=0
+ok Jobset07 Layout3 tr_lns_pos seed=1 best=75.0 wall=7.8484s
+ok Jobset07 Layout3 tr_lns_pos seed=2 best=73.0 wall=8.1478s
+ok Jobset07 Layout3 tr_lns_pos seed=3 best=75.0 wall=8.0216s
+ok Jobset07 Layout3 tr_lns_pos seed=4 best=70.0 wall=7.9504s
+ok Jobset07 Layout3 tr_lns_pos seed=5 best=75.0 wall=7.6177s
+ok Jobset07 Layout3 tr_lns_pos seed=6 best=75.0 wall=8.0332s
+ok Jobset07 Layout3 tr_lns_pos seed=7 best=75.0 wall=8.2883s
+ok Jobset07 Layout3 tr_lns_pos seed=8 best=76.0 wall=9.1223s
+ok Jobset07 Layout3 tr_lns_pos seed=9 best=76.0 wall=8.3836s
+ok Jobset07 Layout3 tr_lns_pos seed=42 best=73.0 wall=8.6502s
+progress 370/560 ok=370 err=0
+ok Jobset07 Layout3 tr_lns_route_pos seed=1 best=75.0 wall=8.225s
+ok Jobset07 Layout3 tr_lns_route_pos seed=2 best=73.0 wall=8.5238s
+ok Jobset07 Layout3 tr_lns_route_pos seed=3 best=75.0 wall=8.0874s
+ok Jobset07 Layout3 tr_lns_route_pos seed=5 best=75.0 wall=7.6344s
+ok Jobset07 Layout3 tr_lns_route_pos seed=4 best=70.0 wall=8.2712s
+ok Jobset07 Layout3 tr_lns_route_pos seed=6 best=75.0 wall=7.6134s
+ok Jobset07 Layout3 tr_lns_route_pos seed=7 best=75.0 wall=8.189s
+ok Jobset07 Layout3 tr_lns_route_pos seed=8 best=76.0 wall=7.4174s
+ok Jobset07 Layout3 tr_lns_route_pos seed=9 best=75.0 wall=7.7591s
+ok Jobset07 Layout3 tr_lns_route_pos seed=42 best=73.0 wall=7.6371s
+progress 380/560 ok=380 err=0
+ok Jobset07 Layout4 tr_lns_pos seed=1 best=104.0 wall=8.2528s
+ok Jobset07 Layout4 tr_lns_pos seed=2 best=104.0 wall=7.5347s
+ok Jobset07 Layout4 tr_lns_pos seed=3 best=100.0 wall=7.8954s
+ok Jobset07 Layout4 tr_lns_pos seed=4 best=100.0 wall=7.9044s
+ok Jobset07 Layout4 tr_lns_pos seed=5 best=101.0 wall=8.2222s
+ok Jobset07 Layout4 tr_lns_pos seed=6 best=101.0 wall=7.585s
+ok Jobset07 Layout4 tr_lns_pos seed=7 best=102.0 wall=7.9556s
+ok Jobset07 Layout4 tr_lns_pos seed=8 best=100.0 wall=7.732s
+ok Jobset07 Layout4 tr_lns_pos seed=9 best=100.0 wall=7.9589s
+ok Jobset07 Layout4 tr_lns_pos seed=42 best=100.0 wall=7.8057s
+progress 390/560 ok=390 err=0
+ok Jobset07 Layout4 tr_lns_route_pos seed=1 best=97.0 wall=8.1547s
+ok Jobset07 Layout4 tr_lns_route_pos seed=2 best=104.0 wall=7.4913s
+ok Jobset07 Layout4 tr_lns_route_pos seed=3 best=100.0 wall=7.9312s
+ok Jobset07 Layout4 tr_lns_route_pos seed=4 best=105.0 wall=7.5524s
+ok Jobset07 Layout4 tr_lns_route_pos seed=5 best=99.0 wall=7.8287s
+ok Jobset07 Layout4 tr_lns_route_pos seed=6 best=104.0 wall=7.6463s
+ok Jobset07 Layout4 tr_lns_route_pos seed=7 best=102.0 wall=7.894s
+ok Jobset07 Layout4 tr_lns_route_pos seed=8 best=100.0 wall=7.3279s
+ok Jobset07 Layout4 tr_lns_route_pos seed=9 best=100.0 wall=8.1127s
+ok Jobset07 Layout4 tr_lns_route_pos seed=42 best=100.0 wall=7.6563s
+progress 400/560 ok=400 err=0
+ok Jobset08 Layout1 tr_lns_pos seed=1 best=106.0 wall=8.4453s
+ok Jobset08 Layout1 tr_lns_pos seed=2 best=99.0 wall=7.9421s
+ok Jobset08 Layout1 tr_lns_pos seed=3 best=103.0 wall=8.715s
+ok Jobset08 Layout1 tr_lns_pos seed=4 best=100.0 wall=8.3103s
+ok Jobset08 Layout1 tr_lns_pos seed=6 best=102.0 wall=8.9117s
+ok Jobset08 Layout1 tr_lns_pos seed=5 best=106.0 wall=10.6088s
+ok Jobset08 Layout1 tr_lns_pos seed=8 best=106.0 wall=9.4954s
+ok Jobset08 Layout1 tr_lns_pos seed=7 best=100.0 wall=10.165s
+ok Jobset08 Layout1 tr_lns_pos seed=42 best=95.0 wall=8.7738s
+ok Jobset08 Layout1 tr_lns_pos seed=9 best=99.0 wall=9.5942s
+progress 410/560 ok=410 err=0
+ok Jobset08 Layout1 tr_lns_route_pos seed=1 best=106.0 wall=8.1087s
+ok Jobset08 Layout1 tr_lns_route_pos seed=2 best=99.0 wall=8.461s
+ok Jobset08 Layout1 tr_lns_route_pos seed=3 best=103.0 wall=8.244s
+ok Jobset08 Layout1 tr_lns_route_pos seed=4 best=100.0 wall=8.4344s
+ok Jobset08 Layout1 tr_lns_route_pos seed=5 best=106.0 wall=7.7952s
+ok Jobset08 Layout1 tr_lns_route_pos seed=6 best=102.0 wall=8.3612s
+ok Jobset08 Layout1 tr_lns_route_pos seed=7 best=100.0 wall=7.9521s
+ok Jobset08 Layout1 tr_lns_route_pos seed=8 best=105.0 wall=8.1941s
+ok Jobset08 Layout1 tr_lns_route_pos seed=9 best=99.0 wall=7.8902s
+ok Jobset08 Layout1 tr_lns_route_pos seed=42 best=95.0 wall=8.2782s
+progress 420/560 ok=420 err=0
+ok Jobset08 Layout2 tr_lns_pos seed=1 best=88.0 wall=7.8243s
+ok Jobset08 Layout2 tr_lns_pos seed=2 best=88.0 wall=7.9771s
+ok Jobset08 Layout2 tr_lns_pos seed=3 best=89.0 wall=7.5894s
+ok Jobset08 Layout2 tr_lns_pos seed=4 best=86.0 wall=8.048s
+ok Jobset08 Layout2 tr_lns_pos seed=5 best=89.0 wall=8.0295s
+ok Jobset08 Layout2 tr_lns_pos seed=6 best=87.0 wall=8.2797s
+ok Jobset08 Layout2 tr_lns_pos seed=7 best=88.0 wall=7.9589s
+ok Jobset08 Layout2 tr_lns_pos seed=8 best=87.0 wall=8.3755s
+ok Jobset08 Layout2 tr_lns_pos seed=9 best=90.0 wall=7.8011s
+ok Jobset08 Layout2 tr_lns_pos seed=42 best=88.0 wall=7.809s
+progress 430/560 ok=430 err=0
+ok Jobset08 Layout2 tr_lns_route_pos seed=1 best=89.0 wall=7.8689s
+ok Jobset08 Layout2 tr_lns_route_pos seed=2 best=88.0 wall=8.4491s
+ok Jobset08 Layout2 tr_lns_route_pos seed=3 best=89.0 wall=8.2552s
+ok Jobset08 Layout2 tr_lns_route_pos seed=4 best=86.0 wall=8.2122s
+ok Jobset08 Layout2 tr_lns_route_pos seed=5 best=89.0 wall=8.0096s
+ok Jobset08 Layout2 tr_lns_route_pos seed=6 best=91.0 wall=8.4505s
+ok Jobset08 Layout2 tr_lns_route_pos seed=7 best=86.0 wall=8.1176s
+ok Jobset08 Layout2 tr_lns_route_pos seed=8 best=87.0 wall=8.581s
+ok Jobset08 Layout2 tr_lns_route_pos seed=9 best=92.0 wall=8.2934s
+ok Jobset08 Layout2 tr_lns_route_pos seed=42 best=88.0 wall=9.4761s
+progress 440/560 ok=440 err=0
+ok Jobset08 Layout3 tr_lns_pos seed=1 best=94.0 wall=8.6428s
+ok Jobset08 Layout3 tr_lns_pos seed=2 best=97.0 wall=9.595s
+ok Jobset08 Layout3 tr_lns_pos seed=3 best=91.0 wall=8.4307s
+ok Jobset08 Layout3 tr_lns_pos seed=4 best=93.0 wall=9.3789s
+ok Jobset08 Layout3 tr_lns_pos seed=5 best=92.0 wall=9.3193s
+ok Jobset08 Layout3 tr_lns_pos seed=6 best=90.0 wall=7.9981s
+ok Jobset08 Layout3 tr_lns_pos seed=7 best=95.0 wall=7.9004s
+ok Jobset08 Layout3 tr_lns_pos seed=8 best=89.0 wall=8.2999s
+ok Jobset08 Layout3 tr_lns_pos seed=9 best=95.0 wall=7.7844s
+ok Jobset08 Layout3 tr_lns_pos seed=42 best=96.0 wall=8.3804s
+progress 450/560 ok=450 err=0
+ok Jobset08 Layout3 tr_lns_route_pos seed=1 best=92.0 wall=7.9989s
+ok Jobset08 Layout3 tr_lns_route_pos seed=3 best=91.0 wall=7.9642s
+ok Jobset08 Layout3 tr_lns_route_pos seed=2 best=97.0 wall=8.5717s
+ok Jobset08 Layout3 tr_lns_route_pos seed=4 best=97.0 wall=7.9659s
+ok Jobset08 Layout3 tr_lns_route_pos seed=5 best=92.0 wall=8.0882s
+ok Jobset08 Layout3 tr_lns_route_pos seed=6 best=90.0 wall=8.0492s
+ok Jobset08 Layout3 tr_lns_route_pos seed=7 best=95.0 wall=8.4479s
+ok Jobset08 Layout3 tr_lns_route_pos seed=8 best=89.0 wall=8.007s
+ok Jobset08 Layout3 tr_lns_route_pos seed=9 best=95.0 wall=8.7206s
+ok Jobset08 Layout3 tr_lns_route_pos seed=42 best=96.0 wall=8.2797s
+progress 460/560 ok=460 err=0
+ok Jobset08 Layout4 tr_lns_pos seed=1 best=114.0 wall=8.2682s
+ok Jobset08 Layout4 tr_lns_pos seed=2 best=109.0 wall=7.9316s
+ok Jobset08 Layout4 tr_lns_pos seed=3 best=116.0 wall=8.2969s
+ok Jobset08 Layout4 tr_lns_pos seed=4 best=114.0 wall=7.9714s
+ok Jobset08 Layout4 tr_lns_pos seed=5 best=116.0 wall=8.5358s
+ok Jobset08 Layout4 tr_lns_pos seed=6 best=116.0 wall=7.868s
+ok Jobset08 Layout4 tr_lns_pos seed=7 best=114.0 wall=8.1175s
+ok Jobset08 Layout4 tr_lns_pos seed=8 best=111.0 wall=7.7357s
+ok Jobset08 Layout4 tr_lns_pos seed=9 best=107.0 wall=8.1687s
+ok Jobset08 Layout4 tr_lns_pos seed=42 best=117.0 wall=8.2219s
+progress 470/560 ok=470 err=0
+ok Jobset08 Layout4 tr_lns_route_pos seed=1 best=114.0 wall=8.7645s
+ok Jobset08 Layout4 tr_lns_route_pos seed=2 best=109.0 wall=8.1291s
+ok Jobset08 Layout4 tr_lns_route_pos seed=3 best=116.0 wall=8.6171s
+ok Jobset08 Layout4 tr_lns_route_pos seed=4 best=108.0 wall=8.2495s
+ok Jobset08 Layout4 tr_lns_route_pos seed=5 best=116.0 wall=8.7497s
+ok Jobset08 Layout4 tr_lns_route_pos seed=6 best=115.0 wall=8.6908s
+ok Jobset08 Layout4 tr_lns_route_pos seed=7 best=114.0 wall=9.7751s
+ok Jobset08 Layout4 tr_lns_route_pos seed=8 best=111.0 wall=8.6908s
+ok Jobset08 Layout4 tr_lns_route_pos seed=9 best=107.0 wall=9.4949s
+ok Jobset08 Layout4 tr_lns_route_pos seed=42 best=117.0 wall=9.1018s
+progress 480/560 ok=480 err=0
+ok Jobset09 Layout1 tr_lns_pos seed=1 best=86.0 wall=8.1269s
+ok Jobset09 Layout1 tr_lns_pos seed=2 best=85.0 wall=7.5614s
+ok Jobset09 Layout1 tr_lns_pos seed=3 best=85.0 wall=7.3884s
+ok Jobset09 Layout1 tr_lns_pos seed=4 best=86.0 wall=6.9437s
+ok Jobset09 Layout1 tr_lns_pos seed=5 best=85.0 wall=7.0272s
+ok Jobset09 Layout1 tr_lns_pos seed=6 best=82.0 wall=6.827s
+ok Jobset09 Layout1 tr_lns_pos seed=7 best=84.0 wall=7.0045s
+ok Jobset09 Layout1 tr_lns_pos seed=8 best=86.0 wall=6.8058s
+ok Jobset09 Layout1 tr_lns_pos seed=9 best=85.0 wall=7.2496s
+ok Jobset09 Layout1 tr_lns_pos seed=42 best=85.0 wall=6.6369s
+progress 490/560 ok=490 err=0
+ok Jobset09 Layout1 tr_lns_route_pos seed=1 best=86.0 wall=7.4113s
+ok Jobset09 Layout1 tr_lns_route_pos seed=2 best=85.0 wall=7.1457s
+ok Jobset09 Layout1 tr_lns_route_pos seed=4 best=86.0 wall=6.9244s
+ok Jobset09 Layout1 tr_lns_route_pos seed=3 best=82.0 wall=7.3995s
+ok Jobset09 Layout1 tr_lns_route_pos seed=5 best=85.0 wall=6.9352s
+ok Jobset09 Layout1 tr_lns_route_pos seed=6 best=82.0 wall=7.2429s
+ok Jobset09 Layout1 tr_lns_route_pos seed=7 best=84.0 wall=6.9384s
+ok Jobset09 Layout1 tr_lns_route_pos seed=8 best=86.0 wall=7.2863s
+ok Jobset09 Layout1 tr_lns_route_pos seed=9 best=85.0 wall=7.0369s
+ok Jobset09 Layout1 tr_lns_route_pos seed=42 best=86.0 wall=7.3266s
+progress 500/560 ok=500 err=0
+ok Jobset09 Layout2 tr_lns_pos seed=1 best=75.0 wall=6.7453s
+ok Jobset09 Layout2 tr_lns_pos seed=2 best=74.0 wall=7.1638s
+ok Jobset09 Layout2 tr_lns_pos seed=3 best=77.0 wall=385.0438s
+ok Jobset09 Layout2 tr_lns_pos seed=4 best=73.0 wall=385.8468s
+ok Jobset09 Layout2 tr_lns_pos seed=5 best=73.0 wall=7.7118s
+ok Jobset09 Layout2 tr_lns_pos seed=6 best=73.0 wall=8.0654s
+ok Jobset09 Layout2 tr_lns_pos seed=7 best=74.0 wall=7.4999s
+ok Jobset09 Layout2 tr_lns_pos seed=8 best=76.0 wall=8.7183s
+ok Jobset09 Layout2 tr_lns_pos seed=9 best=75.0 wall=8.0095s
+ok Jobset09 Layout2 tr_lns_pos seed=42 best=75.0 wall=8.2906s
+progress 510/560 ok=510 err=0
+ok Jobset09 Layout2 tr_lns_route_pos seed=1 best=72.0 wall=7.9303s
+ok Jobset09 Layout2 tr_lns_route_pos seed=2 best=74.0 wall=8.5503s
+ok Jobset09 Layout2 tr_lns_route_pos seed=3 best=77.0 wall=7.5488s
+ok Jobset09 Layout2 tr_lns_route_pos seed=4 best=73.0 wall=7.723s
+ok Jobset09 Layout2 tr_lns_route_pos seed=5 best=77.0 wall=7.5265s
+ok Jobset09 Layout2 tr_lns_route_pos seed=6 best=73.0 wall=7.7545s
+ok Jobset09 Layout2 tr_lns_route_pos seed=7 best=73.0 wall=8.9854s
+ok Jobset09 Layout2 tr_lns_route_pos seed=8 best=76.0 wall=7.8274s
+ok Jobset09 Layout2 tr_lns_route_pos seed=9 best=75.0 wall=8.0843s
+ok Jobset09 Layout2 tr_lns_route_pos seed=42 best=75.0 wall=7.8144s
+progress 520/560 ok=520 err=0
+ok Jobset09 Layout3 tr_lns_pos seed=1 best=77.0 wall=17.1957s
+ok Jobset09 Layout3 tr_lns_pos seed=2 best=77.0 wall=18.4091s
+ok Jobset09 Layout3 tr_lns_pos seed=3 best=75.0 wall=10.2225s
+ok Jobset09 Layout3 tr_lns_pos seed=4 best=77.0 wall=9.1865s
+ok Jobset09 Layout3 tr_lns_pos seed=5 best=74.0 wall=9.0048s
+ok Jobset09 Layout3 tr_lns_pos seed=6 best=75.0 wall=8.9268s
+ok Jobset09 Layout3 tr_lns_pos seed=7 best=75.0 wall=8.2056s
+ok Jobset09 Layout3 tr_lns_pos seed=8 best=78.0 wall=7.9947s
+ok Jobset09 Layout3 tr_lns_pos seed=9 best=76.0 wall=7.6998s
+ok Jobset09 Layout3 tr_lns_pos seed=42 best=78.0 wall=7.546s
+progress 530/560 ok=530 err=0
+ok Jobset09 Layout3 tr_lns_route_pos seed=1 best=77.0 wall=7.7648s
+ok Jobset09 Layout3 tr_lns_route_pos seed=2 best=77.0 wall=7.5695s
+ok Jobset09 Layout3 tr_lns_route_pos seed=3 best=75.0 wall=7.5974s
+ok Jobset09 Layout3 tr_lns_route_pos seed=4 best=77.0 wall=7.5566s
+ok Jobset09 Layout3 tr_lns_route_pos seed=5 best=79.0 wall=7.6451s
+ok Jobset09 Layout3 tr_lns_route_pos seed=6 best=75.0 wall=8.2764s
+ok Jobset09 Layout3 tr_lns_route_pos seed=7 best=75.0 wall=7.4993s
+ok Jobset09 Layout3 tr_lns_route_pos seed=8 best=79.0 wall=7.5705s
+ok Jobset09 Layout3 tr_lns_route_pos seed=9 best=77.0 wall=7.4336s
+ok Jobset09 Layout3 tr_lns_route_pos seed=42 best=78.0 wall=7.3577s
+progress 540/560 ok=540 err=0
+ok Jobset09 Layout4 tr_lns_pos seed=1 best=91.0 wall=7.9397s
+ok Jobset09 Layout4 tr_lns_pos seed=2 best=93.0 wall=8.2833s
+ok Jobset09 Layout4 tr_lns_pos seed=3 best=93.0 wall=7.3739s
+ok Jobset09 Layout4 tr_lns_pos seed=4 best=93.0 wall=8.5786s
+ok Jobset09 Layout4 tr_lns_pos seed=5 best=92.0 wall=8.1345s
+ok Jobset09 Layout4 tr_lns_pos seed=6 best=91.0 wall=7.9292s
+ok Jobset09 Layout4 tr_lns_pos seed=7 best=92.0 wall=8.0419s
+ok Jobset09 Layout4 tr_lns_pos seed=8 best=93.0 wall=8.3175s
+ok Jobset09 Layout4 tr_lns_pos seed=9 best=91.0 wall=8.318s
+ok Jobset09 Layout4 tr_lns_pos seed=42 best=88.0 wall=7.203s
+progress 550/560 ok=550 err=0
+ok Jobset09 Layout4 tr_lns_route_pos seed=1 best=94.0 wall=7.0306s
+ok Jobset09 Layout4 tr_lns_route_pos seed=2 best=93.0 wall=7.053s
+ok Jobset09 Layout4 tr_lns_route_pos seed=3 best=87.0 wall=8.0961s
+ok Jobset09 Layout4 tr_lns_route_pos seed=4 best=91.0 wall=7.737s
+ok Jobset09 Layout4 tr_lns_route_pos seed=5 best=92.0 wall=7.1616s
+ok Jobset09 Layout4 tr_lns_route_pos seed=6 best=90.0 wall=7.3135s
+ok Jobset09 Layout4 tr_lns_route_pos seed=7 best=91.0 wall=7.3098s
+ok Jobset09 Layout4 tr_lns_route_pos seed=8 best=91.0 wall=7.2358s
+ok Jobset09 Layout4 tr_lns_route_pos seed=9 best=91.0 wall=7.6005s
+ok Jobset09 Layout4 tr_lns_route_pos seed=42 best=88.0 wall=7.0815s
+progress 560/560 ok=560 err=0
+finished suite=ablation ok=560 err=0 elapsed=2463.6s
+2026-11-29 00:21:34 CST ablation finished, starting midsize
+fair_v7 suite=midsize budget=110000 total=120 done=0 pending=120 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v7_midsize
+ok Mk01 FAST ga seed=1 best=189.0 wall=26.4993s
+ok Mk01 FAST ga seed=2 best=192.0 wall=26.6249s
+ok Mk01 FAST ga seed=3 best=196.0 wall=24.4802s
+ok Mk01 FAST ga seed=4 best=210.0 wall=25.3468s
+ok Mk01 FAST ga seed=5 best=195.0 wall=23.9988s
+ok Mk01 FAST lns seed=1 best=187.0 wall=23.1135s
+ok Mk01 FAST lns seed=2 best=189.0 wall=100.097s
+ok Mk01 FAST lns seed=3 best=199.0 wall=100.8504s
+ok Mk01 FAST lns seed=4 best=203.0 wall=24.8188s
+ok Mk01 FAST lns seed=5 best=197.0 wall=24.6397s
+progress 10/120 ok=10 err=0
+ok Mk01 FAST tr_lns_dyn seed=2 best=189.0 wall=22.9303s
+ok Mk01 FAST tr_lns_dyn seed=1 best=187.0 wall=23.9318s
+ok Mk01 FAST tr_lns_dyn seed=3 best=199.0 wall=23.8398s
+ok Mk01 FAST tr_lns_dyn seed=4 best=203.0 wall=24.2666s
+ok Mk01 FAST tr_lns_dyn seed=5 best=197.0 wall=23.5567s
+ok Mk01 FAST tr_lns seed=1 best=187.0 wall=23.0161s
+ok Mk01 FAST tr_lns seed=2 best=189.0 wall=22.5893s
+ok Mk01 FAST tr_lns seed=3 best=199.0 wall=22.6354s
+ok Mk01 FAST tr_lns seed=5 best=197.0 wall=23.7836s
+ok Mk01 FAST tr_lns seed=4 best=203.0 wall=24.4243s
+progress 20/120 ok=20 err=0
+ok Mk02 FAST ga seed=2 best=147.0 wall=26.0838s
+ok Mk02 FAST ga seed=1 best=155.0 wall=27.1526s
+ok Mk02 FAST ga seed=3 best=161.0 wall=24.1016s
+ok Mk02 FAST ga seed=4 best=159.0 wall=23.7803s
+ok Mk02 FAST lns seed=1 best=131.0 wall=22.1245s
+ok Mk02 FAST ga seed=5 best=146.0 wall=23.3447s
+ok Mk02 FAST lns seed=2 best=148.0 wall=22.4931s
+ok Mk02 FAST lns seed=3 best=153.0 wall=22.7796s
+ok Mk02 FAST lns seed=4 best=133.0 wall=22.3689s
+ok Mk02 FAST lns seed=5 best=142.0 wall=22.7358s
+progress 30/120 ok=30 err=0
+ok Mk02 FAST tr_lns_dyn seed=1 best=132.0 wall=23.3106s
+ok Mk02 FAST tr_lns_dyn seed=2 best=143.0 wall=22.7886s
+ok Mk02 FAST tr_lns_dyn seed=4 best=148.0 wall=23.3335s
+ok Mk02 FAST tr_lns_dyn seed=3 best=153.0 wall=26.3437s
+ok Mk02 FAST tr_lns_dyn seed=5 best=145.0 wall=22.542s
+ok Mk02 FAST tr_lns seed=1 best=140.0 wall=22.0247s
+ok Mk02 FAST tr_lns seed=2 best=148.0 wall=71.0912s
+ok Mk02 FAST tr_lns seed=3 best=137.0 wall=71.7751s
+ok Mk02 FAST tr_lns seed=4 best=148.0 wall=22.2763s
+ok Mk02 FAST tr_lns seed=5 best=140.0 wall=22.654s
+progress 40/120 ok=40 err=0
+ok Mk04 FAST ga seed=1 best=267.0 wall=44.5915s
+ok Mk04 FAST ga seed=2 best=271.0 wall=43.8121s
+ok Mk04 FAST ga seed=3 best=289.0 wall=40.2986s
+ok Mk04 FAST ga seed=4 best=281.0 wall=40.5753s
+ok Mk04 FAST ga seed=5 best=272.0 wall=39.621s
+ok Mk04 FAST lns seed=1 best=286.0 wall=38.6469s
+ok Mk04 FAST lns seed=2 best=278.0 wall=38.5027s
+ok Mk04 FAST lns seed=3 best=282.0 wall=38.7096s
+ok Mk04 FAST lns seed=4 best=286.0 wall=43.3247s
+ok Mk04 FAST lns seed=5 best=282.0 wall=45.277s
+progress 50/120 ok=50 err=0
+ok Mk04 FAST tr_lns_dyn seed=1 best=286.0 wall=39.7584s
+ok Mk04 FAST tr_lns_dyn seed=2 best=278.0 wall=40.313s
+ok Mk04 FAST tr_lns_dyn seed=3 best=282.0 wall=38.1933s
+ok Mk04 FAST tr_lns_dyn seed=4 best=296.0 wall=37.9421s
+ok Mk04 FAST tr_lns_dyn seed=5 best=282.0 wall=38.592s
+ok Mk04 FAST tr_lns seed=1 best=286.0 wall=39.578s
+ok Mk04 FAST tr_lns seed=2 best=278.0 wall=66.5371s
+ok Mk04 FAST tr_lns seed=3 best=282.0 wall=68.2425s
+ok Mk04 FAST tr_lns seed=4 best=291.0 wall=42.0712s
+ok Mk04 FAST tr_lns seed=5 best=283.0 wall=41.6776s
+progress 60/120 ok=60 err=0
+ok Mk05 FAST ga seed=1 best=351.0 wall=47.6613s
+ok Mk05 FAST ga seed=2 best=342.0 wall=48.1102s
+ok Mk05 FAST ga seed=3 best=356.0 wall=50.6498s
+ok Mk05 FAST ga seed=4 best=336.0 wall=51.1338s
+ok Mk05 FAST ga seed=5 best=338.0 wall=49.679s
+ok Mk05 FAST lns seed=1 best=338.0 wall=47.0018s
+ok Mk05 FAST lns seed=2 best=324.0 wall=46.1877s
+ok Mk05 FAST lns seed=3 best=344.0 wall=45.4617s
+ok Mk05 FAST lns seed=4 best=361.0 wall=46.3212s
+ok Mk05 FAST lns seed=5 best=350.0 wall=47.3424s
+progress 70/120 ok=70 err=0
+ok Mk05 FAST tr_lns_dyn seed=1 best=338.0 wall=47.1838s
+ok Mk05 FAST tr_lns_dyn seed=2 best=328.0 wall=47.1118s
+ok Mk05 FAST tr_lns_dyn seed=3 best=344.0 wall=100.532s
+ok Mk05 FAST tr_lns_dyn seed=4 best=356.0 wall=99.895s
+ok Mk05 FAST tr_lns_dyn seed=5 best=347.0 wall=49.3608s
+ok Mk05 FAST tr_lns seed=1 best=338.0 wall=48.925s
+ok Mk05 FAST tr_lns seed=2 best=328.0 wall=47.1008s
+ok Mk05 FAST tr_lns seed=3 best=342.0 wall=46.3778s
+ok Mk05 FAST tr_lns seed=4 best=373.0 wall=49.6551s
+ok Mk05 FAST tr_lns seed=5 best=350.0 wall=49.4514s
+progress 80/120 ok=80 err=0
+ok Mk07 FAST ga seed=1 best=325.0 wall=49.0266s
+ok Mk07 FAST ga seed=2 best=377.0 wall=49.8937s
+ok Mk07 FAST ga seed=3 best=353.0 wall=48.0414s
+ok Mk07 FAST ga seed=4 best=332.0 wall=46.6689s
+ok Mk07 FAST ga seed=5 best=327.0 wall=46.3809s
+ok Mk07 FAST lns seed=1 best=319.0 wall=45.4617s
+ok Mk07 FAST lns seed=2 best=335.0 wall=46.8689s
+ok Mk07 FAST lns seed=3 best=316.0 wall=47.0221s
+ok Mk07 FAST lns seed=4 best=323.0 wall=42.5994s
+ok Mk07 FAST lns seed=5 best=332.0 wall=43.1342s
+progress 90/120 ok=90 err=0
+ok Mk07 FAST tr_lns_dyn seed=1 best=333.0 wall=43.5481s
+ok Mk07 FAST tr_lns_dyn seed=2 best=341.0 wall=43.9354s
+ok Mk07 FAST tr_lns_dyn seed=3 best=316.0 wall=47.3241s
+ok Mk07 FAST tr_lns_dyn seed=4 best=338.0 wall=48.4369s
+ok Mk07 FAST tr_lns_dyn seed=5 best=333.0 wall=44.6774s
+ok Mk07 FAST tr_lns seed=1 best=318.0 wall=44.9373s
+ok Mk07 FAST tr_lns seed=2 best=343.0 wall=45.8323s
+ok Mk07 FAST tr_lns seed=3 best=316.0 wall=44.6286s
+ok Mk07 FAST tr_lns seed=4 best=324.0 wall=46.0655s
+ok Mk07 FAST tr_lns seed=5 best=336.0 wall=47.4842s
+progress 100/120 ok=100 err=0
+ok Mk03 FAST ga seed=1 best=451.0 wall=78.8315s
+ok Mk03 FAST ga seed=2 best=439.0 wall=79.3238s
+ok Mk03 FAST ga seed=3 best=438.0 wall=77.3919s
+ok Mk03 FAST ga seed=4 best=410.0 wall=76.7539s
+ok Mk03 FAST ga seed=5 best=434.0 wall=75.54s
+ok Mk03 FAST lns seed=1 best=413.0 wall=72.6999s
+ok Mk03 FAST lns seed=2 best=448.0 wall=76.1072s
+ok Mk03 FAST lns seed=3 best=447.0 wall=76.7516s
+ok Mk03 FAST lns seed=4 best=416.0 wall=290.7503s
+ok Mk03 FAST lns seed=5 best=455.0 wall=293.7798s
+progress 110/120 ok=110 err=0
+ok Mk03 FAST tr_lns_dyn seed=1 best=428.0 wall=89.4013s
+ok Mk03 FAST tr_lns_dyn seed=2 best=461.0 wall=87.5104s
+ok Mk03 FAST tr_lns_dyn seed=3 best=472.0 wall=83.7718s
+ok Mk03 FAST tr_lns_dyn seed=4 best=431.0 wall=82.4328s
+ok Mk03 FAST tr_lns_dyn seed=5 best=461.0 wall=79.6941s
+ok Mk03 FAST tr_lns seed=1 best=434.0 wall=78.9912s
+ok Mk03 FAST tr_lns seed=2 best=468.0 wall=84.1805s
+ok Mk03 FAST tr_lns seed=3 best=459.0 wall=84.0358s
+ok Mk03 FAST tr_lns seed=4 best=421.0 wall=75.6571s
+ok Mk03 FAST tr_lns seed=5 best=458.0 wall=77.3135s
+progress 120/120 ok=120 err=0
+finished suite=midsize ok=120 err=0 elapsed=3038.5s
+2026-11-29 01:12:31 CST midsize finished

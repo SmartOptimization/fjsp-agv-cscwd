@@ -9,8 +9,11 @@ Not Han official.
 
 from __future__ import annotations
 
+import json
 import math
 import random
+import time
+from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -87,6 +90,11 @@ class LNS3Config:
     job_route_seq_routes: int = 4
     # Optional diagnosis recorder; must not change search decisions or RNG.
     diag: dict | None = None
+    # Optional incumbent snapshot path (JSONL). Write-only; must not affect RNG.
+    snap_path: str | None = None
+    snap_meta: dict | None = None
+    # Optional wall-clock limit in seconds (None = evaluation budget only).
+    max_wall_s: float | None = None
 
 
 
@@ -351,8 +359,15 @@ def _ruin_recreate(inst, chrom, rng, jg, budget: int, frac: float, passes: int, 
             agv[i] = rng.randint(1, inst.n_agvs)
 
     cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
-    polish_budget = min(budget, max(30, 12 * len(destroyed)))
-    return _multi_order_polish(inst, cand, destroyed, rng, polish_budget, passes, repair_mode=repair_mode)
+    # Destroy helpers that inspect the parent schedule consume one decode.
+    pre = 1 if mode in ("agv_wait", "empty_travel", "consol", "block") else 0
+    polish_budget = min(max(0, budget - pre), max(30, 12 * len(destroyed)))
+    if polish_budget <= 0:
+        return cand, float("inf"), pre
+    out_c, out_sc, used = _multi_order_polish(
+        inst, cand, destroyed, rng, polish_budget, passes, repair_mode=repair_mode
+    )
+    return out_c, out_sc, used + pre
 
 
 def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool = True, repair_mode: str = "joint"):
@@ -406,6 +421,29 @@ def _intensify_elite(inst, best, best_c, rng, budget, *, use_crit_rebind: bool =
     return best, best_c, used, improves
 
 
+
+def _snap(cfg: LNS3Config, *, kind: str, cmax: float, chrom, evaluations: int, **extra) -> None:
+    """Append one incumbent record. Must not touch the RNG or the search state."""
+    path = cfg.snap_path
+    if not path:
+        return
+    rec = {
+        "kind": kind,
+        "cmax": float(cmax),
+        "S": list(chrom.op_sequence),
+        "M": list(chrom.machine_assign),
+        "evaluations": int(evaluations),
+    }
+    if cfg.snap_meta:
+        rec.update(cfg.snap_meta)
+    rec.update(extra)
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(rec, default=str) + "\n"
+    with p.open("a", encoding="utf-8") as f:
+        f.write(line)
+
+
 def run_lns_v3(inst: FJSPAGVInstance, config: LNS3Config | None = None) -> LNSResult:
     cfg = config or LNS3Config()
     with use_agv_mode(cfg.agv_mode):
@@ -416,6 +454,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
     rng = random.Random(cfg.seed)
     jg = _job_globals(inst)
     restarts_left = int(cfg.n_restarts)
+    t_wall0 = time.perf_counter()
 
     v2_budget = min(cfg.v2_budget, cfg.max_evaluations)
     v2 = run_lns_v2(
@@ -427,6 +466,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             ga_warmstart=cfg.ga_warmstart,
             warm_pop=cfg.warm_pop,
             warm_gen=cfg.warm_gen,
+            max_wall_s=cfg.max_wall_s,
         ),
     )
     best = v2.best
@@ -441,6 +481,8 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
     pool_cap = cfg.pool_size if cfg.use_population else 1
     for i in range(n_extra):
         if evaluations >= cfg.max_evaluations:
+            break
+        if cfg.max_wall_s is not None and (time.perf_counter() - t_wall0) >= cfg.max_wall_s:
             break
         c = random_chromosome(inst, random.Random(cfg.seed * 1000 + i + 17))
         mach = list(c.machine_assign)
@@ -462,7 +504,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
         pool = _pool_insert(pool, sc, cand, pool_cap)
         if sc + 1e-12 < best_c:
             best, best_c = cand, sc
-            history.append(best_c)
+            history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
             accepted += 1
 
     if cfg.diag is not None:
@@ -471,10 +513,17 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
     stagnate = 0
     destroy_frac = cfg.destroy_frac0
     step = 0
+    # Walking search state, independent of the historical elite pool.
+    # A worse SA-accepted neighbor remains the next parent even if it is
+    # immediately evicted from the capped pool.
+    current, current_c = best, best_c
 
     while evaluations < cfg.max_evaluations:
         left = cfg.max_evaluations - evaluations
-        if left < 10:
+        # Reserve a small leftover for the post-loop intensification of the incumbent.
+        if left <= 40:
+            break
+        if cfg.max_wall_s is not None and (time.perf_counter() - t_wall0) >= cfg.max_wall_s:
             break
         step += 1
         if cfg.use_adaptive_destroy:
@@ -485,10 +534,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
         else:
             destroy_frac = cfg.destroy_frac0
 
-        if (not cfg.use_population) or rng.random() < 0.55 or len(pool) == 1:
-            parent_c, parent = pool[0]
-        else:
-            parent_c, parent = pool[rng.randrange(min(len(pool), max(2, pool_cap // 2)))]
+        parent, parent_c = current, current_c
 
         route_p = cfg.job_route_prob
         if cfg.job_route_trigger == "stagnation":
@@ -513,12 +559,10 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             evaluations += bud.used
             if cfg.diag is not None:
                 cfg.diag.setdefault("phase_job_route", 0)
-                cfg.diag["phase_job_route"] += bud.used + (1 if routed is not None else 0)
+                cfg.diag["phase_job_route"] += bud.used
             left = cfg.max_evaluations - evaluations
-            if routed is not None and left > 0:
-                sc_r = decode(inst, routed, validate=False, agv_mode=cfg.agv_mode).cmax
-                evaluations += 1
-                left = cfg.max_evaluations - evaluations
+            sc_r = getattr(bud, "last_score", None)
+            if routed is not None and sc_r is not None:
                 n_ch = n_changed_machines(
                     parent.machine_assign, routed.machine_assign,
                     range(len(parent.machine_assign)),
@@ -526,14 +570,21 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 record_outcome(parent_c, sc_r, n_ch)
                 if sc_r + 1e-12 < parent_c:
                     parent, parent_c = routed, sc_r
+                    current, current_c = parent, parent_c
                 if sc_r + 1e-12 < best_c:
                     # Update the global best immediately so a later destroy cannot drop it.
                     best, best_c = routed, sc_r
-                    history.append(best_c)
+                    history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
                     stagnate = 0
                     destroy_frac = cfg.destroy_frac0
                     pool = _pool_insert(pool, sc_r, routed, pool_cap)
+            # If the route operator exhausted the budget, stop immediately
+            # and return the best evaluated solution. Do not start a ruin.
+            if evaluations >= cfg.max_evaluations or left < 10:
+                break
 
+        if left < 10:
+            break
         cand, c, used = _ruin_recreate(
             inst, parent, rng, jg, left, destroy_frac, cfg.repair_passes,
             allow_agv_wait=cfg.use_agv_wait,
@@ -541,6 +592,12 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             repair_mode=cfg.repair_mode,
         )
         evaluations += used
+
+        # Never accept a perturbation that was not evaluated.
+        if used <= 0 or not math.isfinite(c):
+            stagnate += 1
+            T *= cfg.sa_cool
+            continue
 
         accept = False
         if c + 1e-12 < parent_c:
@@ -551,6 +608,8 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 accept = True
         if accept:
             worse = c + 1e-12 >= parent_c
+            # The walk follows the accepted neighbor even if the elite pool evicts it.
+            current, current_c = cand, c
             pool = _pool_insert(pool, c, cand, pool_cap)
             accepted += 1
             if cfg.diag is not None:
@@ -558,7 +617,6 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 d["n_accept"] = d.get("n_accept", 0) + 1
                 if worse:
                     d["n_sa_worse_accept"] = d.get("n_sa_worse_accept", 0) + 1
-                    # Immediately discarded: not in the capped pool after insert.
                     still = any(
                         abs(pc - c) <= 1e-12
                         and pchrom.op_sequence == cand.op_sequence
@@ -569,11 +627,12 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                         d["n_sa_worse_dropped"] = d.get("n_sa_worse_dropped", 0) + 1
                     else:
                         d["n_sa_worse_kept"] = d.get("n_sa_worse_kept", 0) + 1
+                    d["n_sa_worse_walked"] = d.get("n_sa_worse_walked", 0) + 1
                 else:
                     d["n_accept_improve_parent"] = d.get("n_accept_improve_parent", 0) + 1
             if c + 1e-12 < best_c:
                 best, best_c = cand, c
-                history.append(best_c)
+                history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
                 stagnate = 0
                 destroy_frac = cfg.destroy_frac0
             else:
@@ -595,8 +654,12 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             evaluations += u
             if imp:
                 accepted += imp
-                history.append(best_c)
+                history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
                 pool = _pool_insert(pool, best_c, best, pool_cap)
+                # Intensification is of the incumbent; also adopt it as the walk
+                # when it improves on the current search state.
+                if best_c + 1e-12 < current_c:
+                    current, current_c = best, best_c
                 stagnate = 0
                 # mild reheat
                 T = max(T, cfg.sa_t0 * 0.4)
@@ -618,9 +681,11 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             pool = _pool_insert(pool, sc, cand, pool_cap)
             if sc + 1e-12 < best_c:
                 best, best_c = cand, sc
-                history.append(best_c)
+                history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
                 accepted += 1
                 stagnate = 0
+            if sc + 1e-12 < current_c:
+                current, current_c = cand, sc
             T = max(T, cfg.sa_t0 * 0.5)
 
         # Internal multi-restart: diversify from random+consolidation when stuck
@@ -665,15 +730,17 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                     sc, cand = sc2, cand2
             if sc + 1e-12 < best_c:
                 best, best_c = cand, sc
-                history.append(best_c)
+                history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
                 accepted += 1
+            if sc + 1e-12 < current_c:
+                current, current_c = cand, sc
             stagnate = 0
             T = max(T, cfg.sa_t0 * 0.75)
             restarts_left -= 1
 
 
     left = cfg.max_evaluations - evaluations
-    if left > 40:
+    if left > 0:
         best, best_c, u, imp = _intensify_elite(
             inst, best, best_c, rng, left, use_crit_rebind=cfg.use_crit_rebind,
             repair_mode=cfg.repair_mode,
@@ -681,8 +748,10 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
         evaluations += u
         accepted += imp
         if imp:
-            history.append(best_c)
+            history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
+            pool = _pool_insert(pool, best_c, best, pool_cap)
 
+        _snap(cfg, kind="final", cmax=best_c, chrom=best, evaluations=evaluations)
     _ = critical_operations(_eval_sched(inst, best))
     return LNSResult(
         best_cmax=float(best_c),

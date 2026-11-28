@@ -1,36 +1,42 @@
 # IEEE conference PDF build (CSCWD freeze)
 
-**Measured 2026-11-28 21:37:03 CST Asia/Shanghai — 6-page v6 revision (official method remains verified v4/v5 `tr_lns`; joint route-and-sequence neighbourhood not promoted; mid-size reported with per-instance ND; Grok Bot acknowledgment removed)**
+**Measured 2026-11-29 02:19:57 CST Asia/Shanghai — 6-page v7 FINAL submission candidate (correctness fixes applied; official 28 EX / ablation / mid-size / wall-time rerun into `results/fair_v7*`; Grok Bot acknowledgment restored; comparison figure added)**
 
 ## Output
-- Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind,}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
-- Source of truth: `cscwd-fjsp-agv-keyrev-named.tex` plus `fair-v5-tables.tex` and `fair-v5-discussion.tex`. Named and freeze are identical; blind differs only in the author block.
-- The v5 14:31 CST 6-page build (md5 `bb4e55a4ce7482eff1ea85369b4412a3` / `7777e7b326fd95246b15c7c05d2ed9c6`) is archived at `docs/ieee-build/archive-2026-11-28-1431-v5/` and must **not** be submitted as v6.
-- The v4 10:57 CST build (md5 `d6d0d58f122c7789f27ffe1e1286caea`) remains at `docs/ieee-build/archive-2026-11-28-1057-v4/`.
-- Earlier v3 / 7-page / premature archives remain and must not be submitted.
+- Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
+- Source of truth: `cscwd-fjsp-agv-keyrev-named.tex` plus `fair-v7-tables.tex` and `figures/v7-comparison.pdf`. Named and freeze are identical; blind differs only in the author block.
+- The v6 21:37 CST 6-page build (md5 `5f8a67423a395b7c9814d199ef17183f` / `26bd10c1fdd600d4cb8d67a375e3fb7f`) is archived at `docs/ieee-build/archive-2026-11-28-2137-v6/` and must **not** be overwritten or submitted as v7.
+- Earlier v5 / v4 / v3 / 7-page / premature archives remain and must not be submitted.
 - Class: local `IEEEtran.cls` (V1.8b conference). Engine: tectonic 0.15.0.
 - `\enlargethispage` is **not** used. Final compiles had **no Overfull** boxes.
 
 ## Page count
-- **6 pages**, letter, IEEEtran conference, including references.
-- Named PDF: CreationDate 2026-11-28 21:37:03 CST, md5 `5f8a67423a395b7c9814d199ef17183f`.
-- Blind PDF: CreationDate 2026-11-28 21:37:04 CST, md5 `26bd10c1fdd600d4cb8d67a375e3fb7f`.
+- **6 pages**, letter, IEEEtran conference, including references and the restored Acknowledgment.
+- Named PDF: CreationDate 2026-11-29 02:19:57 CST, md5 `317e8fe7e58d22b4d7d58203b4be3776`.
+- Blind PDF: CreationDate 2026-11-29 02:20:28 CST, md5 `5920ab6d92d7fc67db367fdb6d4fc7e3`.
 
 ## Official method
-- **Keep verified v4/v5 `tr_lns`.** A joint job-level route-and-sequence neighbourhood (`use_job_route_seq`, default off) was screened on eight mixed EX cells × seeds {11,17,23} × V2 / TR-LNS / joint (`results/fair_v6_screen/`, 72/72, `n_errors=0`) and was **not** promoted: Wilcoxon on instance means joint vs TR-LNS 4/1/3 p=0.242, vs V2 5/0/3 p=0.438. The 28 EX and six mid-size official tables were **not** rerun.
-- Official EX CSVs remain `results/fair_v4*`, `fair_p1_ablation/`, `fair_p0/`. Mid-size remains `results/fair_v5_midsize/`, now reported with per-instance normalized deviation vs the best method mean on that instance (LNS 0.72%, V2 1.22%, TR-LNS 1.64%, GA 1.83%).
-- Diagnosis: `docs/v6-notes/p0-diagnosis.md`. Decision: `docs/v6-notes/joint-screen-decision.md`.
-- The Grok Bot acknowledgment was removed at the author's request.
+- Official method remains `tr_lns` (two-layer $(S,M)$, earliest-delivery assignment, job-level route reconstruction with $p=0.30$, cap 64, uniform critical-job selection). The joint neighbourhood was **not** promoted.
+- v7 applied the required critical-path tightness rule and the walking-`current` SA/elite fix. These change official search, so official tables were rerun in `results/fair_v7/`, `results/fair_v7_ablation/`, `results/fair_v7_midsize/`, and `results/fair_v7_walltime/`. Do **not** roll back the code to recover v6 headlines.
+- Official 28 EX (110,000 evaluations, 10 seeds, vs Jia Table 6): LNS 1.86%/4.58% 54/280 L1 21/70 wall 10.43 s; V2 1.94%/4.54% 51/280 L1 23/70 7.66 s; TR-LNS 1.83%/4.48% 49/280 L1 22/70 7.53 s; GA reused from `results/fair_v4_baselines/` 2.11%/7.12% 25/280 L1 10/70 11.50 s (witness in `results/v7_diag/ga-reuse-witness.json`). Wilcoxon TR-LNS vs LNS $p=0.308$ (n.s.).
+- Ablation: V1 (`tr_lns_pos`) 2.81%/6.84% 18/280 L1 9/70; V3 (`tr_lns_route_pos`) 2.69%/6.54% 28/280 L1 16/70.
+- Mid-size unweighted mean ND: LNS 0.50%, TR-LNS 1.44%, V2 1.85%, GA 2.57%.
+- Same-wall-time ($T=7.53$ s): complete 840/840 after a 02:55 CST resume of 10 Jobset09 Layout4 TR-LNS seeds (first 830 rows unchanged). LNS 1.86%/4.48% 56/280 wall 7.85 s; V2 1.85%/4.48% 54/280 7.74 s; TR-LNS 1.67%/4.36% 59/280 7.74 s (evals 113711). Wilcoxon TR-LNS vs LNS $p=0.277$ (n.s.), vs V2 $p=0.042$. Last-iteration overshoot ~0.21–0.32 s is documented. Not folded into official evaluation-budget tables.
+- The v5 Grok Bot Acknowledgment is restored. Fig. 1 wording is “local optimum with respect to single-operation machine reassignment”.
 
 ## Build command
+Compile in a side directory (or after backing up live PDFs). Do not overwrite a verified PDF until Pages=6 and the tables match the CSVs.
+
 ```bash
-cd /workspace/fjsp-agv-cscwd/docs/ieee-build
+cd /workspace/fjsp-agv-cscwd/docs/ieee-build/wip-v7
+cp ../cscwd-fjsp-agv-keyrev-named.tex ../fair-v7-tables.tex ../IEEEtran.cls .
+mkdir -p figures && cp ../figures/v7-comparison.pdf figures/
 tectonic -X compile cscwd-fjsp-agv-keyrev-named.tex
 tectonic -X compile cscwd-fjsp-agv-keyrev-blind.tex
 pdfinfo cscwd-fjsp-agv-keyrev-named.pdf   # expect Pages: 6, letter
 ```
 
 ## Notes
-- Author block uses the named author by default; a blind copy is kept because CSCWD 2027 anonymity is still UNKNOWN. There is no acknowledgment section in v6.
+- Author block uses the named author by default; a blind copy is kept because CSCWD 2027 anonymity is still UNKNOWN.
 - Public code: https://github.com/SmartOptimization/fjsp-agv-cscwd
 - Meng 2025 and Yao 2025 full papers were not obtained. IVNDGA Table 6 remains the primary literature column. Do not write that Meng proved EX71/81/72/82/73/83/74/84 optimal.

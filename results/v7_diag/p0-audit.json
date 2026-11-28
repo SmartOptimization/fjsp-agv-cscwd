@@ -1,0 +1,151 @@
+{
+  "critical": {
+    "n_sched": 120,
+    "instance": "Jobset05/Layout2",
+    "mean_jaccard_vs_v6": 0.8916,
+    "mean_v6_minus_v7_size": 0.9917,
+    "schedules_with_false_agv_pred_under_v6_rule": 223,
+    "transport_bind_events": 572,
+    "new_vs_reference_mismatches": 0,
+    "min_jaccard": 0.5556,
+    "max_size_delta": 4
+  },
+  "fig1": {
+    "fig1_matrix_file": "/workspace/fjsp-agv-cscwd/results/literature/fig1-dynamic-matrix.json",
+    "exists": true,
+    "payload_keys": [
+      "stamp",
+      "decoder",
+      "instance",
+      "job",
+      "eligible",
+      "incumbent_cmax",
+      "incumbent_route",
+      "improved_cmax",
+      "improved_route",
+      "note",
+      "single_op_neighbours",
+      "job5_route_matrix",
+      "chromosome",
+      "audit_ok"
+    ]
+  },
+  "sa_walk": {
+    "best": 51.0,
+    "evals": 15000,
+    "diag": {
+      "n_accept": 30,
+      "n_sa_worse_accept": 16,
+      "n_sa_worse_dropped": 7,
+      "n_sa_worse_kept": 9,
+      "n_sa_worse_walked": 16,
+      "n_accept_improve_parent": 14,
+      "n_reject": 12
+    },
+    "note": "n_sa_worse_walked counts worse accepts that became the next current parent even if evicted from the elite pool."
+  },
+  "search": {
+    "budget": 20000,
+    "rows": [
+      {
+        "side": "v7",
+        "jobset": "Jobset01",
+        "layout": "Layout1",
+        "seed": 1,
+        "best": 70.0,
+        "evals": 19997,
+        "wall_s": 1.223
+      },
+      {
+        "side": "v7",
+        "jobset": "Jobset01",
+        "layout": "Layout1",
+        "seed": 42,
+        "best": 75.0,
+        "evals": 20000,
+        "wall_s": 1.2
+      },
+      {
+        "side": "v7",
+        "jobset": "Jobset05",
+        "layout": "Layout2",
+        "seed": 1,
+        "best": 49.0,
+        "evals": 19997,
+        "wall_s": 1.182
+      },
+      {
+        "side": "v7",
+        "jobset": "Jobset08",
+        "layout": "Layout1",
+        "seed": 11,
+        "best": 105.0,
+        "evals": 20000,
+        "wall_s": 1.639
+      },
+      {
+        "side": "v6",
+        "jobset": "Jobset01",
+        "layout": "Layout1",
+        "seed": 1,
+        "best": 70.0,
+        "evals": 20000,
+        "wall_s": 1.172
+      },
+      {
+        "side": "v6",
+        "jobset": "Jobset01",
+        "layout": "Layout1",
+        "seed": 42,
+        "best": 74.0,
+        "evals": 20000,
+        "wall_s": 1.196
+      },
+      {
+        "side": "v6",
+        "jobset": "Jobset05",
+        "layout": "Layout2",
+        "seed": 1,
+        "best": 51.0,
+        "evals": 20000,
+        "wall_s": 1.201
+      },
+      {
+        "side": "v6",
+        "jobset": "Jobset08",
+        "layout": "Layout1",
+        "seed": 11,
+        "best": 97.0,
+        "evals": 19999,
+        "wall_s": 1.738
+      }
+    ],
+    "pairs": [
+      {
+        "case": "Jobset01/Layout1/s1",
+        "v6_best": 70.0,
+        "v7_best": 70.0,
+        "changed": true
+      },
+      {
+        "case": "Jobset01/Layout1/s42",
+        "v6_best": 74.0,
+        "v7_best": 75.0,
+        "changed": true
+      },
+      {
+        "case": "Jobset05/Layout2/s1",
+        "v6_best": 51.0,
+        "v7_best": 49.0,
+        "changed": true
+      },
+      {
+        "case": "Jobset08/Layout1/s11",
+        "v6_best": 97.0,
+        "v7_best": 105.0,
+        "changed": true
+      }
+    ],
+    "any_changed": true
+  }
+}

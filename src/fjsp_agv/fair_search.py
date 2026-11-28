@@ -81,6 +81,7 @@ class _Budget:
         self.limit = int(limit)
         self.used = 0
         self.agv_mode = agv_mode
+        self.last_score = None
 
     def remaining(self) -> int:
         return self.limit - self.used
@@ -92,7 +93,9 @@ class _Budget:
         if self.used >= self.limit:
             return None
         self.used += 1
-        return _eval(inst, chrom, self.agv_mode)
+        sc = _eval(inst, chrom, self.agv_mode)
+        self.last_score = sc
+        return sc
 
 
 def _run_ga(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.Random):
@@ -451,6 +454,7 @@ def _job_route_search(
                 if best_sc is None or sc + 1e-12 < best_sc:
                     best_c, best_sc = cand, sc
     record_call(bud.used - used0)
+    bud.last_score = best_sc
     return best_c
 
 
@@ -502,8 +506,12 @@ def _run_lns(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.R
         parent_c, parent = pool[rng.randrange(len(pool))]
         if cfg.use_job_route and rng.random() < cfg.job_route_prob and bud.remaining() > 0:
             routed = _job_route_search(inst, parent, rng, bud)
+            if bud.remaining() <= 0 and routed is None:
+                break
             if routed is not None:
-                sc_r = bud.ev(inst, routed)
+                sc_r = bud.last_score
+                if sc_r is None:
+                    sc_r = bud.ev(inst, routed)
                 if sc_r is not None and sc_r + 1e-12 < parent_c:
                     parent, parent_c = routed, sc_r
                     if sc_r + 1e-12 < best_c:

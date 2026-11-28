@@ -1,0 +1,1 @@
+{"kind": "incumbent", "cmax": 76.0, "S": [6, 6, 2, 5, 6, 5, 4, 1, 5, 2, 4, 3, 3, 1, 4], "M": [3, 3, 2, 2, 2, 2, 4, 4, 4, 1, 1, 1, 3, 3, 3], "evaluations": 81947, "jobset": "Jobset02", "layout": "Layout1", "method": "tr_lns_dyn", "seed": 42}

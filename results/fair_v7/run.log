@@ -1,0 +1,2 @@
+2026-11-28 22:34:09 CST fair_v7 suite=official budget=110000 total=840 done=0 pending=840 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v7
+2026-11-28 23:38:49 CST finished suite=official ok=840 err=0 elapsed=3590.9s

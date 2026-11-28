@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "jobset": "Jobset01",
+      "layout": "Layout1",
+      "seed": 1,
+      "v7_best": 71.0,
+      "v7_evals": 110000,
+      "v4_best": 71.0,
+      "v4_evals": 110000,
+      "wall_s": 8.07,
+      "match": true
+    },
+    {
+      "jobset": "Jobset01",
+      "layout": "Layout1",
+      "seed": 42,
+      "v7_best": 74.0,
+      "v7_evals": 110000,
+      "v4_best": 74.0,
+      "v4_evals": 110000,
+      "wall_s": 8.148,
+      "match": true
+    },
+    {
+      "jobset": "Jobset05",
+      "layout": "Layout2",
+      "seed": 1,
+      "v7_best": 53.0,
+      "v7_evals": 110000,
+      "v4_best": 53.0,
+      "v4_evals": 110000,
+      "wall_s": 7.579,
+      "match": true
+    }
+  ],
+  "all_match": true
+}

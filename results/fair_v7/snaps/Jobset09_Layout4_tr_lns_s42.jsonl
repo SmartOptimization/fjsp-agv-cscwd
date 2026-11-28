@@ -1,0 +1,1 @@
+{"kind": "final", "cmax": 87.0, "S": [4, 5, 3, 4, 1, 1, 1, 2, 5, 2, 5, 5, 3, 2, 4, 3, 1], "M": [3, 3, 3, 4, 1, 2, 2, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4], "evaluations": 109997, "jobset": "Jobset09", "layout": "Layout4", "method": "tr_lns", "seed": 42}

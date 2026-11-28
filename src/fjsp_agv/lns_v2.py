@@ -7,6 +7,7 @@ v1_budget is spent first. Same decoder semantics. Not Han official.
 from __future__ import annotations
 
 import math
+import time
 import random
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -34,6 +35,7 @@ from .lns_v1 import (
 class LNS2Config:
     seed: int = 42
     max_evaluations: int = 40000
+    max_wall_s: float | None = None
     # v1 bootstrap budget (includes GA warmstart evals)
     v1_budget: int = 10000
     ga_warmstart: bool = True
@@ -262,8 +264,12 @@ def _v2_destroy_repair(inst, chrom, rng, cfg: LNS2Config, budget: int, jg, mode:
                 agv[i] = rng.choice(choices)
 
     cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
-    polish_budget = max(8, min(budget, 40 + 12 * len(destroyed)))
-    return _multi_order_polish(inst, cand, destroyed, rng, polish_budget, cfg.repair_passes)
+    pre = 1 if mode in ("job_consol", "block") else 0
+    polish_budget = max(0, min(budget - pre, 40 + 12 * len(destroyed)))
+    if polish_budget <= 0:
+        return cand, float("inf"), pre
+    out_c, out_sc, used = _multi_order_polish(inst, cand, destroyed, rng, polish_budget, cfg.repair_passes)
+    return out_c, out_sc, used + pre
 
 
 def _intensify(inst, best, best_c, rng, budget):
@@ -349,6 +355,7 @@ def run_lns_v2(inst: FJSPAGVInstance, config: LNS2Config | None = None) -> LNSRe
     cfg = config or LNS2Config()
     rng = random.Random(cfg.seed)
     jg = _job_globals(inst)
+    t_wall0 = time.perf_counter()
 
     v1_budget = min(cfg.v1_budget, cfg.max_evaluations)
     # Match LNS-v1 multiseed defaults exactly so elite is never worse than v1
@@ -390,9 +397,22 @@ def run_lns_v2(inst: FJSPAGVInstance, config: LNS2Config | None = None) -> LNSRe
 
     stagnate = 0
     toggle = 0
+    # If the warm start already exhausted the wall-time budget, return the
+    # best evaluated solution without starting the main loop.
+    if cfg.max_wall_s is not None and (time.perf_counter() - t_wall0) >= cfg.max_wall_s:
+        return LNSResult(
+            best_cmax=float(best_c),
+            best=best,
+            history=history,
+            evaluations=evaluations,
+            accepted_moves=accepted,
+            seed=cfg.seed,
+        )
     while evaluations < cfg.max_evaluations:
         left = cfg.max_evaluations - evaluations
         if left < 8:
+            break
+        if cfg.max_wall_s is not None and (time.perf_counter() - t_wall0) >= cfg.max_wall_s:
             break
         toggle += 1
         mode_roll = toggle % 5

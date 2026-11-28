@@ -1,0 +1,2 @@
+{"kind": "incumbent", "cmax": 60.0, "S": [3, 2, 1, 5, 3, 1, 2, 2, 4, 3, 1, 4, 5], "M": [1, 2, 2, 2, 4, 4, 3, 3, 3, 1, 1, 4, 3], "evaluations": 102695, "jobset": "Jobset01", "layout": "Layout2", "method": "tr_lns", "seed": 1}
+{"kind": "final", "cmax": 60.0, "S": [3, 2, 1, 5, 3, 1, 2, 2, 4, 3, 1, 4, 5], "M": [1, 2, 2, 2, 4, 4, 3, 3, 3, 1, 1, 4, 3], "evaluations": 109999, "jobset": "Jobset01", "layout": "Layout2", "method": "tr_lns", "seed": 1}
