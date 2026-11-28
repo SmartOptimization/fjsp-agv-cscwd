@@ -15,7 +15,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .critical import critical_operations
-from .decoder import Chromosome, decode, use_agv_mode
+from .decoder import Chromosome, current_agv_mode, decode, use_agv_mode
 from .ga_v0 import random_chromosome
 from .instance import FJSPAGVInstance
 from .lns_v0 import LNSResult
@@ -76,11 +76,23 @@ class LNS3Config:
     job_route_prob: float = 0.30
 
 
-def _eval_sched(inst, chrom, agv_mode: str = "position"):
+
+def _pool_insert(pool, cmax, chrom, cap):
+    """Insert an incumbent; under the dynamic decoder, (S, M) identifies a schedule."""
+    if current_agv_mode() == "dynamic":
+        key = (chrom.op_sequence, chrom.machine_assign)
+        pool = [item for item in pool if (item[1].op_sequence, item[1].machine_assign) != key]
+    pool.append((cmax, chrom))
+    pool.sort(key=lambda x: x[0])
+    return pool[: cap]
+
+def _eval_sched(inst, chrom, agv_mode: str | None = None):
+    if agv_mode is None:
+        agv_mode = current_agv_mode()
     return decode(inst, chrom, validate=False, agv_mode=agv_mode)
 
 
-def _agv_wait_destroy(inst, chrom, rng, k: int, agv_mode: str = "position") -> set[int]:
+def _agv_wait_destroy(inst, chrom, rng, k: int, agv_mode: str | None = None) -> set[int]:
     sched = _eval_sched(inst, chrom, agv_mode)
     scores = []
     crit = set(sched.critical_globals)
@@ -107,7 +119,7 @@ def _agv_wait_destroy(inst, chrom, rng, k: int, agv_mode: str = "position") -> s
     return destroyed
 
 
-def _empty_travel_destroy(inst, chrom, rng, k: int, agv_mode: str = "position") -> set[int]:
+def _empty_travel_destroy(inst, chrom, rng, k: int, agv_mode: str | None = None) -> set[int]:
     """Ruin ops with largest empty-travel / transport wait on (near-)critical path."""
     sched = _eval_sched(inst, chrom, agv_mode)
     crit = set(sched.critical_globals)
@@ -199,7 +211,10 @@ def _crit_machine_agv_rebind(inst, best, best_c, rng, budget: int, repair_mode: 
         pos_list = _seq_positions_for_globals(inst, best, {g})
         cur_a = best.agv_assign[pos_list[0]] if pos_list else 1
         cur_m = best.machine_assign[g]
-        if repair_mode == "machine":
+        if current_agv_mode() == "dynamic":
+            # AGV genes do not affect the schedule; search machines only.
+            pairs = [(cur_m, cur_a)] if repair_mode == "agv" else [(m, cur_a) for m in ranked]
+        elif repair_mode == "machine":
             pairs = [(m, cur_a) for m in ranked]
         elif repair_mode == "agv":
             pairs = [(cur_m, alpha) for alpha in range(1, inst.n_agvs + 1)]
@@ -227,7 +242,7 @@ def _crit_machine_agv_rebind(inst, best, best_c, rng, budget: int, repair_mode: 
                 rng.shuffle(crit)
                 break
         if improved_here:
-            if repair_mode == "sequential" and used < budget:
+            if repair_mode == "sequential" and used < budget and current_agv_mode() != "dynamic":
                 # second stage: fix the new machine, search AGVs
                 mach = list(best.machine_assign)
                 seq = list(best.op_sequence)
@@ -318,8 +333,9 @@ def _ruin_recreate(inst, chrom, rng, jg, budget: int, frac: float, passes: int, 
         seq[a:b] = window
 
     tmp = Chromosome(tuple(seq), tuple(mach), tuple(agv))
-    for i in _seq_positions_for_globals(inst, tmp, destroyed):
-        agv[i] = rng.randint(1, inst.n_agvs)
+    if current_agv_mode() != "dynamic":
+        for i in _seq_positions_for_globals(inst, tmp, destroyed):
+            agv[i] = rng.randint(1, inst.n_agvs)
 
     cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
     polish_budget = min(budget, max(30, 12 * len(destroyed)))
@@ -430,13 +446,11 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             inst, c, focus, rng, min(left, 80 if inst.n_ops > 30 else 150), passes=2, repair_mode=cfg.repair_mode
         )
         evaluations += u
-        pool.append((sc, cand))
+        pool = _pool_insert(pool, sc, cand, pool_cap)
         if sc + 1e-12 < best_c:
             best, best_c = cand, sc
             history.append(best_c)
             accepted += 1
-    pool.sort(key=lambda x: x[0])
-    pool = pool[: pool_cap]
 
     T = cfg.sa_t0
     stagnate = 0
@@ -480,9 +494,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                     history.append(best_c)
                     stagnate = 0
                     destroy_frac = cfg.destroy_frac0
-                    pool.append((sc_r, routed))
-                    pool.sort(key=lambda x: x[0])
-                    pool = pool[: pool_cap]
+                    pool = _pool_insert(pool, sc_r, routed, pool_cap)
 
         cand, c, used = _ruin_recreate(
             inst, parent, rng, jg, left, destroy_frac, cfg.repair_passes,
@@ -500,9 +512,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             if T > 1e-12 and d < 80 and rng.random() < math.exp(-d / max(T, 1e-12)):
                 accept = True
         if accept:
-            pool.append((c, cand))
-            pool.sort(key=lambda x: x[0])
-            pool = pool[: pool_cap]
+            pool = _pool_insert(pool, c, cand, pool_cap)
             accepted += 1
             if c + 1e-12 < best_c:
                 best, best_c = cand, c
@@ -527,9 +537,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             if imp:
                 accepted += imp
                 history.append(best_c)
-                pool.append((best_c, best))
-                pool.sort(key=lambda x: x[0])
-                pool = pool[: pool_cap]
+                pool = _pool_insert(pool, best_c, best, pool_cap)
                 stagnate = 0
                 # mild reheat
                 T = max(T, cfg.sa_t0 * 0.4)
@@ -548,9 +556,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 inst, c0, focus, rng, min(left, 200), passes=3, repair_mode=cfg.repair_mode
             )
             evaluations += u
-            pool.append((sc, cand))
-            pool.sort(key=lambda x: x[0])
-            pool = pool[: pool_cap]
+            pool = _pool_insert(pool, sc, cand, pool_cap)
             if sc + 1e-12 < best_c:
                 best, best_c = cand, sc
                 history.append(best_c)
@@ -584,7 +590,7 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                 inst, c0, focus, rng, min(rb, left), passes=3, repair_mode=cfg.repair_mode
             )
             evaluations += u
-            pool.append((sc, cand))
+            pool = _pool_insert(pool, sc, cand, pool_cap)
             # also force a large-frac ruin from current best into pool
             left = cfg.max_evaluations - evaluations
             if left > 40:
@@ -595,11 +601,9 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
                     repair_mode=cfg.repair_mode,
                 )
                 evaluations += u2
-                pool.append((sc2, cand2))
+                pool = _pool_insert(pool, sc2, cand2, pool_cap)
                 if sc2 + 1e-12 < sc:
                     sc, cand = sc2, cand2
-            pool.sort(key=lambda x: x[0])
-            pool = pool[: pool_cap]
             if sc + 1e-12 < best_c:
                 best, best_c = cand, sc
                 history.append(best_c)

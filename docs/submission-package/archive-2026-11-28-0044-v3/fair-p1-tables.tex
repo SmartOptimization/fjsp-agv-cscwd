@@ -1,0 +1,95 @@
+\subsection{Comparison with Existing Algorithms}
+\label{sec:compare}
+\begin{table}[!t]
+\centering
+\caption{Same-budget comparison on Layout1 ($110{,}000$ evaluations, 10 seeds, same dynamic AGV assignment). The reference is the CP-SAT optimum. Hits count matching runs. Wall is the mean runtime of official TJ-LNS, in seconds.}
+\label{tab:cmp}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lr rrr rrr rrr r}
+\toprule
+ &  & \multicolumn{3}{c}{GA} & \multicolumn{3}{c}{LNS} & \multicolumn{3}{c}{TJ-LNS} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Inst. & Ref. & Best & Mean & Hits & Best & Mean & Hits & Best & Mean & Hits & Wall \\
+\midrule
+J1 & 70 & 70 & 73.50 & 1/10 & 70 & 71.00 & 3/10 & 70 & 71.50 & 4/10 & 6.58 \\
+J2 & 74 & 74 & 77.20 & 3/10 & 74 & 75.50 & 5/10 & 74 & 75.70 & 5/10 & 7.30 \\
+J4 & 72 & 72 & 75.40 & 2/10 & 72 & 72.90 & 7/10 & 72 & 72.90 & 6/10 & 9.47 \\
+J5 & 59 & 59 & 61.50 & 2/10 & 59 & 61.20 & 1/10 & 59 & 60.70 & 3/10 & 6.78 \\
+J7 & 81 & 81 & 86.00 & 1/10 & 81 & 83.80 & 1/10 & 81 & 83.70 & 1/10 & 9.28 \\
+J8 & 91 & 98 & 102.30 & 0/10 & 99 & 101.90 & 0/10 & 96 & 100.90 & 0/10 & 10.84 \\
+J9 & 82 & 82 & 84.90 & 1/10 & 82 & 83.70 & 2/10 & 82 & 83.20 & 4/10 & 8.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+\begin{table}[!t]
+\centering
+\caption{Repair-mode ablation on Layout1 under the position-based decoder, without the official job-level route operator (same budget and seeds). Joint is not the official configuration of Tables~\ref{tab:cmp} and~\ref{tab:jia}. Hit is the number of runs, out of 10, that match the CP-SAT optimum.}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr rrr rrr rrr rrr}
+\toprule
+ &  & \multicolumn{3}{c}{Mach.} & \multicolumn{3}{c}{AGV} & \multicolumn{3}{c}{Seq.} & \multicolumn{3}{c}{Joint} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Inst. & Ref. & Best & Mean & Hit & Best & Mean & Hit & Best & Mean & Hit & Best & Mean & Hit \\
+\midrule
+J1 & 70 & 70 & 73.60 & 1 & 70 & 73.30 & 2 & 70 & 72.20 & 3 & 70 & 71.80 & 4 \\
+J2 & 74 & 74 & 76.50 & 2 & 74 & 76.60 & 2 & 74 & 75.70 & 3 & 74 & 76.10 & 3 \\
+J4 & 72 & 72 & 73.10 & 7 & 72 & 73.50 & 5 & 72 & 72.70 & 6 & 72 & 72.70 & 7 \\
+J5 & 59 & 61 & 61.60 & 0 & 61 & 61.40 & 0 & 59 & 61.30 & 1 & 59 & 60.90 & 1 \\
+J7 & 81 & 82 & 85.20 & 0 & 82 & 85.30 & 0 & 82 & 85.50 & 0 & 81 & 84.70 & 1 \\
+J8 & 91 & 95 & 101.00 & 0 & 95 & 103.00 & 0 & 95 & 101.40 & 0 & 95 & 101.50 & 0 \\
+J9 & 82 & 82 & 84.20 & 2 & 82 & 86.00 & 1 & 82 & 83.50 & 3 & 82 & 84.10 & 1 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Results on 28 Instances}
+\begin{table}[!t]
+\centering
+\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\cite{b11,b12}. Official TJ-LNS: $110{,}000$ evaluations, 10 seeds, dynamic AGV assignment, and the job-level route operator. Hits are against the IVNDGA value.}
+\label{tab:jia}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Inst. & MILP & IVNDGA & Best & Mean & Std & Hits \\
+\midrule
+EX11 & 70 & 70 & 70 & 71.50 & 1.78 & 4/10 \\
+EX21 & --- & 74 & 74 & 75.70 & 2.00 & 5/10 \\
+EX41 & --- & 72 & 72 & 72.90 & 1.45 & 6/10 \\
+EX51 & 59 & 59 & 59 & 60.70 & 1.49 & 3/10 \\
+EX71 & --- & 81 & 81 & 83.70 & 1.77 & 1/10 \\
+EX81 & --- & 91 & 96 & 100.90 & 2.28 & 0/10 \\
+EX91 & --- & 82 & 82 & 83.20 & 1.03 & 4/10 \\
+EX12 & 56 & 56 & 56 & 58.80 & 1.93 & 3/10 \\
+EX22 & 61 & 61 & 62 & 64.40 & 1.43 & 0/10 \\
+EX42 & --- & 56 & 56 & 61.40 & 2.72 & 1/10 \\
+EX52 & 47 & 47 & 49 & 50.00 & 1.05 & 0/10 \\
+EX72 & --- & 61$^{\dagger}$ & 64 & 66.60 & 1.51 & 0/10 \\
+EX82 & --- & 80 & 85 & 87.50 & 1.51 & 0/10 \\
+EX92 & 69 & 69 & 71 & 73.40 & 2.01 & 0/10 \\
+EX13 & 62 & 62 & 62 & 62.60 & 1.07 & 7/10 \\
+EX23 & --- & 67 & 67 & 68.10 & 0.99 & 3/10 \\
+EX43 & --- & 61 & 62 & 64.60 & 1.71 & 0/10 \\
+EX53 & 52 & 52 & 52 & 53.90 & 1.79 & 4/10 \\
+EX73 & --- & 66 & 69 & 73.00 & 2.40 & 0/10 \\
+EX83 & --- & 84 & 87 & 90.40 & 2.59 & 0/10 \\
+EX93 & --- & 73 & 74 & 75.60 & 1.26 & 0/10 \\
+EX14 & 78 & 78 & 78 & 79.60 & 0.84 & 2/10 \\
+EX24 & --- & 84 & 84 & 86.90 & 2.02 & 2/10 \\
+EX44 & --- & 80 & 81 & 81.80 & 0.63 & 0/10 \\
+EX54 & 64 & 64 & 64 & 68.10 & 2.08 & 1/10 \\
+EX74 & --- & 94 & 96 & 99.60 & 2.59 & 0/10 \\
+EX84 & --- & 101 & 106 & 109.80 & 3.52 & 0/10 \\
+EX94 & --- & 87 & 87 & 89.70 & 1.95 & 2/10 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\
+\end{tabular}
+\end{table}
+

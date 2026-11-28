@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from .critical import critical_operations
-from .decoder import Chromosome, decode
+from .decoder import Chromosome, current_agv_mode, decode
 from .ga_v0 import random_chromosome
 from .instance import FJSPAGVInstance
 from .lns_v0 import LNSResult
@@ -252,13 +252,14 @@ def _v2_destroy_repair(inst, chrom, rng, cfg: LNS2Config, budget: int, jg, mode:
             seq[a:b] = window
 
     tmp = Chromosome(tuple(seq), tuple(mach), tuple(agv))
-    for i in _seq_positions_for_globals(inst, tmp, destroyed):
-        if rng.random() < 0.7:
-            cur = agv[i]
-            choices = [a for a in range(1, inst.n_agvs + 1) if a != cur] or list(
-                range(1, inst.n_agvs + 1)
-            )
-            agv[i] = rng.choice(choices)
+    if current_agv_mode() != "dynamic":
+        for i in _seq_positions_for_globals(inst, tmp, destroyed):
+            if rng.random() < 0.7:
+                cur = agv[i]
+                choices = [a for a in range(1, inst.n_agvs + 1) if a != cur] or list(
+                    range(1, inst.n_agvs + 1)
+                )
+                agv[i] = rng.choice(choices)
 
     cand = Chromosome(tuple(seq), tuple(mach), tuple(agv))
     polish_budget = max(8, min(budget, 40 + 12 * len(destroyed)))

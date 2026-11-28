@@ -10,7 +10,7 @@ import random
 from dataclasses import dataclass
 from typing import Callable
 
-from .decoder import Chromosome, decode
+from .decoder import Chromosome, current_agv_mode, decode
 from .instance import FJSPAGVInstance
 
 
@@ -93,8 +93,9 @@ def _mutate(inst: FJSPAGVInstance, chrom: Chromosome, rng: random.Random) -> Chr
         seq.insert(i, val)
     g = rng.randrange(len(mach))
     mach[g] = rng.choice(inst.operations[g].machines())
-    a = rng.randrange(len(agv))
-    agv[a] = rng.randint(1, inst.n_agvs)
+    if current_agv_mode() != "dynamic":
+        a = rng.randrange(len(agv))
+        agv[a] = rng.randint(1, inst.n_agvs)
     return Chromosome(tuple(seq), tuple(mach), tuple(agv))
 
 
@@ -132,7 +133,10 @@ def run_ga(
             if rng.random() < cfg.crossover_rate:
                 s1, s2 = _pox(list(p1.op_sequence), list(p2.op_sequence), rng)
                 m1, m2 = _ux(list(p1.machine_assign), list(p2.machine_assign), rng)
-                a1, a2 = _ux(list(p1.agv_assign), list(p2.agv_assign), rng)
+                if current_agv_mode() == "dynamic":
+                    a1, a2 = list(p1.agv_assign), list(p2.agv_assign)
+                else:
+                    a1, a2 = _ux(list(p1.agv_assign), list(p2.agv_assign), rng)
                 c1 = Chromosome(tuple(s1), tuple(m1), tuple(a1))
                 c2 = Chromosome(tuple(s2), tuple(m2), tuple(a2))
             else:

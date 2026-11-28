@@ -1,0 +1,2 @@
+2026-11-28 09:14:04 CST fair_v4 suite=ablation_v3 budget=110000 total=280 done=0 pending=280 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_p1_ablation
+2026-11-28 09:40:10 CST finished suite=ablation_v3 ok=280 err=0 elapsed=1443.6s

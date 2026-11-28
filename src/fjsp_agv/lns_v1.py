@@ -12,7 +12,7 @@ import random
 from dataclasses import dataclass
 
 from .critical import critical_operations
-from .decoder import Chromosome, decode
+from .decoder import Chromosome, current_agv_mode, decode
 from .ga_v0 import random_chromosome
 from .instance import FJSPAGVInstance
 from .lns_v0 import LNSResult, _seq_positions_for_globals
@@ -133,9 +133,11 @@ def _greedy_linked_repair(
         local_best = best
         local_c = best_c
         machines = list(inst.operations[g].machines())
-        vehicles = list(range(1, inst.n_agvs + 1))
         cur_a = base_a[sp]
         cur_m = base_m[g]
+        # Under the dynamic decoder, AGV genes are ignored; enumerating
+        # vehicles would charge duplicate makespans to the budget.
+        vehicles = [cur_a] if current_agv_mode() == "dynamic" else list(range(1, inst.n_agvs + 1))
 
         def consider(mid, aid):
             nonlocal used, local_best, local_c

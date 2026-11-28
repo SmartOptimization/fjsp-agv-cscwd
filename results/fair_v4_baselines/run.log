@@ -1,0 +1,2 @@
+2026-11-28 09:42:09 CST fair_v4 suite=baselines budget=110000 total=560 done=0 pending=560 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_v4_baselines
+2026-11-28 10:50:28 CST finished suite=baselines ok=560 err=0 elapsed=3207.5s

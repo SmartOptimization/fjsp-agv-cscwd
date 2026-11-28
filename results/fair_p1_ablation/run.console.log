@@ -1,0 +1,16 @@
+fair_v4 suite=ablation_v3 budget=110000 total=280 done=0 pending=280 workers=2 out=/workspace/fjsp-agv-cscwd/results/fair_p1_ablation
+progress 20/280 ok=20 err=0
+progress 40/280 ok=40 err=0
+progress 60/280 ok=60 err=0
+progress 80/280 ok=80 err=0
+progress 100/280 ok=100 err=0
+progress 120/280 ok=120 err=0
+progress 140/280 ok=140 err=0
+progress 160/280 ok=160 err=0
+progress 180/280 ok=180 err=0
+progress 200/280 ok=200 err=0
+progress 220/280 ok=220 err=0
+progress 240/280 ok=240 err=0
+progress 260/280 ok=260 err=0
+progress 280/280 ok=280 err=0
+finished suite=ablation_v3 ok=280 err=0 elapsed=1443.6s

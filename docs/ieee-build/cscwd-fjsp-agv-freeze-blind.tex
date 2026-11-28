@@ -17,7 +17,7 @@
 \hypersetup{hidelinks}
 \begin{document}
 
-\title{A Travel-Aware Joint-Repair Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs}
+\title{A Travel-Aware Large Neighborhood Search with Job-Level Route Reconstruction for Flexible Job Shop Scheduling with AGVs}
 
 \author{\IEEEauthorblockN{Anonymous Authors}
 \IEEEauthorblockA{Affiliation withheld for double-blind review}}
@@ -25,32 +25,32 @@
 \maketitle
 
 \begin{abstract}
-The flexible job shop scheduling problem with automated guided vehicles (FJSP--AGV) requires interdependent decisions on operation sequencing, machine selection, and vehicle assignment. Because a machine choice changes both processing time and the empty and loaded travel that must precede it, a neighborhood that adjusts only one of these decisions can become trapped. This paper presents a travel-aware joint-repair large neighborhood search (TJ-LNS). From the critical path of a decoded schedule, the algorithm jointly repairs machine assignments of bottleneck operations, assigns each transport to the vehicle that can finish delivery earliest, and, in the official configuration, reconstructs the machine route of a selected job. On 28 Kumar-flexibilized Bilge--Ulusoy instances, with a common dynamic assignment and a budget of $110{,}000$ evaluations over ten seeds, TJ-LNS attains six of the seven Layout1 optima independently verified here by CP-SAT ($23$ of $70$ runs), compared with $19$ for a conventional LNS and $10$ for a genetic algorithm. The best TJ-LNS value matches $15$ of the $28$ published IVNDGA figures of Jia et al.\ and remains strictly above the other $13$, with a best (mean) relative deviation of $1.60\%$ ($5.06\%$), or $1.67\%$ ($5.12\%$) when the Jobset07/Layout2 reference is the later published feasible record of $60$. Source code and instance files are available at \url{https://github.com/SmartOptimization/fjsp-agv-cscwd}.
+% ABSTRACT_START
+The flexible job shop scheduling problem with automated guided vehicles (FJSP--AGV) couples operation sequencing, machine selection, and vehicle assignment: a locally shorter processing time can be cancelled by empty travel or contention for a scarce vehicle. This paper proposes a travel-aware large neighborhood search with job-level route reconstruction (TR-LNS). A two-layer encoding $(S,M)$ represents the operation sequence and the machine route. Each required transport is assigned, in the decoder, to the vehicle that can finish delivery earliest. The distinctive neighborhood reconstructs the machine route of one job, preferably a job on the transport-aware critical path, and scores candidate routes by the makespan of the complete schedule. On 28 Kumar-flexibilized Bilge--Ulusoy instances, with a budget of $110{,}000$ evaluations over ten seeds, TR-LNS attains a best (mean) relative percentage deviation of $1.51\%$ ($4.20\%$) from the published IVNDGA values, tying $17$ of $28$ instance bests and improving on none, and matches $23$ of $70$ independently verified Layout1 optima. A $2\times 2$ ablation shows that most of the mean-RPD reduction relative to a position-based predecessor already appears with earliest-delivery assignment alone; the job-level route operator adds a modest gain in best RPD and Layout1 hit rate. Under the same decoder, a conventional LNS and a genetic algorithm reach $1.87\%$ ($4.59\%$) and $2.11\%$ ($7.12\%$). Source code and instance files are available at \url{https://github.com/SmartOptimization/fjsp-agv-cscwd}.
+% ABSTRACT_END
 \end{abstract}
 
 \begin{IEEEkeywords}
-flexible job shop, automated guided vehicle, large neighborhood search, joint machine--AGV repair, makespan
+flexible job shop, automated guided vehicle, large neighborhood search, job-level route reconstruction, makespan
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
 Flexible job shops that move jobs with automated guided vehicles must decide, at the same time, the order of operations, the machine that processes each operation, and the vehicle that performs the intervening transport. A locally shorter processing time can be cancelled by a longer empty trip, a late pickup, or contention for a scarce AGV. The resulting coupling is characteristic of production--logistics coordination in intelligent manufacturing, which falls within the industrial and Industry~4.0 interests of CSCWD.
 
-The main challenge is to design a neighborhood that changes machine selection and AGV assignment together, so that the search can escape local optima created by that coupling. Neighborhoods that modify only one of the two decisions, or that modify them in sequence, may leave the schedule unchanged even when a simultaneous change of both decisions would reduce the makespan. Fig.~\ref{fig:couple} gives a one-operation example of this phenomenon on a standard benchmark instance.
-
-Several recent methods already treat machines and vehicles in one model. Berterotti\`ere et al.~\cite{b3} extend the FJSP disjunctive graph to transportation resources and evaluate large neighborhoods in constant time. Han et al.~\cite{b1} combine a two-layer encoding with two AGV decoding rules, one in each of two populations. Jia et al.~\cite{b12} identify a transport-aware critical path and apply variable-neighborhood descent on the sequence and machine layers, assigning vehicles by a shortest-idle rule. Exact formulations with limited AGV fleets have also been tightened~\cite{b11,b13}. There remains scope for improving the explicit joint treatment of machine and vehicle assignments. This paper studies a searchable joint neighborhood on explicit machine and AGV genes, evaluated fairly against simpler neighborhoods, and checked against an exact model on the instances where that model can be solved.
+A one-operation change of machine can be insufficient when consecutive operations of the same job interact through pickup locations and vehicle ready times. Fig.~\ref{fig:couple} shows a feasible schedule, decoded with the rule used in this paper, in which every single-operation machine neighbour is strictly worse, while changing the two-operation route of one job reduces the makespan. The proposed algorithm is built around that job-level move, together with a greedy but explicit rule for assigning vehicles at decode time.
 
 The main contributions are as follows:
 \begin{enumerate}
-\item A travel-aware joint machine--AGV repair neighborhood, driven by a critical path that includes transport delays, and a compact argument---supported by a numerical example and by a same-budget ablation---for why joint reconstruction can improve a schedule when machine-only or AGV-only moves cannot.
-\item A computational study of the resulting algorithm, TJ-LNS, under a single evaluation budget and a single decoder, against a genetic algorithm, a conventional large neighborhood search, and three restricted repair modes, on the 28 EX instances obtained from seven jobsets and four layouts.
+\item A travel-aware job-level machine-route neighborhood: a job on the transport-aware critical path is selected, a limited set of alternative machine routes is generated, and each candidate is evaluated by the makespan of the complete schedule. A compact numerical example, re-derived from the proposed decoder, shows why a multi-operation route can improve a schedule when no single-operation machine change can.
+\item A two-layer encoding $(S,M)$ with earliest-delivery AGV assignment in the decoder, embedded in a simulated-annealing large neighborhood search (TR-LNS). The method is compared, under a single evaluation budget, with a genetic algorithm and a conventional LNS that use the same decoder, and with a $2\times 2$ ablation of the two design choices on all 28 EX instances.
 \item An independent CP-SAT verification of the seven Layout1 makespans $70$, $74$, $72$, $59$, $81$, $91$, and $82$ under the model of Section~\ref{sec:prob}. These values coincide with previously reported bests~\cite{b11,b12} and are not presented as first proofs.
 \end{enumerate}
 Section~\ref{sec:rw} reviews related work. Section~\ref{sec:prob} states the problem. Section~\ref{sec:method} describes the algorithm. Section~\ref{sec:exp} reports the experiments. Section~\ref{sec:conc} concludes.
 
 \section{Related Work}
 \label{sec:rw}
-Bilge and Ulusoy~\cite{b5} introduced the jobset and layout family for simultaneous machine--AGV scheduling, with sequence-dependent empty travel. Kumar, Janardhana, and Rao~\cite{b10} assigned alternative machines to each operation; the FAST project publishes that flexibilized family as the EX instances and withholds jobsets 3, 6, and 10 because of typographical errors reported in~\cite{b10}. Homayouni and Fontes~\cite{b11} give a MILP on the same family. Other metaheuristics for shops with transport include~\cite{b7,b8,b9}. Brandimarte's Mk instances~\cite{b6} are not used in the official experiments.
+Bilge and Ulusoy~\cite{b5} introduced the jobset and layout family for simultaneous machine--AGV scheduling, with sequence-dependent empty travel. Kumar, Janardhana, and Rao~\cite{b10} assigned alternative machines to each operation; the FAST project publishes that flexibilized family as the EX instances and withholds jobsets 3, 6, and 10 because of typographical errors reported in~\cite{b10}. Homayouni and Fontes~\cite{b11} give a MILP on the same family. Other metaheuristics for shops with transport include~\cite{b7,b8,b9}. Brandimarte's Mk instances~\cite{b6} are not used in the experiments of this paper.
 
 Berterotti\`ere et al.~\cite{b3} already place transport in an FJSP disjunctive graph; jointly considering machines and vehicles is therefore not, by itself, a research gap. Yao et al.~\cite{b13} propose a tighter MILP and report, in the abstract, optimality proofs for 15 EX instances and for FJSPT7; the published abstract does not list which 15 instances or their values. Meng et al.~\cite{b17} present CP models and a CP-assisted metaheuristic; a public supplement associated with that work records a feasible makespan of $60$ for EX72, improving on the value $61$ reported by Jia et al.~\cite{b12}. Other recent heuristics include~\cite{b14,b15}.
 
@@ -66,86 +66,99 @@ We assume zero loading and unloading times; infinite input and output buffers, w
 
 A feasible schedule assigns each operation a machine and a position in the order of that machine, and, when the job is not already at the chosen machine, an AGV together with a feasible transport. Operations on the same machine do not overlap; an AGV performs at most one empty or loaded movement at a time; processing cannot start before the job is ready, the machine is free, and, if a move is required, the delivery has occurred. Energy is not optimized.
 
-The heuristic decoder of Section~\ref{sec:method} uses a single sequence $S$ as the insertion order on machines and as the order of AGV trips. In a buffered shop, a schedule that delivers $A$ then $B$ but processes $B$ then $A$ on a machine may be feasible for the problem and still be unrepresentable by that decoder. TJ-LNS searches this common-sequence subset. A CP-SAT certificate remains valid for a particular feasible solution whenever a verified upper bound equals a valid lower bound on the full problem.
+The heuristic decoder of Section~\ref{sec:method} uses a single sequence $S$ as the insertion order on machines and as the order of AGV trips. In a buffered shop, a schedule that delivers $A$ then $B$ but processes $B$ then $A$ on a machine may be feasible for the problem and still be unrepresentable by that decoder. TR-LNS searches this common-sequence subset. A CP-SAT certificate remains valid for a particular feasible solution whenever a verified upper bound equals a valid lower bound on the full problem.
 
-\section{The Proposed TJ-LNS Algorithm}
+\section{The Proposed TR-LNS Algorithm}
 \label{sec:method}
 
 \subsection{Solution Representation and Decoding}
-A solution is a triple $(S,M,A)$. The sequence $S=(s_1,\ldots,s_N)$ is a permutation of job identifiers with repetition, $N=\sum_j n_j$. The machine vector $M$ is indexed by a fixed operation identifier (the input order of operations). The official decoder does not read the AGV vector $A$. For each required transport it assigns the vehicle that can finish delivery earliest, given the current vehicle locations and ready times, and it breaks ties by the smaller vehicle index. The vector $A$ is still stored, because the genetic-algorithm warm start samples it, but it does not affect the official makespan.
+A solution is a pair $(S,M)$. The sequence $S=(s_1,\ldots,s_N)$ is a permutation of job identifiers with repetition, $N=\sum_j n_j$. The machine vector $M$ is indexed by a fixed operation identifier (the input order of operations). Vehicles are not represented as decision genes of the proposed method.
 
-Decoding is deterministic. Jobs and AGVs begin at the depot. For each position $i$ with job $s_i=j$, the next pending operation of $j$ and its machine $\mu=M_g$ are read. If the job is already at $\mu$, transport is omitted. Otherwise the assigned vehicle $\alpha=A_i$ travels empty to the job, picks it up at the later of the vehicle's arrival and the job's ready time, and travels loaded to $\mu$. Processing starts at the maximum of the job ready time, the machine ready time, and the delivery time, and lasts $p_{j,k,\mu}$. The decoder returns $C_{\max}$ and an event trace (pickup, delivery, start, and finish of every operation, together with empty and loaded travel). Every incumbent reported in Section~\ref{sec:exp} is rechecked by an independent auditor that tests job precedence, machine and AGV non-overlap, travel times against the layout, and the rule that delivery precedes processing.
+Decoding is deterministic. Jobs and AGVs begin at the depot. For each position $i$ with job $s_i=j$, the next pending operation of $j$ and its machine $\mu=M_g$ are read. If the job is already at $\mu$, transport is omitted. Otherwise a vehicle is assigned by the earliest-delivery rule below, travels empty to the job, picks it up, and travels loaded to $\mu$. Processing starts at the maximum of the job ready time, the machine ready time, and the delivery time, and lasts $p_{j,k,\mu}$. The decoder returns $C_{\max}$ and an event trace (pickup, delivery, start, and finish of every operation, together with empty and loaded travel). Every incumbent reported in Section~\ref{sec:exp} is rechecked by an independent auditor that tests job precedence, machine and AGV non-overlap, travel times against the layout, and the rule that delivery precedes processing.
+
+\subsection{Earliest-Delivery Vehicle Assignment}
+\label{sec:agv}
+Let $l_a$ and $F_a$ be the current location and ready time of vehicle $a$, let $u$ be the job's current location, $R_j$ the time at which the job becomes ready for pickup, and $v$ the location of the chosen machine. The earliest pickup and delivery times of vehicle $a$ are
+\begin{equation}
+P_a=\max\{F_a+t_{l_a,u},\,R_j\},\qquad
+D_a=P_a+t_{u,v}.
+\end{equation}
+The decoder assigns
+\begin{equation}
+a^{\star}=\arg\min_{a\in\mathcal{A}} D_a,
+\end{equation}
+breaking ties by the smaller vehicle index. This rule is a greedy, myopic decision; it need not yield a globally optimal AGV assignment for the completed schedule. It differs from a shortest-idle rule, which would rank vehicles by $F_a$ (or by the time at which they become free at their current location) rather than by the resulting delivery time $D_a$. When $F_a+t_{l_a,u}>R_j$, the difference $P_a-R_j$ is the time the job waits for the vehicle; when $R_j>F_a+t_{l_a,u}$, the vehicle waits at the pickup. The loaded travel $t_{u,v}$ and any subsequent idle time of the machine until processing can start are recorded separately in the event trace and are not conflated with pickup wait.
 
 \subsection{Transportation-Aware Critical Path}
-From the event trace, a makespan-critical set is recovered by walking backward from every operation that finishes at $C_{\max}$. The candidates for a predecessor are the previous operation of the same job, the previous operation on the same machine, and, when the start time equals the delivery time, the previous loaded trip of the same AGV. If several of these constraints are equally tight, all of them are followed. An operation is also treated as transport-critical when its start is fixed by delivery. These operations, together with a limited random sample, form the candidates for destruction.
+From the event trace, a makespan-critical set is recovered by walking backward from every operation that finishes at $C_{\max}$. A candidate predecessor---the previous operation of the same job, the previous operation on the same machine, or the previous loaded trip of the same AGV---is followed only when the corresponding constraint is tight (zero slack, up to a numerical tolerance). If several predecessors are tight, all of them are followed. An operation whose start equals its delivery time is marked as transport-critical. These operations, together with a limited random sample, form the candidates for destruction.
 
-\subsection{Joint Machine--AGV Repair}
-The distinctive operator of TJ-LNS is a joint repair of destroyed operations, stated in Algorithm~\ref{alg:joint}. Let $D$ be the destroyed set. Operations in $D$ are repaired one at a time. For each operation $g$, every eligible pair $(\mu,\alpha)$ is written into $(M,A)$ and the chromosome is decoded; the pair with the smallest makespan is kept before the next operation is considered. The criterion is therefore the makespan of the complete schedule, not the earliest finish time of $g$ in isolation. Because the decoder takes the predecessor's machine as the pickup location, a machine change is visible to any later operation of the same job that is subsequently repaired, and it also changes the empty-travel origin of the next trip of the chosen AGV.
-
-Machine-only repair enumerates $\mu$ with $\alpha$ held fixed; AGV-only repair enumerates $\alpha$ with $\mu$ held fixed; sequential repair first chooses the best machine given the current vehicle, then the best vehicle given that machine. In the example of Fig.~\ref{fig:couple}, every single-variable neighbour of the incumbent is strictly worse, so none of these three restricted modes can reach the improving joint assignments, even if equal-cost moves are accepted. The makespans in the figure were re-derived from the decoder of Section~\ref{sec:method}.
+\subsection{Travel-Aware Machine Repair}
+Destroyed operations are repaired one at a time, as in Algorithm~\ref{alg:repair}. For each operation $g$, every eligible machine is written into $M$ and the chromosome is decoded; the machine with the smallest makespan is kept before the next operation is considered. The criterion is the makespan of the complete schedule, not the earliest finish time of $g$ in isolation. Because the decoder takes the predecessor's machine as the pickup location, a machine change is visible to any later operation of the same job that is subsequently repaired, and it also changes later empty-travel origins. The repair is repeated for up to four passes over the destroyed set, and it stops early if the evaluation budget is exhausted. Equal makespans keep the first enumerated machine. Sequence moves (critical-operation relocation, adjacent swaps, and limited window shuffles of $S$) are applied in the surrounding large-neighborhood loop, not inside Algorithm~\ref{alg:repair}.
 
 \begin{algorithm}[!t]
-\caption{Joint machine--AGV repair}
-\label{alg:joint}
+\caption{Travel-aware machine repair}
+\label{alg:repair}
 {\scriptsize
 \begin{algorithmic}[1]
-\STATE \textbf{Input:} instance, chromosome $(S,M,A)$, destroyed set $D$, remaining evaluation budget $B$
-\FOR{each operation $g\in D$ (random order); stop if $B=0$}
-  \STATE $c^*\leftarrow +\infty$
-  \FOR{each eligible machine $\mu$ of $g$ (instance order)}
-    \FOR{each AGV $\alpha$ (increasing index)}
-      \STATE \textbf{if} $B=0$ \textbf{then} stop the nested loops
-      \STATE Assign $\mu$ to $g$ and $\alpha$ to the sequence position of $g$
-      \STATE $c\leftarrow$ decoded makespan of the current chromosome; $B\leftarrow B-1$
-      \IF{$c<c^*$}
-        \STATE keep $(\mu,\alpha)$ and set $c^*\leftarrow c$
-      \ENDIF
+\STATE \textbf{Input:} instance, chromosome $(S,M)$, destroyed set $D$, remaining evaluation budget $B$
+\FOR{pass $=1$ to $4$; stop if $B=0$}
+  \FOR{each operation $g\in D$ (random order); stop if $B=0$}
+    \STATE $c^{\star}\leftarrow +\infty$
+    \FOR{each eligible machine $\mu$ of $g$}
+      \STATE \textbf{if} $B=0$ \textbf{then} stop
+      \STATE Assign $\mu$ to $g$; $c\leftarrow$ decoded $C_{\max}$; $B\leftarrow B-1$
+      \STATE \textbf{if} $c<c^{\star}$ \textbf{then} keep $\mu$ and set $c^{\star}\leftarrow c$
     \ENDFOR
+    \STATE Commit the best machine found for $g$ (ties: first enumerated)
   \ENDFOR
-  \STATE Commit the best pair found for $g$ (if several pairs share $c^*$, keep the first)
 \ENDFOR
-\STATE \textbf{return} the repaired chromosome
+\STATE \textbf{return} the repaired chromosome and the remaining budget $B$
 \end{algorithmic}
 }
 \end{algorithm}
+
+\subsection{Job-Level Machine Route Reconstruction}
+\label{sec:route}
+The distinctive neighborhood of TR-LNS reconstructs the machine assignment of every operation of one job at once. A single-operation machine change may raise $C_{\max}$ even when a coordinated change of two or more operations of the same job would lower it, because the pickup location of $O_{j,k+1}$ is the machine of $O_{j,k}$, and both choices affect later empty travel and vehicle ready times.
+
+Fig.~\ref{fig:couple} is a concrete case, re-derived from the decoder of Section~\ref{sec:agv} on a feasible Jobset05 / Layout2 chromosome. Job~5 has two operations, both assigned to $M_2$, with $C_{\max}=57$. All $26$ single-operation machine neighbours of the incumbent are strictly worse; in particular, changing only $O_{5,1}$ to $M_4$ yields $65$, and changing only $O_{5,2}$ to $M_4$ yields $66$. Replacing the route of job~5 by $(M_4,M_4)$ reduces $C_{\max}$ to $56$.
 
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
   font=\scriptsize\sffamily,
   >=Stealth,
-  box/.style={draw, thick, inner sep=2pt, align=center},
   good/.style={draw, thick, fill=gray!15, inner sep=2pt, align=center},
 ]
-\node[anchor=west, font=\scriptsize\sffamily] at (0,2.55) {Jobset01, Layout1. Focus: $O_{1,3}$ (eligible $M_4,M_1,M_2$).};
-\node[anchor=west, font=\scriptsize\sffamily] at (0,2.18) {Incumbent: $M_4$ and AGV~2, $C_{\max}=133$.};
-% table header
-\node at (0.85,1.70) {machine};
-\node at (2.15,1.70) {AGV};
-\node at (3.35,1.70) {$C_{\max}$};
-\node at (5.15,1.70) {move};
-\draw[thick] (0.1,1.50) -- (6.35,1.50);
-\newcommand{\row}[6]{\node at (0.85,#1) {#2}; \node at (2.15,#1) {#3}; \node at (3.35,#1) {#4}; \node[anchor=west] at (3.95,#1) {#5};}
-\row{1.22}{$M_4$}{2}{133}{incumbent}{}
-\row{0.90}{$M_4$}{1}{135}{AGV-only, worse}{}
-\row{0.58}{$M_1$}{2}{141}{machine-only, worse}{}
-\row{0.26}{$M_2$}{2}{137}{machine-only, worse}{}
-\node[good, minimum width=6.2cm, minimum height=0.30cm, anchor=west] at (0.15,-0.12) {};
-\row{-0.12}{$M_1$}{1}{\textbf{127}}{joint, improved}{}
-\row{-0.44}{$M_2$}{1}{131}{joint, improved}{}
+\node[anchor=west, font=\scriptsize\sffamily] at (0,2.35) {Jobset05, Layout2, job~5 (eligible $M_3,M_4,M_2$ then $M_1,M_2,M_4$).};
+\node[anchor=west, font=\scriptsize\sffamily] at (0,2.00) {Incumbent route $(M_2,M_2)$, $C_{\max}=57$. Decoder: earliest delivery.};
+\node at (1.05,1.52) {route};
+\node at (2.85,1.52) {$C_{\max}$};
+\node at (5.00,1.52) {move};
+\draw[thick] (0.1,1.32) -- (6.45,1.32);
+\newcommand{\row}[4]{\node at (1.05,#1) {#2}; \node at (2.85,#1) {#3}; \node[anchor=west] at (3.45,#1) {#4};}
+\row{1.04}{$(M_2,M_2)$}{57}{incumbent}
+\row{0.72}{$(M_4,M_2)$}{65}{change $O_{5,1}$ only, worse}
+\row{0.40}{$(M_2,M_4)$}{66}{change $O_{5,2}$ only, worse}
+\node[good, minimum width=6.30cm, minimum height=0.30cm, anchor=west] at (0.15,0.02) {};
+\row{0.08}{$(M_4,M_4)$}{\textbf{56}}{job-level route, improved}
 \end{tikzpicture}
-\caption{A one-operation example in which every single-variable neighbour of the incumbent is strictly worse, whereas a simultaneous change of both assignments reduces $C_{\max}$ from $133$ to $127$. Sequential repair remains at $133$ even if equal-cost moves are accepted. The neighborhood is taken from a feasible Jobset01 / Layout1 chromosome and was re-derived from the decoder; only the genes of $O_{1,3}$ are varied.}
+\caption{A two-operation example under the proposed decoder. All $26$ single-operation machine neighbours of the incumbent are strictly worse, whereas reconstructing the machine route of job~5 reduces $C_{\max}$ from $57$ to $56$. Makespans were obtained from the earliest-delivery decoder; only the machines of job 5 vary.}
 \label{fig:couple}
 \end{figure}
 
-Destruction is not uniformly random. Besides operations on the critical path, the event trace supplies two scores: the empty-travel time of a trip, and, when the start is bound by delivery, the delay of that delivery relative to the job's and the machine's ready times. That delay is the job waiting for the vehicle, not the vehicle waiting for the job at pickup. Operations with large scores are preferred when the destroyed set is formed. The radius of destruction increases after a run of non-improving iterations and is reset when a new incumbent is found.
+The operator works as follows. A job is chosen uniformly from those that currently sit on the critical path, or uniformly from all jobs if that set is empty. Let $n_j$ be the number of operations of the chosen job and $\mathcal{R}_j=\prod_{k=1}^{n_j}\mathcal{M}_{j,k}$ the set of eligible machine routes. If $|\mathcal{R}_j|\le 64$, every route is generated; otherwise $64$ routes are drawn uniformly without replacement. Each candidate is written into $M$ and scored by a complete decode, and every decode is charged to the evaluation budget. The best scored route is returned; it replaces the parent only when it strictly improves the parent's makespan (ties keep the parent). The move does not re-enumerate vehicles, because vehicles are assigned in the decoder.
+
+A cheap screening index such as $\sum_k p_{j,k,m_k}+\lambda\sum_k t_{m_{k-1},m_k}$ can be used to rank routes before a full decode. In this paper the routes that enter the decoder are those produced by the bounded enumeration above; a screening rule was not adopted as part of the proposed algorithm.
 
 \subsection{Overall Search Framework}
-TJ-LNS is a simulated-annealing large neighborhood search, summarized in Algorithm~\ref{alg:tjlns}. A genetic-algorithm warm start and an inner large-neighborhood prefix, both counted in the budget, produce an initial elite pool. Later iterations destroy a transport-aware subset of operations, apply Algorithm~\ref{alg:joint}, and accept a neighbor by improvement or by simulated annealing. Official values are $B=110{,}000$ evaluations; an inner prefix of at most $40{,}000$, of which the genetic-algorithm warm start uses at most $10{,}000$ (population $50$, at most $80$ generations); elite pool size $10$; $T_0=10$ with cooling $0.9985$ per iteration; an initial destruction ratio $0.35$, increased by $0.05$ after eight non-improving iterations up to $0.95$ and reset on a new incumbent; four repair passes; and a job-level machine-route move with probability $0.30$. That move selects one job, preferably on the current critical path, enumerates at most $64$ eligible machine routes, and scores each candidate with the complete decoder at the cost of $B$. Equal makespans in Algorithm~\ref{alg:joint} keep the first enumerated pair. The genetic algorithm and conventional LNS in Section~\ref{sec:exp} share the same budget and dynamic AGV assignment, but not the transport-aware destruction rule, joint rebinding intensification, or job-level route operator.
+TR-LNS is a simulated-annealing large neighborhood search, summarized in Algorithm~\ref{alg:trlns}. A genetic-algorithm warm start (precedence-preserving crossover on $S$, uniform crossover on $M$, insertion and resampling mutation; no AGV genes) and an inner large-neighborhood prefix, both counted in the budget, produce an initial elite pool. Subsequent iterations may first apply the job-level route operator of Section~\ref{sec:route}. They then destroy a transport-aware subset of operations, relocate some critical operations in $S$, apply Algorithm~\ref{alg:repair}, and accept a neighbor by improvement or by simulated annealing. The two destroy scores taken from the event trace are the empty-travel time of a trip and the pickup wait $P_a-R_j$ when that wait is positive; they are not mixed with loaded travel or machine idle. The radius of destruction increases after a run of non-improving iterations and is reset when a new incumbent is found.
+
+Parameter values used in the experiments are $B=110{,}000$ evaluations; an inner prefix of at most $40{,}000$, of which the genetic-algorithm warm start uses at most $10{,}000$ (population $50$, at most $80$ generations); elite pool size $10$, with at most one chromosome per $(S,M)$; $T_0=10$ with cooling $0.9985$ per iteration; an initial destruction ratio $0.35$, increased by $0.05$ after eight non-improving iterations up to $0.95$ and reset on a new incumbent; four repair passes; and a job-level route move with probability $0.30$. The genetic algorithm and conventional LNS in Section~\ref{sec:exp} share the same budget and the same earliest-delivery decoder, but they do not apply the transport-aware destruction rule, the critical rebinding intensification, or the job-level route operator.
 
 \begin{algorithm}[!t]
-\caption{TJ-LNS}
-\label{alg:tjlns}
+\caption{TR-LNS}
+\label{alg:trlns}
 {\scriptsize
 \begin{algorithmic}[1]
 \STATE \textbf{Input:} instance, evaluation budget $B$
@@ -154,12 +167,15 @@ TJ-LNS is a simulated-annealing large neighborhood search, summarized in Algorit
 \STATE $T\leftarrow T_0$; $\rho\leftarrow\rho_0$; $s\leftarrow 0$
 \WHILE{evaluations remain in $B$}
   \STATE Select a parent from $\mathcal{P}$
-  \STATE Destroy a fraction $\rho$ of operations with the transport-aware rule
-  \STATE Repair the parent with Algorithm~\ref{alg:joint}, stopping if $B$ is exhausted
+  \IF{a uniform random number is less than $0.30$}
+    \STATE Reconstruct the machine route of one job (Section~\ref{sec:route}); replace the parent if the makespan improves; charge every decode to $B$
+  \ENDIF
+  \STATE Destroy a fraction $\rho$ of operations with the transport-aware rule and relocate critical operations in $S$
+  \STATE Repair the parent with Algorithm~\ref{alg:repair}, stopping if $B$ is exhausted
   \STATE Accept the neighbor if it improves the parent or if a simulated-annealing test accepts a worse makespan
   \STATE Update $\mathcal{P}$; $T\leftarrow \alpha T$
   \IF{a new global incumbent is found}
-    \STATE $\rho\leftarrow\rho_0$; $s\leftarrow 0$; optionally rebind currently critical operations jointly
+    \STATE $\rho\leftarrow\rho_0$; $s\leftarrow 0$; optionally rebind currently critical operations
   \ELSE
     \STATE $s\leftarrow s+1$; if $s$ is large, increase $\rho$ up to $\rho_{\max}$
   \ENDIF
@@ -170,7 +186,7 @@ TJ-LNS is a simulated-annealing large neighborhood search, summarized in Algorit
 \end{algorithm}
 
 \subsection{A CP-SAT Model for Certification}
-For instances small enough to be solved exactly, a CP-SAT model is built in OR-Tools. Interval variables represent processing and, when a move is required, empty and loaded travel. Constraints enforce machine non-overlap, job precedence (with loaded travel or a skip when the job is already on the machine), AGV non-overlap, empty travel from the vehicle's previous location, a start at the depot, and no forced return after the last operation. Times on the Bilge layouts are integer and are used without scaling. A status of OPTIMAL is a certificate for this model. Correspondence with the scheduling problem of Section~\ref{sec:prob} is by construction of the constraints, without a separate formal proof of equivalence. The heuristic decoder may be incomplete, as already noted, but a feasible schedule whose objective equals a valid lower bound is optimal for the problem even if other feasible schedules lie outside the decoder.
+On Layout1 the same assumptions are encoded as a CP-SAT model. Interval variables represent processing on the assigned machine and, when a move is required, the corresponding empty and loaded trips. No-overlap constraints enforce machine exclusivity and vehicle exclusivity; precedence constraints enforce job order and the rule that a loaded trip starts only after pickup; channeling constraints link each operation to one eligible machine and, when transport is required, to one vehicle whose previous delivery location is the empty-travel origin. The objective is $C_{\max}$. A status of OPTIMAL is a certificate for this posted model, not a claim of a first proof.
 
 \section{Computational Experiments}
 \label{sec:exp}
@@ -178,24 +194,20 @@ For instances small enough to be solved exactly, a CP-SAT model is built in OR-T
 \subsection{Experimental Settings}
 The test set is the Kumar-flexibilized Bilge--Ulusoy family~\cite{b5,b10}: seven jobsets ($1,2,4,5,7,8,9$) and four layouts, giving 28 instances with two AGVs. Jobsets 3, 6, and 10 were withdrawn by the FAST distribution after typographical errors in~\cite{b10}. The files we run are the text instances used in~\cite{b4}, after checking the layout matrices and the expanded per-operation machine sets against the FAST tables. Each instance has $5$--$8$ jobs, $4$ machines, and $13$--$20$ operations.
 
-All heuristic methods minimize makespan only and, except for the position-based ablation of Table~\ref{tab:abl}, use the same dynamic AGV assignment. Each run is allowed $110{,}000$ decoder evaluations, including the genetic-algorithm warm start and, for TJ-LNS, the inner large-neighborhood prefix, over ten seeds $\{1,\ldots,9,42\}$. On Layout1 the reference is the CP-SAT optimum, used as an independent verification under the model of this paper. On Layouts 2--4 the primary published reference is the IVNDGA value in Table~6 of Jia et al.~\cite{b12}. For EX72, a later published feasible record of $60$~\cite{b17} is reported alongside the IVNDGA value $61$. Official TJ-LNS adds the job-level route operator. Conventional LNS and a budget-matched genetic algorithm use the same dynamic assignment but not that operator. The ablation in Table~\ref{tab:abl} varies only the repair mode on the earlier position-based decoder, without the job-level route operator. All incumbents were accepted by the independent feasibility auditor. Experiments were run on a single Linux workstation (Python, two concurrent processes). Source code, scripts, and raw logs are in the public repository.
+All heuristic methods minimize makespan only. Each run is allowed $110{,}000$ decoder evaluations, including the genetic-algorithm warm start and, for TR-LNS, the inner large-neighborhood prefix and every job-route decode, over ten seeds $\{1,\ldots,9,42\}$. On Layout1 the reference is the CP-SAT optimum, used as an independent verification under the model of this paper. On Layouts 2--4 the primary published reference is the IVNDGA value in Table~6 of Jia et al.~\cite{b12}. For EX72, a later published feasible record of $60$~\cite{b17} is reported alongside the IVNDGA value $61$. The genetic algorithm and the conventional LNS use the same earliest-delivery decoder as TR-LNS and do not use the job-level route operator. All incumbents were accepted by the independent feasibility auditor. Experiments were run on a single Linux KVM virtual machine (Intel Xeon processor, 8 cores at $2.40$~GHz) with Python~3.13.5, OR-Tools~9.15.6755, and two concurrent processes. Source code, scripts, and raw logs are in the public repository.
 
-% TABLES will be inserted here by the fill script once P0 completes.
-\input{fair-p1-tables}
+\input{fair-v4-tables}
 
-Table~\ref{tab:cmp} shows that all three methods, using the same dynamic AGV assignment, reach six of the seven Layout1 optima, but not with the same reliability. Official TJ-LNS matches the certified optimum in $23$ of $70$ runs, conventional LNS in $19$ of $70$, and the genetic algorithm in $10$ of $70$. The mean of TJ-LNS is not uniformly better than that of LNS: LNS is slightly lower on Jobsets 01 and 02, the two methods tie on Jobset 04, and TJ-LNS is lower on Jobsets 05, 07, 08, and 09. Mean runtimes on Layout1 are $8.53$\,s for the genetic algorithm, $7.51$\,s for LNS, and $8.35$\,s for TJ-LNS; over all 28 instances the means are $8.58$\,s, $7.69$\,s, and $8.46$\,s.
+% DISCUSSION_START
+\input{fair-v4-discussion}
+% DISCUSSION_END
 
-Table~\ref{tab:abl} isolates the joint-repair operator on the earlier position-based decoder, without the official job-level route neighborhood. On Jobset05, machine-only and AGV-only repair stop at $61$, while sequential repair and joint repair each reach $59$ once. On Jobset07, only joint repair reaches $81$ under this budget and these seeds; that does not prove that $81$ is reachable only by joint repair. Sequential repair is competitive elsewhere and records more hits than joint repair on Jobset09. No method reported in this paper reaches the certified $91$ of Jobset08. On the position-based ablation the joint-repair best remains $95$; official TJ-LNS records a best of $96$ on that instance.
-
-Table~\ref{tab:jia} places official TJ-LNS next to the published IVNDGA values. The best TJ-LNS value equals the published figure on $15$ of $28$ instances and never improves on it (best/mean RPD $1.60\%$/$5.06\%$; $0$ better, $15$ ties, $13$ worse). If the EX72 reference is updated from $61$ to the later published feasible record of $60$~\cite{b17}, replayed as feasible on the files used here, these figures become $1.67\%$ ($5.12\%$). The gap is largest on the Jobset08 layouts ($96$ versus $91$ on Layout1, and $85$, $87$, and $106$ versus $80$, $84$, and $101$ on Layouts 2--4) and remains larger on Layout2 (best $2.85\%$, mean $7.36\%$) than on Layout1. The comparison is to a published table; the raw files of~\cite{b12} were not available. A same-budget ten-seed comparison with the earlier position-based official configuration (best $2.63\%$, mean $6.36\%$, $10$ ties, $17$ of $70$ Layout1 hits) supports adopting dynamic assignment and the job-level route operator; the change is not uniform, and the Jobset08 Layout1 best moves from $95$ to $96$.
-
-
-\subsection{Optimality Verification and Discussion}
+\subsection{Optimality Verification}
 Table~\ref{tab:cp} recalls the CP-SAT results on the seven Layout1 instances. Six are proved in less than $30$~s; Jobset07 is proved at $81$ in $2662$~s. The same seven values appear as published bests in Jia et al.~\cite{b12}; Homayouni and Fontes~\cite{b11} had already solved EX11 and EX51 by MILP. In view of the exact-method results cited in Section~\ref{sec:rw}, including the abstract of Yao et al.~\cite{b13} and the CP models of Meng et al.~\cite{b17}, the certificates in Table~\ref{tab:cp} are independent verifications under the model of this paper, not first proofs or new records. CP-SAT was not run on Layouts 2--4, so those IVNDGA values remain a published reference.
 
 \begin{table}[!t]
 \centering
-\caption{CP-SAT certificates on Layout1 (OR-Tools). UB is the certified $C_{\max}$.}
+\caption{CP-SAT certificates on Layout1 (OR-Tools 9.15). UB is the certified $C_{\max}$.}
 \label{tab:cp}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrr}
@@ -213,14 +225,15 @@ Jobset09 & 82 & 82 & OPTIMAL & 2.25 \\
 \end{tabular}
 \end{table}
 
-This study has several limitations. The 28 instances are small, and the decoder uses a common sequence for machines and vehicles. The official decoder assigns vehicles dynamically and does not use the AGV genes. The CP-SAT model is solved on Layout1 only. Official TJ-LNS does not improve on any published IVNDGA value and does not reach the certified $91$ of Jobset08. The repair-mode ablation is reported on the earlier position-based decoder, not on the official dynamic configuration.
+This study has several limitations. The 28 instances are small, and the decoder uses a common sequence for machines and vehicles. Mid-size public FJSP--AGV instances with a verified published travel matrix were not added: the Brandimarte text copies bundled with the third-party format used here have a previously documented travel-parsing defect, and no alternative mid-size matrix was invented for this paper. The earliest-delivery rule is greedy and does not claim a globally optimal AGV assignment. Meng et al.~\cite{b17} Table~VIII and the list of 15 EX instances proved in the abstract of Yao et al.~\cite{b13} were not read, because the full papers were not obtained. The proposed algorithm does not improve on any published IVNDGA value.
 
 \section{Conclusion}
 \label{sec:conc}
-This paper studied FJSP--AGV scheduling through the coupling of machine selection and vehicle assignment. Official TJ-LNS jointly repairs those decisions on a transport-aware critical path, assigns vehicles dynamically, and reconstructs the machine route of a selected job. Under a single evaluation budget it is compared with a genetic algorithm and a conventional LNS that use the same dynamic assignment. A CP-SAT model independently verifies the seven previously reported Layout1 bests under the stated assumptions. Source code and instance files are released for reuse. Future work includes tests on larger shops.
+This paper studied FJSP--AGV scheduling through travel-aware job-level machine-route reconstruction, combined with earliest-delivery vehicle assignment in a two-layer encoding. TR-LNS evaluates candidate routes of a selected job by the makespan of the complete schedule and is compared, under a single evaluation budget, with a genetic algorithm and a conventional LNS that use the same decoder. A CP-SAT model independently verifies the seven previously reported Layout1 bests under the stated assumptions. Source code and instance files are released for reuse. Future work includes tests on larger shops with published travel data and stronger sequence neighbourhoods.
 
 \section*{Acknowledgment}
 The author used Grok Bot to assist with the implementation of the algorithms, the computational experiments, and the drafting and revision of the text and figures in all sections of this paper. The author reviewed and takes responsibility for the final content.
+
 
 \begin{thebibliography}{00}
 

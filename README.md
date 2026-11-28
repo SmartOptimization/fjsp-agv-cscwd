@@ -1,29 +1,32 @@
-# TJ-LNS: Travel-aware Joint-repair Large Neighborhood Search for FJSP–AGV
+# TR-LNS: Travel-aware Large Neighborhood Search with Job-Level Route Reconstruction for FJSP–AGV
 
 Research code accompanying the CSCWD 2027 paper
 
-> *A Travel-Aware Joint-Repair Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs*
+> *A Travel-Aware Large Neighborhood Search with Job-Level Route Reconstruction for Flexible Job Shop Scheduling with AGVs*
 
-The official method in the paper is **TJ-LNS**, now the `tj_lns_dyn_route` configuration of LNS v3: a unified travel-aware decoder that assigns each transport to the vehicle that can finish delivery earliest, together with a job-level machine-route neighborhood. The three-layer chromosome is still `(S, M, A)`; official search ignores the AGV genes.
+The proposed method in the paper is **TR-LNS**, the `tr_lns` configuration of LNS v3: a two-layer encoding `(S, M)` with earliest-delivery AGV assignment in the decoder, together with a job-level machine-route neighborhood (probability 0.30, at most 64 routes, every decode charged to the budget). There is no searchable AGV gene in the proposed search.
 
-The computational study in the current 6-page manuscript is a **same-budget** comparison: 110,000 decoder evaluations, ten seeds `{1,...,9,42}`, GA vs conventional LNS vs official TJ-LNS, all using the same dynamic AGV assignment, on all 28 EX instances (7 jobsets × 4 layouts). Official TJ-LNS alone uses the job-level route operator. A Layout1 ablation of machine-only, AGV-only, sequential, and joint repair is reported on the earlier position-based decoder and is labelled as such. Raw official runs are in `results/fair_p1/` and `results/fair_p1_baselines/`. The position-based v2 archive remains in `results/fair_p0/` (filter `budget==110000`).
+The computational study in the current 6-page manuscript is a **same-budget** comparison: 110,000 decoder evaluations, ten seeds `{1,...,9,42}`, on all 28 EX instances (7 jobsets × 4 layouts). GA and conventional LNS use the same earliest-delivery decoder and do not use the job-level route operator. A 2×2 ablation on all 28 instances compares position vs earliest-delivery assignment and the presence or absence of job-level routes. Raw official runs are in `results/fair_v4/` (V2 `tr_lns_dyn` and V4 `tr_lns`) and `results/fair_v4_baselines/` (GA, LNS). V3 (`tr_lns_route_pos`) is in `results/fair_p1_ablation/`. The position-based predecessor V1 is reused from `results/fair_p0/` method `tj_lns` (filter `budget==110000`). The v3 archives `results/fair_p1/` and `results/fair_p1_baselines/` were not overwritten and are not the v4 official numbers.
 
-Headline results vs Jia et al. 2025 IVNDGA: best/mean RPD 1.60% (5.06%), or 1.67% (5.12%) with EX72=60; 0 better, 15 ties, 13 worse. Layout1 hits: official TJ-LNS 23/70, conventional LNS 19/70, GA 10/70 (all 6/7 instances). Jobset08 Layout1 official best is 96 (position-based v2 was 95); the certified 91 is not hit.
+Headline results vs Jia et al. 2025 IVNDGA: TR-LNS best/mean RPD 1.51% (4.20%), or 1.57% (4.26%) with EX72=60; 0 better, 17 ties, 11 worse. Layout1 hits: TR-LNS 23/70, conventional LNS 18/70, GA 10/70 (all 6/7 instances). Jobset08 Layout1 proposed best is 97 (position-based V1 was 95); the certified 91 is not hit. Most of the mean-RPD gain from V1 (2.63%/6.36%) to V4 is already present in V2 (1.67%/4.23%); the job-route operator is a modest Best-RPD / Layout1 hit-rate edge (V4 vs V2 means 13/2/13, Wilcoxon p=0.4949).
 
 This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Meng 2025 Table VIII and Yao 2025’s list of 15 proved EX instances were not read.
 
-The compiled 6-page named PDF (CreationDate 2026-11-28 00:44:11 CST, md5 `ebd12c7b80f88b3d447136e3c348b6b8`) is in `paper/` and `docs/submission-package/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). See `docs/camera-ready-delta-2026-11-27-v3.md`.
+The compiled 6-page named PDF (CreationDate 2026-11-28 10:57:45 CST, md5 `d6d0d58f122c7789f27ffe1e1286caea`) is in `docs/ieee-build/` and `docs/submission-package/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). See `docs/camera-ready-delta-2026-11-28-v4.md`.
 
 ## Layout
 
-- `src/fjsp_agv/` — instance loader, travel-aware decoder (position / operation / dynamic AGV modes), GA, TJ-LNS (LNS v1–v3 official path), later intensifiers, CP-SAT model
-- `scripts/` — protocol runners (`fjsp_agv_fair_p1.py`, `fjsp_agv_fair_p1_baselines.py`, archive `fjsp_agv_fair_p0.py`), Exact certificates, and post-protocol experiments
+- `src/fjsp_agv/` — instance loader, travel-aware decoder (position / operation / dynamic AGV modes), GA, LNS v1–v3 (proposed path is dynamic + job-route), later intensifiers, CP-SAT model
+- `scripts/` — protocol runners (`fjsp_agv_fair_v4.py`, `fjsp_agv_fair_v4_tables.py`, archives `fjsp_agv_fair_p0.py` / `fjsp_agv_fair_p1.py`), Exact certificates, and post-protocol experiments
 - `tests/test_loader_decoder.py` — loader and decoder sanity checks
 - `data/instances/` — Bilge / Brandimarte / supplementary Deroussi–Norre text; see `data/README.md` for provenance
-- `results/fair_p1/` — official TJ-LNS (`tj_lns_dyn_route` and `tj_lns_dyn`), 110k / 10-seed
-- `results/fair_p1_baselines/` — same-decoder GA and conventional LNS, 110k / 10-seed
-- `results/fair_p0/` — position-based v2 official archive and Table II ablation (filter `budget==110000`)
-- `paper/` — current 6-page named and blind PDF/LaTeX and `fair-p1-tables.tex`
+- `results/fair_v4/` — V2 (`tr_lns_dyn`) and proposed V4 (`tr_lns`), 110k / 10-seed
+- `results/fair_v4_baselines/` — same-decoder GA and conventional LNS, 110k / 10-seed
+- `results/fair_p1_ablation/` — V3 (`tr_lns_route_pos`), 110k / 10-seed
+- `results/fair_p0/` — position-based V1 archive (`tj_lns`, filter `budget==110000`)
+- `results/fair_p1/`, `results/fair_p1_baselines/` — v3 archives, not the v4 official numbers
+- `docs/ieee-build/` — current 6-page named and blind PDF/LaTeX, `fair-v4-tables.tex`, and `fair-v4-discussion.tex`
+- `docs/submission-package/` — submission zips (prefer named)
 - `REPRODUCIBILITY.md` — smoke commands and honesty notes
 
 ## Quick start
@@ -33,7 +36,7 @@ python -m pip install -r requirements.txt   # only required for Exact / OR-Tools
 PYTHONPATH=src python tests/test_loader_decoder.py
 ```
 
-Do not relaunch the completed 110k studies; the CSVs above are complete. Rebuild official tables with `PYTHONPATH=src python3 scripts/fjsp_agv_fair_p1_tables.py`.
+Do not relaunch the completed 110k studies; the CSVs above are complete. Rebuild official tables with `PYTHONPATH=src python3 scripts/fjsp_agv_fair_v4_tables.py`. Do not overwrite `results/fair_p0/`, `results/fair_p1/`, or `results/fair_p1_baselines/`.
 
 ## Instances
 
