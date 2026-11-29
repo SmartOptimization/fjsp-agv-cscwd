@@ -1,52 +1,56 @@
-# Reproducibility (CSCWD 2027 FJSP–AGV)
+# Reproducibility (CSCWD 2027 FJSP–AGV, TR-LNS v9)
 
-**Stamp:** 2026-11-28 21:37:03 CST Asia/Shanghai — v6 package; official method and EX/mid-size CSVs unchanged from v5; joint screen in `results/fair_v6_screen/` (not adopted)
-**Package:** READY · prefer **named** PDF (2027 anonymity still UNKNOWN)
-**Scope:** how to smoke-run LNS / Exact and where key numbers live. **No EasyChair submit. No PR #1 merge.**
+**Stamp:** 2026-11-29 CST Asia/Shanghai — official tables regenerated from `results/fair_v7*` and `results/fair_v4_baselines/` (algorithm unchanged from v8-final / tag `v8-final`).
+**Package:** prefer the **named** PDF (CSCWD 2027 anonymity still UNKNOWN).
+**Scope:** how to smoke-run the decoder / Exact and where the official numbers live. **No EasyChair submit. No merge of Maxwellabc PR #1. No force-push.**
 
-## Honesty (read first)
+## Honesty
 
-- All reported \(C_{\max}\) are a **self reimplementation** under `src/fjsp_agv/` + `scripts/`.
-- **Not** Han et al. dual-pop official code; **not** Lv et al. DRL rescheduling code. Han is cited for the collaboration idea only; Lv for CSCWD disruption motivation only.
-- Third-party NSGA-II-FJSP-AGVs is a **magnitude check**, labeled as such — not Han official.
-- Deroussi Exact is supplementary **2/10 OPTIMAL** (self reimpl; **no** published-table equality).
-- The proposed algorithm in the current paper is TR-LNS (`tr_lns`: earliest-delivery AGV assignment + job-level route). It does **not** improve on any published IVNDGA value. Jobset08 Layout1 proposed best is 97, not the certified 91 and not the position-based V1 best of 95. Meng 2025 Table VIII and Yao 2025’s 15 proved EX instances remain unread.
-- Most of the mean-RPD reduction from the position-based predecessor (V1: 2.63%/6.36%) to TR-LNS (1.51%/4.20%) is already present when earliest-delivery assignment is used alone (V2: 1.67%/4.23%). The job-route operator is a modest Best-RPD / Layout1 hit-rate edge (V4 vs V2 means 13/2/13, Wilcoxon p=0.4949).
-
-- v5 mid-size (FAST Brandimarte Mk01, Mk02, Mk04, Mk05, Mk07, Mk03; 2 AGVs; 110,000 evaluations; 5 seeds) does not show a clearer job-route edge: unweighted mean of instance means is LNS 289.57, V2 291.10, GA 291.30, V4 292.57 (V4 vs V2 3/0/3, p=0.8438). See `results/fair_v5_midsize/`.
-- A Layout1 screen of bottleneck selection, a stagnation trigger, and a travel-and-processing candidate screen did not beat v4 `tr_lns` (`results/fair_v5_screen/`). Those variants were not adopted; the 28 EX tables were not rerun.
-- The full Meng 2025 paper was not obtained. Do not treat Meng GitHub feasible records as proved optima. A published MkT03 record of 313 did not replay on this parse.
-
+- All reported \(C_{\max}\) come from a **self reimplementation** under `src/fjsp_agv/` + `scripts/`.
+- **Not** official Han et al. dual-population solver code; **not** a reproduction of Jia et al. IVNDGA (the literature column is taken from their Table 6).
+- Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) (maintainer: GitHub user `aslongaslihappy`; accessed 29 Nov. 2026) is an instance-format source and a magnitude check only.
+- Official method is **TR-LNS** = Travel-Aware Route-Reconstruction Large Neighborhood Search, configuration `tr_lns` (earliest-delivery decoder + job-level route reconstruction).
+- Wilcoxon tests in the paper and in `scripts/fjsp_agv_fair_v7_tables.py` / `scripts/fjsp_agv_v9_consistency.py` use `zero_method="pratt"`.
+- Standard deviations in the tables are **sample** standard deviations (\(n-1\)).
+- Meng et al. 2025 is cited from the published abstract and a public supplement (EX72=60, EX84=101). Instance-level Table VIII optimality claims were **not** verified from the full text here; do not treat them as first proofs.
+- Diagnostic route-escape improvements are **not** folded into official tables.
 
 ## Environment
 
-```bash
-# System Python used for the v4 EX runs and the v5 mid-size / screen runs
-python3 -c "import sys,ortools; print(sys.version); print(ortools.__version__)"
-# Box used for the v4 EX paper and the v5 mid-size/screen runs: Python 3.13.5, OR-Tools 9.15.6755, Linux KVM, Intel Xeon, 8 cores at 2.40 GHz, two concurrent workers.
-ROOT=/workspace/fjsp-agv-cscwd
-cd "$ROOT"
-```
-
-Instances: `data/instances/Bilge/`, `data/instances/DeroussiNorre/`, Brandimarte under the same tree (Brandimarte travel under the third-party NSGA parser is a documented defect and was **not** used for mid-size results).
-
-## Official same-budget experiment (v4, 2026-11-28)
-
-This is the study reported in the current paper. Do not overwrite `results/fair_p0/`, `results/fair_p1/`, or `results/fair_p1_baselines/` (v3 archives).
+The official 110k, wall-time, ablation, and mid-size campaigns were run on a Linux KVM virtual machine (Intel Xeon, 8 cores at 2.40 GHz), Python 3.13.5, OR-Tools 9.15.6755, at most two concurrent workers.
 
 ```bash
-ROOT=/workspace/fjsp-agv-cscwd
+PY=python3
+ROOT=.
 cd "$ROOT"
-# Already complete: do not relaunch unless a suite died short of its target (the runner skips completed cells).
-# PYTHONPATH=src python3 scripts/fjsp_agv_fair_v4.py --suite proposed --workers 2 --budget 110000
-#   -> results/fair_v4/           methods tr_lns_dyn (V2) and tr_lns (V4); 560/560, finished 2026-11-28 09:11:43 CST
-# PYTHONPATH=src python3 scripts/fjsp_agv_fair_v4.py --suite ablation_v3 --workers 2 --budget 110000
-#   -> results/fair_p1_ablation/  method tr_lns_route_pos (V3); 280/280, finished 2026-11-28 09:40:10 CST
-# PYTHONPATH=src python3 scripts/fjsp_agv_fair_v4.py --suite baselines --workers 2 --budget 110000
-#   -> results/fair_v4_baselines/ methods ga, lns (dynamic decoder, no job-route); 560/560, finished 2026-11-28 10:50:28 CST
-# V1 is reused from results/fair_p0/ method tj_lns (position-based, no job-route), budget 110000.
-# python3 scripts/fjsp_agv_fair_v4_tables.py
-#   -> docs/ieee-build/fair-v4-tables.tex, fair-v4-discussion.tex, results/fair_v4/summary.md
+PYTHONPATH=src "$PY" tests/test_loader_decoder.py
+# Exact / CP-SAT needs OR-Tools:
+"$PY" -c "import ortools; print(ortools.__version__)"
 ```
 
-Tables I–IV are generated from those CSVs. Do not copy v3 1.60%/5.06% or v3 baseline hits into the v4 paper.
+Instances: `data/instances/`. Formal FAST FJSPT source: https://fastmanufacturingproject.wordpress.com/2019/04/11/fjspt-instances/
+
+## Official studies (already complete — do not relaunch or overwrite)
+
+| Study | Path | Completeness |
+|---|---|---|
+| 28 EX, 110k evals, LNS / V2 / TR-LNS | `results/fair_v7/runs.csv` | 840/840 |
+| Same-decoder GA (reused) | `results/fair_v4_baselines/runs.csv` | 280/280 (GA) |
+| Ablation V1, V3 | `results/fair_v7_ablation/runs.csv` | 560/560 |
+| Same-wall-time, T=7.532256 s, cap 300,000 evals | `results/fair_v7_walltime/runs.csv` | 840/840 |
+| Mid-size FAST Brandimarte, 2 AGVs, 5 seeds | `results/fair_v7_midsize/runs.csv` | 120/120 |
+| Neighbourhood diagnosis (not official tables) | `results/v7_diag/operator-behavior-full.json` | 461 snaps |
+| Fig. 1 witnesses | `results/literature/fig1-dynamic-verified.json` | EX52 job 5 |
+
+Regenerate the consistency report without touching CSVs:
+
+```bash
+/tmp/scipy-venv/bin/python3 scripts/fjsp_agv_v9_consistency.py
+/tmp/scipy-venv/bin/python3 scripts/fjsp_agv_v9_figures.py
+```
+
+Do not overwrite `results/fair_v4*`, `fair_p0`, `fair_p1*`, `fair_v5_*`, `fair_v6_screen`, or `fair_v7*`. Leave PDF archives `docs/ieee-build/archive-2026-11-28-2137-v6/`, `archive-2026-11-29-0219-v7/`, and `archive-2026-11-29-1005-v8/` intact.
+
+## Paper build (v9)
+
+The v9 manuscript is an official IEEEtran conference project compiled with `pdflatex` + `bibtex` (Times/Nimbus Roman body), not tectonic/Latin Modern. Sources live under `docs/ieee-build/wip-v9/` during preparation and are promoted to `docs/ieee-build/cscwd-fjsp-agv-keyrev-named.pdf` only after a 6-page, letter, no-overfull check.

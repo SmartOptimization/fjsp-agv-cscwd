@@ -1,36 +1,69 @@
-# TR-LNS: Travel-aware Large Neighborhood Search with Job-Level Route Reconstruction for FJSP–AGV
+# TR-LNS: Travel-Aware Route-Reconstruction Large Neighborhood Search for FJSP–AGV
 
 Research code accompanying the CSCWD 2027 paper
 
-> *A Travel-Aware Large Neighborhood Search with Job-Level Route Reconstruction for Flexible Job Shop Scheduling with AGVs*
+> *A Travel-Aware Route-Reconstruction Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs*
 
-The proposed method in the paper is **TR-LNS**, the `tr_lns` configuration of LNS v3: a two-layer encoding `(S, M)` with earliest-delivery AGV assignment in the decoder, together with a job-level machine-route neighborhood (probability 0.30, at most 64 routes, every decode charged to the budget). There is no searchable AGV gene in the proposed search.
+The method in the paper is **TR-LNS** (`tr_lns`): a two-layer encoding `(S, M)` with earliest-delivery AGV assignment in the decoder and a job-level machine-route neighbourhood (probability 0.30, at most 64 routes; every decode is charged to the budget). There is no searchable AGV gene. Official results below are from the verified v7/v8 campaigns (identical algorithm); they were regenerated from the raw CSVs for the v9 manuscript.
 
-The computational study in the current 6-page manuscript is a **same-budget** comparison: 110,000 decoder evaluations, ten seeds `{1,...,9,42}`, on all 28 EX instances (7 jobsets × 4 layouts). GA and conventional LNS use the same earliest-delivery decoder and do not use the job-level route operator. A 2×2 ablation on all 28 instances compares position vs earliest-delivery assignment and the presence or absence of job-level routes. Raw official EX runs remain in `results/fair_v4/` (V2 `tr_lns_dyn` and V4 `tr_lns`) and `results/fair_v4_baselines/` (GA, LNS). V3 (`tr_lns_route_pos`) is in `results/fair_p1_ablation/`. The position-based predecessor V1 is reused from `results/fair_p0/` method `tj_lns` (filter `budget==110000`). The v3 archives `results/fair_p1/` and `results/fair_p1_baselines/` were not overwritten and are not the official numbers. After a null Layout1 screen (`results/fair_v5_screen/`), the official method remains verified v4 `tr_lns`; the 28×10 EX tables were not rerun. Mid-size FAST Brandimarte results (six instances, 2 AGVs, 110,000 evaluations, 5 seeds) are in `results/fair_v5_midsize/`.
+Ablation names used in the paper:
 
-Headline results vs Jia et al. 2025 IVNDGA: TR-LNS best/mean RPD 1.51% (4.20%), or 1.57% (4.26%) with EX72=60; 0 better, 17 ties, 11 worse. Layout1 hits: TR-LNS 23/70, conventional LNS 18/70, GA 10/70 (all 6/7 instances). Jobset08 Layout1 proposed best is 97 (position-based V1 was 95); the certified 91 is not hit. Most of the mean-RPD gain from V1 (2.63%/6.36%) to V4 is already present in V2 (1.67%/4.23%); the job-route operator is a modest Best-RPD / Layout1 hit-rate edge (V4 vs V2 means 13/2/13, Wilcoxon p=0.4949).
+| Label in tables | Meaning |
+|---|---|
+| GA | Genetic algorithm, same earliest-delivery decoder, no route operator |
+| Conventional LNS / LNS | LNS shell, earliest-delivery, no job-level route reconstruction |
+| V1 = TR-LNS (POS, NR) | Position-based vehicle assignment, no job-level route reconstruction |
+| V2 = TR-LNS (ED, NR) | Earliest-delivery, no job-level route reconstruction |
+| V3 = TR-LNS (POS, JR) | Position-based assignment with the job-level route operator |
+| V4 = TR-LNS | Official method: earliest-delivery and job-level route reconstruction |
 
-This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Meng 2025 Table VIII and Yao 2025’s list of 15 proved EX instances were not read.
+## Official headlines (28 EX instances, 10 seeds `{1,…,9,42}`)
 
-The compiled 6-page named PDF (CreationDate 2026-11-28 21:37:03 CST Asia/Shanghai, md5 `5f8a67423a395b7c9814d199ef17183f`) is in `docs/ieee-build/` and `docs/submission-package/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). See `docs/camera-ready-delta-2026-11-28-v6.md`. The v5 14:31 CST build (md5 `bb4e55a4ce7482eff1ea85369b4412a3`) is archived at `docs/ieee-build/archive-2026-11-28-1431-v5/`.
+Same evaluation budget of 110,000 decoder evaluations, unweighted RPD versus Jia et al. 2025 IVNDGA Table 6 (EX72 still 61 in the primary column; a later published feasible record of 60 is reported as a sensitivity):
+
+| Method | Best RPD | Mean RPD | Hits | Layout1 hits | Mean wall |
+|---|---:|---:|---:|---:|---:|
+| GA | 2.11% | 7.12% | 25/280 | 10/70 | 11.50 s |
+| Conventional LNS | 1.86% | 4.58% | 54/280 | 21/70 | 10.43 s |
+| V2 = TR-LNS (ED, NR) | 1.94% | 4.54% | 51/280 | 23/70 | 7.66 s |
+| **TR-LNS** | **1.83%** | **4.48%** | **49/280** | **22/70** | **7.53 s** |
+
+TR-LNS ties 13/28 IVNDGA bests (0 better, 15 worse). Jobset07 Layout1 best is 82, not the certified 81. Jobset08 Layout1 best is 97 (certified 91 is not hit). Wilcoxon signed-rank tests use Pratt's zero handling on the 28 instance means: TR-LNS vs LNS 14/1/13, *p*=0.308; vs V2 15/2/11, *p*=0.105; jobset-grouped vs LNS *p*=0.258. Do not claim overall superiority over conventional LNS.
+
+Under a common target runtime *T*=7.532256 s (the official TR-LNS mean wall) and a 300,000-evaluation cap (the official 110k cap is not the stop rule here):
+
+| Method | Best / Mean RPD | Hits | Mean wall | Mean evals |
+|---|---:|---:|---:|---:|
+| LNS | 1.86% / 4.48% | 56/280 | 7.851 s | 116066 |
+| V2 | 1.85% / 4.48% | 54/280 | 7.743 s | 113822 |
+| TR-LNS | 1.67% / 4.36% | 59/280 | 7.740 s | 113711 |
+
+Wall-time TR-LNS vs V2 is *p*=0.042 (Pratt; would be 0.056 with Wilcox zeros). This is limited evidence; jobset-grouped tests are not significant. Actual mean walls overshoot *T* by about 0.21 s (V2, TR-LNS) and 0.32 s (LNS). No run reached the 300k cap.
+
+Mid-size FAST Brandimarte (six instances, two AGVs, 5 seeds), unweighted mean ND: LNS 0.50%, TR-LNS 1.44%, V2 1.85%, GA 2.57%. Two Mk03 LNS seeds took about 290 s and inflate the LNS mean wall.
+
+This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Jia Table 6 remains the primary literature column. Meng et al. 2025 is cited from the published abstract and a public supplement (EX72=60 and EX84=101, the latter already equal to Jia); instance-level Table VIII optimality claims were not independently verified from the full text here.
+
+The compiled 6-page named PDF of the current manuscript is in `docs/ieee-build/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). Frozen tags: `v8-final` (commit `2c9e1f4`) and, after the v9 package is frozen, `v9`. See `docs/camera-ready-delta-2026-11-29-v9.md` once issued.
 
 ## Layout
 
-- `src/fjsp_agv/` — instance loader, travel-aware decoder (position / operation / dynamic AGV modes), GA, LNS v1–v3 (proposed path is dynamic + job-route), later intensifiers, CP-SAT model
-- `scripts/` — protocol runners (`fjsp_agv_fair_v4.py`, `fjsp_agv_fair_v4_tables.py`, `fjsp_agv_fair_v5.py`, `fjsp_agv_fair_v5_summarize.py`, archives `fjsp_agv_fair_p0.py` / `fjsp_agv_fair_p1.py`), Exact certificates, and post-protocol experiments
+- `src/fjsp_agv/` — instance loader, travel-aware decoder (position / operation / dynamic AGV modes), GA, LNS v1–v3 (official path is dynamic + job-route), later intensifiers, CP-SAT model, independent feasibility checker (`checker.py`)
+- `scripts/` — protocol runners (`fjsp_agv_fair_v7.py` and table/diagnosis/figure scripts). Do not run `fjsp_agv_fair_v7_tables.py` without arguments; it can overwrite discussion TeX.
 - `tests/test_loader_decoder.py` — loader and decoder sanity checks
-- `data/instances/` — Bilge / Brandimarte / supplementary Deroussi–Norre text; see `data/README.md` for provenance
-- `results/fair_v4/` — V2 (`tr_lns_dyn`) and proposed V4 (`tr_lns`), 110k / 10-seed (official 28 EX tables)
-- `results/fair_v4_baselines/` — same-decoder GA and conventional LNS, 110k / 10-seed
-- `results/fair_v5_midsize/` — FAST Brandimarte mid-size (Mk01, Mk02, Mk04, Mk05, Mk07, Mk03), 2 AGVs, 110k / 5 seeds
-- `results/fair_v5_screen/` — Layout1 flag screen (not adopted)
-- `results/fair_v6_screen/` — mixed-set joint route-and-sequence screen (not adopted)
-- `results/fair_p1_ablation/` — V3 (`tr_lns_route_pos`), 110k / 10-seed
-- `results/fair_p0/` — position-based V1 archive (`tj_lns`, filter `budget==110000`)
-- `results/fair_p1/`, `results/fair_p1_baselines/` — v3 archives, not the v4 official numbers
-- `docs/ieee-build/` — current 6-page named and blind PDF/LaTeX, `fair-v5-tables.tex`, and `fair-v5-discussion.tex`
+- `data/instances/` — Bilge / Brandimarte / supplementary Deroussi–Norre text; see `data/README.md` for provenance. Formal FAST source: https://fastmanufacturingproject.wordpress.com/2019/04/11/fjspt-instances/
+- `results/fair_v7/` — official 28 EX, 110k evaluations: LNS, V2 (`tr_lns_dyn`), TR-LNS (`tr_lns`), 840/840
+- `results/fair_v4_baselines/` — same-decoder GA (reused), 280/280
+- `results/fair_v7_ablation/` — V1 (`tr_lns_pos`) and V3 (`tr_lns_route_pos`), 560/560
+- `results/fair_v7_walltime/` — same-wall-time comparison, 840/840
+- `results/fair_v7_midsize/` — FAST Brandimarte mid-size, 120/120
+- `results/v7_diag/` — neighbourhood-behaviour diagnosis (not official tables)
+- `results/literature/` — Fig. 1 witnesses
+- `docs/ieee-build/` — current 6-page named and blind PDF/LaTeX; archives of v6/v7/v8 must be left intact
 - `docs/submission-package/` — submission zips (prefer named)
 - `REPRODUCIBILITY.md` — smoke commands and honesty notes
+
+Do **not** overwrite official CSVs in `results/fair_v4*`, `fair_p0`, `fair_p1*`, `fair_v5_*`, `fair_v6_screen`, or `fair_v7*`.
 
 ## Quick start
 
@@ -38,14 +71,6 @@ The compiled 6-page named PDF (CreationDate 2026-11-28 21:37:03 CST Asia/Shangha
 python -m pip install -r requirements.txt   # only required for Exact / OR-Tools
 PYTHONPATH=src python tests/test_loader_decoder.py
 ```
-
-Do not relaunch the completed 110k EX studies; the official EX CSVs are complete and were not overwritten for v5. Mid-size and screen CSVs are under `results/fair_v5_*`. Do not overwrite `results/fair_v4*`, `results/fair_p0/`, or `results/fair_p1*`.
-
-## Instances
-
-Public FAST tables: https://fastmanufacturingproject.wordpress.com/2019/04/11/fjspt-instances/
-
-The files in this repository are the third-party NSGA-II copies that we actually ran, checked against those FAST/Kumar tables. See `data/README.md`.
 
 ## License
 

@@ -751,7 +751,8 @@ def _run_lns_v3_body(inst: FJSPAGVInstance, cfg: LNS3Config) -> LNSResult:
             history.append(best_c); _snap(cfg, kind="incumbent", cmax=best_c, chrom=best, evaluations=evaluations)
             pool = _pool_insert(pool, best_c, best, pool_cap)
 
-        _snap(cfg, kind="final", cmax=best_c, chrom=best, evaluations=evaluations)
+    # Always persist the final incumbent for diagnosis, even when leftover == 0.
+    _snap(cfg, kind="final", cmax=best_c, chrom=best, evaluations=evaluations)
     _ = critical_operations(_eval_sched(inst, best))
     return LNSResult(
         best_cmax=float(best_c),

@@ -1,3 +1,15 @@
+# v9-final (2026-11-29 14:57 CST Asia/Shanghai)
+
+Official IEEEtran conference project compiled with **pdflatex + bibtex** (not tectonic). Body font: NimbusRomNo9L (Times). Letter, 6 pages, no `\enlargethispage`, no Overfull boxes.
+
+- Named: `cscwd-fjsp-agv-keyrev-named.pdf`  CreationDate 2026-11-29 14:57:27 CST, md5 `3330b2f6cf3135033ab42ec6162ae917`
+- Blind: `cscwd-fjsp-agv-keyrev-blind.pdf`  CreationDate 2026-11-29 14:57:28 CST, md5 `6865c6cea7be42713d66aa2da7c48469`
+- Sources: `docs/ieee-build/wip-v9/` (class IEEEtran 1.8b, `references.bib`, `fair-v9-tables.tex`, figures)
+- Official method unchanged (v8 TR-LNS). Official CSVs not overwritten.
+- Archives: `archive-2026-11-29-1457-v9/`. Leave v6/v7/v8 archives intact.
+
+---
+
 # IEEE conference PDF build (CSCWD freeze)
 
 **Measured 2026-11-29 10:05:30 CST Asia/Shanghai — 6-page v8-final submission package (data consistency; Algorithm 2 and wall-time documentation; Neighborhood Behavior Analysis; Fig. 2 removed; public repo URL restored; Grok Bot acknowledgment kept). Official algorithm unchanged.**
