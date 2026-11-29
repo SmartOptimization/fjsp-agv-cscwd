@@ -1,0 +1,151 @@
+\subsection{Comparison with Existing Algorithms}
+\label{sec:compare}
+Table~\ref{tab:all28} summarises the genetic algorithm, conventional LNS, and TR-LNS on all 28 EX instances under a common evaluation budget and the same decoder.
+
+\begin{table}[!t]
+\centering
+\caption{All 28 EX instances, $110{,}000$ evaluations, same decoder. RPD is versus the 28 IVNDGA values. Hits are instance-seed pairs matching the IVNDGA value, out of 280.}
+\label{tab:all28}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Mean std & Time (s) & Hits \\
+\midrule
+GA & 2.11\% & 7.12\% & 2.59 & 11.50 & 25/280 \\
+LNS & 1.86\% & 4.58\% & 1.45 & 10.43 & 54/280 \\
+TR-LNS & 1.83\% & 4.48\% & 1.43 & 7.53 & 49/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:all28} reports best/mean RPD $1.83\%$/$4.48\%$ for TR-LNS, $1.86\%$/$4.58\%$ for LNS, and $2.11\%$/$7.12\%$ for GA. On Layout1, GA and LNS each match $6$ of $7$ CP-SAT optima and TR-LNS matches $5$ (Jobset07 best $82$, not $81$), with hits $10$, $21$, and $22$ of $70$. A Wilcoxon test on the 28 instance means is not significant versus LNS ($p=0.308$, $14$/$1$/$13$; jobset-grouped $p=0.258$). No method reaches the certified $91$ of Jobset08 or improves on a published IVNDGA value.
+
+\subsection{Same-Wall-Time Comparison}
+\label{sec:wall}
+A labelled same-wall-time comparison, kept separate from Table~\ref{tab:all28}, uses the same algorithms and decoder with target $T=7.532256$\,s, the official TR-LNS mean wall under the $110{,}000$-evaluation protocol. The timer starts at the beginning of each run, including the conventional-LNS prefix, and is checked before the warm-start loop, before elite diversification, and at the start of each later iteration, but not inside a ruin or repair, so a run may overshoot $T$. The official $110{,}000$-evaluation cap is not the stopping rule; a cap of $300{,}000$ evaluations also applies, but no run reached it. Table~\ref{tab:wall} reports the actual mean walls and evaluation counts.
+
+\begin{table}[!t]
+\centering
+\caption{Same-wall-time comparison, target $T=7.53$\,s, evaluation cap $300{,}000$. RPD is versus the 28 IVNDGA values. Hits are out of 280.}
+\label{tab:wall}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Hits & Wall (s) & Evals \\
+\midrule
+LNS & 1.86\% & 4.48\% & 56/280 & 7.851 & $116{,}066$ \\
+V2 & 1.85\% & 4.48\% & 54/280 & 7.743 & $113{,}822$ \\
+TR-LNS & 1.67\% & 4.36\% & 59/280 & 7.740 & $113{,}711$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean overshoot is about $0.21$\,s for V2 and TR-LNS and $0.32$\,s for LNS. Because $T$ equals the official TR-LNS mean wall, cheaper instances receive more than $110{,}000$ evaluations and slower ones receive fewer (correlation $-0.90$ with official mean wall). This reallocation, not a change of algorithm, explains the lower mean RPD. The Wilcoxon test versus LNS is not significant ($p=0.277$, $15$/$1$/$12$). The result versus V2 ($p=0.042$, $17$/$4$/$7$) is limited evidence: jobset-grouped tests are not significant ($p=0.352$ and $p=0.227$), and the comparisons are not corrected for multiplicity or instance correlation. These results do not support overall superiority over conventional LNS.
+
+\subsection{Ablation Study}
+\label{sec:abl}
+Table~\ref{tab:abl} separates earliest-delivery assignment from job-level route reconstruction. All four variants use the same LNS shell under the corrected rules of Section~\ref{sec:method}.
+
+\begin{table}[!t]
+\centering
+\caption{$2\times 2$ ablation on all 28 EX instances ($110{,}000$ evaluations, 10 seeds). V1 is position-based without routes; V2 adds earliest-delivery assignment; V3 adds routes on the position-based decoder; V4 is TR-LNS. Hits (L1) are Layout1 runs matching the CP-SAT optimum, out of 70.}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Variant & Dyn. & Route & Best RPD & Mean RPD & Time (s) & L1 hits \\
+\midrule
+V1 & No & No & 2.81\% & 6.84\% & 10.18 & 9/70 \\
+V2 & Yes & No & 1.94\% & 4.54\% & 7.66 & 23/70 \\
+V3 & No & Yes & 2.69\% & 6.54\% & 7.41 & 16/70 \\
+V4 & Yes & Yes & 1.83\% & 4.48\% & 7.53 & 22/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to V1, V4 improves all $28$ instance means (Wilcoxon $p=1.87\times 10^{-6}$). Most of the mean-RPD reduction is already present in V2. Versus V2, V4 means are mixed $15$/$2$/$11$ ($p=0.105$), and Layout1 hits are similar ($22$ versus $23$ of $70$). The route operator is not the main source of the drop from V1 to V4.
+
+\subsection{Results on 28 Instances}
+\label{sec:all28}
+Table~\ref{tab:jia} places TR-LNS next to the published IVNDGA values, which remain the primary literature column.
+
+\begin{table}[!t]
+\centering
+\caption{Twenty-eight EX instances. MILP and IVNDGA are published values~\cite{b11,b12}. TR-LNS uses $110{,}000$ evaluations and 10 seeds. Hits are against the IVNDGA value.}
+\label{tab:jia}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Inst. & MILP & IVNDGA & Best & Mean & Std & Hits \\
+\midrule
+EX11 & 70 & 70 & 70 & 70.80 & 1.23 & 5/10 \\
+EX21 & --- & 74 & 74 & 75.80 & 1.87 & 3/10 \\
+EX41 & --- & 72 & 72 & 72.30 & 0.48 & 7/10 \\
+EX51 & 59 & 59 & 59 & 60.20 & 1.32 & 4/10 \\
+EX71 & --- & 81 & 82 & 82.70 & 1.25 & 0/10 \\
+EX81 & --- & 91 & 97 & 99.60 & 1.51 & 0/10 \\
+EX91 & --- & 82 & 82 & 83.40 & 1.17 & 3/10 \\
+EX12 & 56 & 56 & 57 & 59.50 & 1.08 & 0/10 \\
+EX22 & 61 & 61 & 63 & 63.80 & 0.79 & 0/10 \\
+EX42 & --- & 56 & 56 & 59.40 & 1.84 & 1/10 \\
+EX52 & 47 & 47 & 48 & 49.90 & 0.99 & 0/10 \\
+EX72 & --- & 61$^{\dagger}$ & 63 & 66.50 & 1.51 & 0/10 \\
+EX82 & --- & 80 & 84 & 86.20 & 1.75 & 0/10 \\
+EX92 & 69 & 69 & 71 & 72.30 & 1.34 & 0/10 \\
+EX13 & 62 & 62 & 62 & 62.60 & 0.70 & 5/10 \\
+EX23 & --- & 67 & 67 & 68.60 & 1.43 & 2/10 \\
+EX43 & --- & 61 & 62 & 64.00 & 2.00 & 0/10 \\
+EX53 & 52 & 52 & 52 & 53.60 & 1.26 & 3/10 \\
+EX73 & --- & 66 & 69 & 71.80 & 1.62 & 0/10 \\
+EX83 & --- & 84 & 88 & 90.70 & 1.83 & 0/10 \\
+EX93 & --- & 73 & 74 & 76.00 & 1.83 & 0/10 \\
+EX14 & 78 & 78 & 78 & 78.20 & 0.63 & 9/10 \\
+EX24 & --- & 84 & 84 & 86.20 & 1.23 & 2/10 \\
+EX44 & --- & 80 & 80 & 82.20 & 1.81 & 2/10 \\
+EX54 & 64 & 64 & 67 & 68.70 & 1.34 & 0/10 \\
+EX74 & --- & 94 & 96 & 98.70 & 2.31 & 0/10 \\
+EX84 & --- & 101 & 107 & 109.80 & 2.10 & 0/10 \\
+EX94 & --- & 87 & 87 & 89.40 & 1.78 & 3/10 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize $^{\dagger}$Jia et al.\ report 61; a later published feasible record of 60 appears in a public supplement of Meng et al.~\cite{b17} and was replayed as feasible on the files used here.} \\
+\end{tabular}
+\end{table}
+
+The best TR-LNS value equals the published figure on $13$ of $28$ instances and never improves on it. If EX72 uses the later published record of $60$~\cite{b17}, the best (mean) RPD becomes $1.89\%$ ($4.55\%$). The gap is largest on Jobset08 ($97$, $84$, $88$, and $107$ versus $91$, $80$, $84$, and $101$).
+
+\subsection{Mid-size FAST Instances}
+\label{sec:mid}
+Six FAST Brandimarte~\cite{b6} extensions (Mk01, Mk02, Mk04, Mk05, Mk07, and Mk03; 55--150 operations) were run with the original processing files, the matching travel matrix, two assumed AGVs, and seeds $\{1,\ldots,5\}$. Mk06 and Mk08--Mk10 were left for later work. The comparison is intra-method.
+
+\begin{table}[!t]
+\centering
+\caption{FAST Brandimarte extensions, $110{,}000$ evaluations, five seeds, two AGVs. Entries are best/mean makespan. Time is mean runtime (s). ND is the unweighted mean of per-instance normalized deviations from the best mean among the four methods.}
+\label{tab:mid}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lrr cccc}
+\toprule
+Inst. & Ops & $m$ & GA & LNS & V2 & TR-LNS \\
+\midrule
+Mk01 & 55 & 6 & 189/196.4 & 187/195.0 & 187/195.0 & 187/195.0 \\
+Mk02 & 58 & 6 & 146/153.6 & 131/141.4 & 132/144.2 & 137/142.6 \\
+Mk04 & 90 & 8 & 267/276.0 & 278/282.8 & 278/284.8 & 278/284.0 \\
+Mk05 & 106 & 4 & 336/344.6 & 324/343.4 & 328/342.6 & 328/346.2 \\
+Mk07 & 100 & 5 & 325/342.8 & 316/325.0 & 316/332.2 & 316/327.4 \\
+Mk03 & 150 & 8 & 410/434.4 & 413/435.8 & 428/450.6 & 421/448.0 \\
+\midrule
+Time (s) & & & 44.5 & 61.9 & 47.5 & 48.5 \\
+ND (\%) & & & 2.57 & 0.50 & 1.85 & 1.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mid} shows no consistent improvement of the route operator on larger instances. Conventional LNS has the lowest unweighted mean ND ($0.50\%$), then TR-LNS ($1.44\%$), V2 ($1.85\%$), and GA ($2.57\%$). Two Mk03 LNS seeds required about $290$\,s and raise the LNS mean runtime. A preliminary joint neighbourhood was not adopted.
+
+\subsection{Neighborhood Behavior Analysis}
+\label{sec:diag}
+A diagnostic study, charged outside the official comparison budget, examined official TR-LNS and V2 snapshots of kinds \emph{incumbent} and \emph{final}. Identical $(S,M,C_{\max})$ records are collapsed within each run file, yielding $461$ snapshots: $239$ from TR-LNS ($193$ of $280$ seeds) and $222$ from V2 ($182$ of $280$ seeds). A file is missing only when a run used the entire $110{,}000$-evaluation budget, so the post-loop final snapshot (written only when leftover evaluations remain) was not recorded and no intermediate incumbent was written. All $28$ instances appear, with uneven samples ($8$--$23$ snapshots from $5$--$10$ seeds); $420$ of the $461$ chromosomes are unique $(S,M)$ assignments and $41$ appear under both methods. The single-operation test enumerates every eligible machine reassignment of every operation. Of the $461$ snapshots, $455$ ($98.7\%$) have no improving single-operation neighbour; this rate describes recorded incumbents and finals, not the whole FJSP--AGV space. For each of those $455$ local optima, a bounded search enumerated machine routes of every job, sampling at most $64$ routes when a job's Cartesian product exceeded that cap; failure under the cap does not prove that no improving route exists. A multi-operation route improved $6$ snapshots ($1.32\%$), always by one makespan unit (TR-LNS: Jobset05 Layout1 seed~$5$ and Jobset07 Layout4 seed~$9$; V2: Jobset04 Layout2 seed~$7$, Jobset05 Layout2 seed~$4$, Jobset07 Layout4 seed~$9$, and Jobset09 Layout3 seed~$9$). The two Jobset07 Layout4 records are from distinct method files; these diagnostic improvements are not folded into the official tables.

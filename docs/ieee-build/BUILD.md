@@ -1,5 +1,41 @@
 # IEEE conference PDF build (CSCWD freeze)
 
+**Measured 2026-11-29 10:05:30 CST Asia/Shanghai — 6-page v8-final submission package (data consistency; Algorithm 2 and wall-time documentation; Neighborhood Behavior Analysis; Fig. 2 removed; public repo URL restored; Grok Bot acknowledgment kept). Official algorithm unchanged.**
+
+## Output
+- Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
+- Source of truth: `cscwd-fjsp-agv-keyrev-named.tex` plus `fair-v8-tables.tex`. Named and freeze are identical; blind differs only in the author block.
+- The v7 02:19 CST 6-page build (md5 `317e8fe7e58d22b4d7d58203b4be3776` / `5920ab6d92d7fc67db367fdb6d4fc7e3`) is archived at `docs/ieee-build/archive-2026-11-29-0219-v7/` and must **not** be overwritten.
+- The v6 21:37 CST 6-page build (md5 `5f8a67423a395b7c9814d199ef17183f` / `26bd10c1fdd600d4cb8d67a375e3fb7f`) is archived at `docs/ieee-build/archive-2026-11-28-2137-v6/` and must **not** be overwritten.
+- Class: local `IEEEtran.cls` (V1.8b conference). Engine: tectonic 0.15.0.
+- `\enlargethispage` is **not** used. Final compiles had **no Overfull** boxes.
+
+## Page count
+- **6 pages**, letter, IEEEtran conference, including references and the Acknowledgment.
+- Named PDF: CreationDate 2026-11-29 10:05:30 CST, md5 `55d6bbce5bab15b88559d7ded6973e7f`.
+- Blind PDF: CreationDate 2026-11-29 10:05:46 CST, md5 `2027a1a6a8b3e6068c4bc6096d9476f0`.
+
+## Official method
+- Official method remains `tr_lns`. No algorithm change in v8. Public repo: https://github.com/SmartOptimization/fjsp-agv-cscwd tag `v8-final`.
+- Wilcoxon signed-rank tests in the paper and scripts use Pratt's zero handling.
+
+## Build (WIP first)
+```
+cd docs/ieee-build/wip-v8
+cp ../cscwd-fjsp-agv-keyrev-named.tex ../fair-v8-tables.tex ../IEEEtran.cls .
+# create blind by replacing the author block only
+tectonic -X compile cscwd-fjsp-agv-keyrev-named.tex
+tectonic -X compile cscwd-fjsp-agv-keyrev-blind.tex
+pdfinfo cscwd-fjsp-agv-keyrev-named.pdf   # expect Pages: 6, letter
+```
+
+---
+
+
+<!-- previous BUILD history follows -->
+
+# IEEE conference PDF build (CSCWD freeze)
+
 **Measured 2026-11-29 02:19:57 CST Asia/Shanghai — 6-page v7 FINAL submission candidate (correctness fixes applied; official 28 EX / ablation / mid-size / wall-time rerun into `results/fair_v7*`; Grok Bot acknowledgment restored; comparison figure added)**
 
 ## Output

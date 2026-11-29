@@ -177,7 +177,7 @@ def pairwise_vs(by, a, b):
             return float("nan")
         # alternative: xs < ys  =>  differences xs-ys are negative
         try:
-            res = wilcoxon(d, alternative="less", zero_method="wilcox")
+            res = wilcoxon(d, alternative="less", zero_method="pratt")
             return float(res.pvalue)
         except ValueError:
             return float("nan")
