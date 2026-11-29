@@ -60,6 +60,8 @@ class FairConfig:
     agv_mode: str = "position"  # position | operation | dynamic
     use_job_route: bool = False
     job_route_prob: float = 0.30
+    # Optional wall-clock limit (seconds). None = evaluation budget only.
+    max_wall_s: float | None = None
 
 
 @dataclass
@@ -77,20 +79,35 @@ class FairResult:
 
 
 class _Budget:
-    def __init__(self, limit: int, agv_mode: str = "position") -> None:
+    def __init__(
+        self,
+        limit: int,
+        agv_mode: str = "position",
+        max_wall_s: float | None = None,
+        t0: float | None = None,
+    ) -> None:
         self.limit = int(limit)
         self.used = 0
         self.agv_mode = agv_mode
         self.last_score = None
+        self.max_wall_s = max_wall_s
+        self.t0 = time.perf_counter() if t0 is None else t0
+
+    def wall_left(self) -> bool:
+        if self.max_wall_s is None:
+            return True
+        return (time.perf_counter() - self.t0) < self.max_wall_s
 
     def remaining(self) -> int:
+        if not self.wall_left():
+            return 0
         return self.limit - self.used
 
     def allow(self, n: int = 1) -> bool:
-        return self.used + n <= self.limit
+        return self.wall_left() and self.used + n <= self.limit
 
     def ev(self, inst: FJSPAGVInstance, chrom: Chromosome) -> float | None:
-        if self.used >= self.limit:
+        if not self.wall_left() or self.used >= self.limit:
             return None
         self.used += 1
         sc = _eval(inst, chrom, self.agv_mode)
@@ -572,8 +589,13 @@ def _run_lns(inst: FJSPAGVInstance, cfg: FairConfig, bud: _Budget, rng: random.R
 def run_fair(inst: FJSPAGVInstance, config: FairConfig | None = None) -> FairResult:
     cfg = config or FairConfig()
     rng = random.Random(cfg.seed)
-    bud = _Budget(cfg.max_evaluations, agv_mode=cfg.agv_mode)
     t0 = time.perf_counter()
+    bud = _Budget(
+        cfg.max_evaluations,
+        agv_mode=cfg.agv_mode,
+        max_wall_s=cfg.max_wall_s,
+        t0=t0,
+    )
     if cfg.method == "ga":
         best, best_c, history, _pop = _run_ga(inst, cfg, bud, rng)
         result = FairResult(

@@ -44,7 +44,12 @@ Mid-size FAST Brandimarte (six instances, two AGVs, 5 seeds), unweighted mean ND
 
 This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Jia Table 6 remains the primary literature column. Meng et al. 2025 is cited from the published abstract and a public supplement (EX72=60 and EX84=101, the latter already equal to Jia); instance-level Table VIII optimality claims were not independently verified from the full text here.
 
-The compiled 6-page named PDF of the current manuscript is in `docs/ieee-build/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). Frozen tags: `v8-final` (commit `2c9e1f4`) and, after the v9 package is frozen, `v9`. See `docs/camera-ready-delta-2026-11-29-v9.md` once issued.
+The compiled 6-page named PDF of the current manuscript is in `docs/ieee-build/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). Frozen tags: [`v8-final`](https://github.com/SmartOptimization/fjsp-agv-cscwd/tree/v8-final) (commit `2c9e1f4`) and [`v9`](https://github.com/SmartOptimization/fjsp-agv-cscwd/releases/tag/v9) (commit `61cfd75`; also [tree/v9](https://github.com/SmartOptimization/fjsp-agv-cscwd/tree/v9)). See `docs/camera-ready-delta-2026-11-29-v9.md`.
+
+Because the 6-page PDF no longer includes the 28-instance detail table or the EX52 route-reconstruction figure, those materials live in the repository:
+
+- Per-instance official EX results: [`docs/v9-notes/table-iv-per-instance.tex`](docs/v9-notes/table-iv-per-instance.tex) and [`docs/v9-notes/table-iv-cells.json`](docs/v9-notes/table-iv-cells.json)
+- EX52 numerical example (matrix, Gantts, chromosomes, scripts): [`docs/v10-notes/ex52-route-example.md`](docs/v10-notes/ex52-route-example.md) and `results/literature/fig1-dynamic-verified.json`
 
 ## Layout
 

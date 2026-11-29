@@ -263,6 +263,10 @@ def decode(
 
     info = critical_operations(sched)
     sched.critical_globals = info.critical_globals
+    # Opt-in trajectory hook (no-op unless record_traj is active). Does not
+    # change the returned schedule or touch the RNG.
+    from .traj import observe_cmax
+    observe_cmax(sched.cmax)
     return sched
 
 
