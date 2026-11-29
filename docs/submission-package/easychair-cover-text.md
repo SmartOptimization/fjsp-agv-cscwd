@@ -1,6 +1,6 @@
 # EasyChair cover / paste text (NOT submitted)
 
-**Prepared:** 2026-11-29 02:19:57 CST Asia/Shanghai — v7 6-page FINAL submission candidate (named md5 `317e8fe7e58d22b4d7d58203b4be3776`); draft only, **not submitted**
+**Prepared:** 2026-11-29 CST Asia/Shanghai — v9 verified PDFs (named md5 `3330b2f6cf3135033ab42ec6162ae917`, CreationDate 2026-11-29 14:57:27 CST; blind md5 `6865c6cea7be42713d66aa2da7c48469`, 14:57:28 CST). Draft only, **not submitted**.
 **Action:** paste into EasyChair only when the author chooses — **do not submit from the bot**.
 
 ---
@@ -13,13 +13,13 @@ CSCWD 2027 official pages remain silent on anonymity. CSCWD 2026 was single-blin
 
 ## Title (paste)
 
-A Travel-Aware Large Neighborhood Search with Job-Level Route Reconstruction for Flexible Job Shop Scheduling with AGVs
+A Travel-Aware Route-Reconstruction Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs
 
 ---
 
 ## Abstract (paste)
 
-The flexible job shop scheduling problem with automated guided vehicles (FJSP--AGV) involves interdependent decisions on operation sequencing, machine selection, and material transportation. Changing the machine of a single operation may be ineffective because consecutive operations of a job are coupled through their transportation requirements. This paper proposes a travel-aware large neighborhood search (TR-LNS) that reconstructs the machine route of a selected job. Candidate routes are evaluated using a deterministic decoder with earliest-delivery vehicle assignment. A numerical example demonstrates that the proposed neighborhood can escape a local optimum with respect to single-operation machine reassignment. Computational experiments on 28 benchmark instances show that TR-LNS achieves an average relative percentage deviation of $4.48\%$ from published reference values, compared with $4.58\%$ for conventional large neighborhood search and $7.12\%$ for a genetic algorithm under the same evaluation budget. Further experiments on six larger instances and an ablation study reveal that earliest-delivery assignment accounts for most of the improvement, while job-level route reconstruction provides modest additional benefits on the smaller instances. Source code and benchmark data are provided to facilitate reproducibility.
+The flexible job shop scheduling problem with automated guided vehicles (FJSP–AGV) involves interdependent decisions on operation sequencing, machine selection, and material transportation. Changing the machine of a single operation may be ineffective because consecutive operations of a job are coupled through their transportation requirements. This paper proposes a travel-aware route-reconstruction large neighborhood search (TR-LNS) for the flexible job shop scheduling problem with automated guided vehicles. The method reconstructs the machine route of a selected job. Candidate routes are evaluated using a deterministic decoder with earliest-delivery vehicle assignment. A numerical example demonstrates that the proposed neighborhood can escape a local optimum with respect to single-operation machine reassignment. Experiments on 28 benchmark instances yield a mean relative percentage deviation of 4.48% from published reference values, compared with 4.58% for conventional large neighborhood search and 7.12% for a genetic algorithm under the same evaluation budget. Under a common target runtime, TR-LNS achieves a mean deviation of 4.36%, compared with 4.48% for both the conventional LNS and its variant without route reconstruction. Ablation experiments and tests on six larger instances show that earliest-delivery assignment accounts for most of the improvement, whereas the additional benefits of job-level route reconstruction are modest and instance-dependent. Source code and benchmark data are provided to facilitate reproducibility.
 
 ---
 

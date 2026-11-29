@@ -29,3 +29,5 @@ Given the deadline and the need to freeze a correct 6-page Times PDF, CTR, a Jia
 ## Package
 
 Named and blind 6-page letter PDFs, freeze copies byte-identical, v9 archive, slim/fat zips, this delta, data-consistency and bibliography reports. ff-only push; tag `v9` after the package is on `origin/main`.
+
+Packaging-only follow-up: submission-package README, SUBMIT-CHECKLIST, easychair-metadata, and easychair-cover-text were corrected after parent review; the verified v9 PDFs and tag v9 were not changed.
