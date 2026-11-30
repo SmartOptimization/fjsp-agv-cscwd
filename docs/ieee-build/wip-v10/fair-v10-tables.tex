@@ -19,11 +19,7 @@ TR-LNS & 1.83\% & 4.48\% & 1.43 & 7.53 & 49/280 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:all28} reports best/mean RPD $1.83\%$/$4.48\%$ for TR-LNS, $1.86\%$/$4.58\%$ for LNS, and $2.11\%$/$7.12\%$ for GA. On Layout1, GA and LNS each match $6$ of $7$ CP-SAT optima and TR-LNS matches $5$ (Jobset07 best $82$, not $81$), with hits $10$, $21$, and $22$ of $70$. A Wilcoxon test on the 28 instance means is not significant versus LNS ($p=0.308$, $14$/$1$/$13$; jobset-grouped $p=0.258$). No method reaches the certified $91$ of Jobset08 or improves on a published IVNDGA value.
-
-Per-instance best, mean, sample standard deviation, and hit counts for all 28 EX instances, together with the published MILP and IVNDGA values, are provided in the public repository, along with a jobset-by-layout best-RPD heatmap generated from those values (EX72 remains $61$). Jobset08 is consistently the most difficult of the seven jobsets, and Layout2 is relatively harder than Layouts 1, 3, and 4.
-
-The best TR-LNS value equals the published figure on $13$ of $28$ instances and never improves on it. If EX72 uses the later published record of $60$~\cite{meng2025cp}, the best (mean) RPD becomes $1.89\%$ ($4.55\%$). The gap is largest on Jobset08 ($97$, $84$, $88$, and $107$ versus $91$, $80$, $84$, and $101$).
+TR-LNS attains best/mean RPD $1.83\%$/$4.48\%$, compared with $1.86\%$/$4.58\%$ for LNS and $2.11\%$/$7.12\%$ for GA. On Layout1, GA and LNS each match $6$ of $7$ CP-SAT optima and TR-LNS matches $5$ (Jobset07 best $82$, not $81$), with hits $10$, $21$, and $22$ of $70$. A Wilcoxon test on the 28 instance means is not significant versus LNS ($p=0.308$, $14$/$1$/$13$; jobset-grouped $p=0.258$). No method reaches the certified $91$ of Jobset08 or improves on a published IVNDGA value. The best TR-LNS value equals the published figure on $13$ of $28$ instances. If EX72 uses the later published record of $60$~\cite{meng2025cp}, the best (mean) RPD becomes $1.89\%$ ($4.55\%$). The gap is largest on Jobset08 ($97$, $84$, $88$, and $107$ versus $91$, $80$, $84$, and $101$). Per-instance statistics and a jobset-by-layout best-RPD heatmap are provided in the public repository (EX72 remains $61$ in the primary column).
 
 \subsection{Convergence and Computational Efficiency}
 \label{sec:wall}
@@ -46,33 +42,55 @@ TR-LNS & 1.67\% & 4.36\% & 59/280 & 7.740 & $113{,}711$ \\
 \end{tabular}
 \end{table}
 
-The mean overshoot is about $0.21$\,s for V2 and TR-LNS and $0.32$\,s for LNS. Because $T$ equals that evaluation-budget mean runtime, cheaper instances receive more than $110{,}000$ evaluations and slower ones receive fewer (correlation $-0.90$). This reallocation, not a change of algorithm, explains the lower mean RPD. The Wilcoxon test versus LNS is not significant ($p=0.277$). The result versus V2 ($p=0.042$) is limited evidence: jobset-grouped tests are not significant, and the comparisons are not corrected for multiplicity. These results do not support overall superiority over conventional LNS.
+The mean overshoot is about $0.21$\,s for V2 and TR-LNS and $0.32$\,s for LNS. Because $T$ equals that evaluation-budget mean runtime, cheaper instances receive more than $110{,}000$ evaluations and slower ones fewer (correlation $-0.90$); this reallocation, not a change of algorithm, explains the lower mean RPD. The Wilcoxon test versus LNS is not significant ($p=0.277$). The result versus V2 ($p=0.042$) is limited evidence: jobset-grouped tests are not significant, and the comparisons are not corrected for multiplicity. These results do not support overall superiority over conventional LNS, and this study is not a $10$/$30$/$60$\,s comparison (the $300{,}000$-evaluation cap would bind well before $60$\,s). Table~\ref{tab:cuts} reports cuts from a separate unified $60$\,s trajectory experiment (safety cap $10{,}000{,}000$ evaluations, which no run reached), using timestamped incumbents; a few runs overshot the horizon, but each cut uses only events with time at most $T$.
 
-This short-runtime study is not a $10$/$30$/$60$\,s comparison: the $300{,}000$-evaluation cap would bind well before $60$\,s. A separate unified $60$\,s trajectory experiment (safety cap $10{,}000{,}000$ evaluations) yields the $10$/$30$/$60$\,s cuts, the mean-RPD curves of Fig.~\ref{fig:conv}, and the run-level boxplots of Fig.~\ref{fig:boxdiff}(a). Time-to-target is the first time a run reaches the published reference used in the main comparison tables; runs that miss the target are censored and are not averaged only over hits.
+\begin{table}[!t]
+\centering
+\caption{Unified $60$\,s trajectory cuts (safety cap $10{,}000{,}000$ evaluations). RPD is versus the 28 IVNDGA values. Hits are out of 280. Not the short $T=7.53$\,s study of Table~\ref{tab:wall}.}
+\label{tab:cuts}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llccc}
+\toprule
+Cut & Algorithm & Best RPD & Mean RPD & Hits \\
+\midrule
+$10$\,s & GA & 2.11\% & 7.09\% & 25/280 \\
+ & LNS & 1.86\% & 4.39\% & 58/280 \\
+ & V2 & 1.72\% & 4.38\% & 56/280 \\
+ & TR-LNS & 1.82\% & 4.35\% & 55/280 \\
+\midrule
+$30$\,s & GA & 1.35\% & 6.53\% & 33/280 \\
+ & LNS & 0.89\% & 2.90\% & 106/280 \\
+ & V2 & 1.23\% & 3.14\% & 86/280 \\
+ & TR-LNS & 1.19\% & 3.09\% & 93/280 \\
+\midrule
+$60$\,s & GA & 1.35\% & 6.27\% & 35/280 \\
+ & LNS & 0.56\% & 2.23\% & 129/280 \\
+ & V2 & 1.16\% & 2.69\% & 108/280 \\
+ & TR-LNS & 0.93\% & 2.55\% & 115/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-% v10 figures are generated from results/fair_v10_timebudget after the 60 s trajectories finish.
-\IfFileExists{figures/fig-convergence.pdf}{%
+At $10$\,s the mean RPDs of LNS, V2, and TR-LNS are close ($4.39\%$, $4.38\%$, and $4.35\%$); a Wilcoxon test of TR-LNS versus LNS on the 28 instance means is not significant ($p=0.414$, $14$/$2$/$12$). With more time, conventional LNS continues to improve and pulls ahead (Fig.~\ref{fig:conv}). At $60$\,s, LNS attains best/mean RPD $0.56\%$/$2.23\%$ and $129$/$280$ hits, versus $0.93\%$/$2.55\%$ and $115$/$280$ for TR-LNS. The test of TR-LNS versus LNS does not support a smaller TR-LNS mean ($6$/$6$/$16$, $p=0.991$). The opposite comparison has $p=0.0089$, but the jobset-grouped test is not significant ($p=0.055$), and the comparisons are not corrected for multiplicity. No method improves on a published IVNDGA value at any cut (LNS ties $20$ of $28$ instance bests at $60$\,s; TR-LNS ties $18$). Missed time-to-target runs are censored. Fig.~\ref{fig:boxdiff}(a) shows the per-run RPD distributions at $60$\,s.
+
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.98\columnwidth]{figures/fig-convergence.pdf}
-\caption{Mean RPD versus actual wall time on the 28 EX instances (ten seeds), from unified $60$\,s trajectories. The short $T=7.53$\,s study is reported in Table~\ref{tab:wall} and is not this experiment.}
+\caption{Mean RPD versus wall time on the 28 EX instances (ten seeds). The short $T=7.53$\,s study is Table~\ref{tab:wall}, not this experiment.}
 \label{fig:conv}
 \end{figure}
-}{}
 
-\IfFileExists{figures/fig-box-paired.pdf}{%
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.98\columnwidth]{figures/fig-box-paired.pdf}
-\caption{(a)~Distribution of per-run relative percentage deviation at the $60$\,s cut. (b)~Per-instance difference in mean RPD between TR-LNS and the TR-LNS variant without route reconstruction (V2); negative values favour TR-LNS.}
+\caption{(a)~Per-run RPD at the $60$\,s cut. (b)~Per-instance mean-RPD difference between TR-LNS and V2 on the official $110{,}000$-evaluation runs; negative values favour TR-LNS.}
 \label{fig:boxdiff}
 \end{figure}
-}{}
 
 \subsection{Ablation and Neighborhood Analysis}
 \label{sec:abl}
-The four cells of Table~\ref{tab:abl} are V1 = TR-LNS (POS, NR), V2 = TR-LNS (ED, NR), V3 = TR-LNS (POS, JR), and V4 = TR-LNS.
-Table~\ref{tab:abl} separates earliest-delivery assignment from job-level route reconstruction. All four variants use the same LNS shell under the search framework described in Section~\ref{sec:method}.
+Table~\ref{tab:abl} separates earliest-delivery assignment from job-level route reconstruction in a $2\times 2$ design (V1--V4). All four variants use the same LNS shell of Section~\ref{sec:method}.
 
 \begin{table}[!t]
 \centering
@@ -96,7 +114,7 @@ Relative to V1, V4 improves all $28$ instance means (Wilcoxon $p=1.87\times 10^{
 
 The per-instance mean-RPD difference between TR-LNS and V2 is shown in Fig.~\ref{fig:boxdiff}(b).
 
-Table~\ref{tab:diag} summarises a neighbourhood diagnosis charged outside the main comparison budget. Snapshots are TR-LNS and V2 incumbents and finals from the $110{,}000$-evaluation runs; uniqueness is by $(\mathrm{instance},S,M)$. The single-operation test enumerates every eligible machine reassignment. Failure of the job-route search under a cap of $64$ candidates does not prove that no improving route exists. All six escapes improved a residual snapshot whose makespan was still strictly above the published reference used here (Jia Table~6, with EX72 at $60$ in this diagnosis), not a proven optimum unless independently certified. Among unique residual snapshots the escape rate is $5/358$. Seed-level files are provided in the public repository.
+Table~\ref{tab:diag} summarises a neighbourhood diagnosis charged outside the main comparison budget, using TR-LNS and V2 snapshots from the $110{,}000$-evaluation runs. The single-operation test enumerates every eligible machine reassignment; failure of the job-route search under a cap of $64$ candidates does not prove that no improving route exists. All six escapes improved a residual snapshot still strictly above the published reference used here (Jia Table~6, with EX72 at $60$ in this diagnosis). Among unique residual snapshots the escape rate is $5/358$.
 
 \begin{table}[!t]
 \centering

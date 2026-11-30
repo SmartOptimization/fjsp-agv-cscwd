@@ -21,6 +21,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
+# IEEE-friendly fonts: Times/Nimbus, TrueType (Type 42), no Type 3 bitmaps.
+matplotlib.rcParams.update({
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "font.family": "serif",
+    "font.serif": ["Nimbus Roman", "Times New Roman", "Times", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "axes.unicode_minus": False,
+})
+
 ROOT = Path("/workspace/fjsp-agv-cscwd")
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -217,7 +227,7 @@ def write_tables(packs, out: Path):
 
 def fig_convergence(runs, figpath: Path, tmax=60.0, step=0.25):
     times = [i * step for i in range(int(tmax / step) + 1)]
-    fig, ax = plt.subplots(figsize=(3.4, 2.35))
+    fig, ax = plt.subplots(figsize=(3.4, 2.12))
     for m in METHODS:
         ys = []
         subset = [r for r in runs if r["method"] == m]
@@ -252,7 +262,7 @@ def fig_convergence(runs, figpath: Path, tmax=60.0, step=0.25):
 
 def fig_box_paired(runs, packs60, official_means, figpath: Path):
     """(a) 60 s per-run RPD boxplots; (b) official 110k instance-mean RPD(TR-LNS)-RPD(V2)."""
-    fig, axes = plt.subplots(1, 2, figsize=(3.4, 2.35), gridspec_kw={"width_ratios": [1.05, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(3.4, 2.12), gridspec_kw={"width_ratios": [1.05, 1]})
 
     ax = axes[0]
     data, labels, colors = [], [], []
@@ -268,7 +278,10 @@ def fig_box_paired(runs, packs60, official_means, figpath: Path):
         data.append(xs)
         labels.append(LABEL[m])
         colors.append(COLOR[m])
-    bp = ax.boxplot(data, labels=labels, patch_artist=True, widths=0.55, showfliers=True)
+    try:
+        bp = ax.boxplot(data, tick_labels=labels, patch_artist=True, widths=0.55, showfliers=True)
+    except TypeError:
+        bp = ax.boxplot(data, labels=labels, patch_artist=True, widths=0.55, showfliers=True)
     for patch, col in zip(bp["boxes"], colors):
         patch.set_facecolor(col)
         patch.set_alpha(0.35)
