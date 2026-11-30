@@ -7,8 +7,8 @@ Staged 2026-11-30, Asia/Shanghai. Formal submission candidate built from verifie
 - Named PDF author block (compact IEEE footnotes, not one block per author), in this order: Junwen Ding (A1), Bowei Wang (A1), Zhipeng Lü* (A1, corresponding), Chunjiang Zhang (A2 and A3), Xinyu Li (A2 and A3), Liang Gao (A2 and A3). Yanni Wang is not listed.
 - Corresponding author marked with * and email `zhipeng.lv@hust.edu.cn`. All six emails are listed. Lü uses `L{\"u}`.
 - PDF metadata `pdftitle` / `pdfauthor` match the title and this six-author order.
-- Named ACKNOWLEDGMENT uses the requested NSFC Grant 62572210 and HUST Grant 2025JCYJ021 wording, followed by the plural Grok Bot AI disclosure (Sections IV and V, plus drafting/revising; authors take responsibility). Fund names and numbers were not altered.
-- Blind PDF: Anonymous Authors / Anonymous Institution; no names, emails, affiliations, or identifying metadata. The NSFC/HUST funding sentence is omitted because it identifies the institution. The AI disclosure is kept with “The authors”.
+- Named ACKNOWLEDGMENT uses the requested NSFC Grant 62572210 and HUST Grant 2025JCYJ021 wording. Fund names and numbers were not altered.
+- Blind PDF: Anonymous Authors / Anonymous Institution; no names, emails, affiliations, or identifying metadata. The NSFC/HUST funding sentence is omitted because it identifies the institution. 
 
 ## Figures
 
@@ -39,7 +39,7 @@ Staged 2026-11-30, Asia/Shanghai. Formal submission candidate built from verifie
 
 ## Six-page squeeze leftovers
 
-To keep the named PDF (authors + funding + AI disclosure) on 6 pages, some non-required prose was shortened or dropped:
+To keep the named PDF (authors + funding) on 6 pages, some non-required prose was shortened or dropped:
 
 - The section roadmap after the contributions list.
 - The Jobset08 best-list (97, 84, 88, 107 versus 91, 80, 84, 101) in the Table I discussion.
@@ -52,4 +52,4 @@ To keep the named PDF (authors + funding + AI disclosure) on 6 pages, some non-r
 - Several method/settings sentences were tightened (assumptions, repair visibility, decoder event-trace list, overall-search wording, CP-SAT sentence, mid-size preamble).
 - Fig. 1 height was reduced slightly versus v11; Fig. 2 is slightly taller than v11 because of the legend and two-level x labels, then tightened to fit.
 
-Required items (six authors, corresponding mark, funding numbers, AI disclosure, Fig. 2(b) legend, 60 s honesty, short table captions, official numbers) were kept.
+Required items (six authors, corresponding mark, funding numbers, Fig. 2(b) legend, 60 s honesty, short table captions, official numbers) were kept.

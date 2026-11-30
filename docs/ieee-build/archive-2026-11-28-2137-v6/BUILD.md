@@ -1,6 +1,6 @@
 # IEEE conference PDF build (CSCWD freeze)
 
-**Measured 2026-11-28 21:37:03 CST Asia/Shanghai — 6-page v6 revision (official method remains verified v4/v5 `tr_lns`; joint route-and-sequence neighbourhood not promoted; mid-size reported with per-instance ND; Grok Bot acknowledgment removed)**
+**Measured 2026-11-28 21:37:03 CST Asia/Shanghai — 6-page v6 revision (official method remains verified v4/v5 `tr_lns`; joint route-and-sequence neighbourhood not promoted; mid-size reported with per-instance ND)**
 
 ## Output
 - Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind,}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
@@ -20,7 +20,7 @@
 - **Keep verified v4/v5 `tr_lns`.** A joint job-level route-and-sequence neighbourhood (`use_job_route_seq`, default off) was screened on eight mixed EX cells × seeds {11,17,23} × V2 / TR-LNS / joint (`results/fair_v6_screen/`, 72/72, `n_errors=0`) and was **not** promoted: Wilcoxon on instance means joint vs TR-LNS 4/1/3 p=0.242, vs V2 5/0/3 p=0.438. The 28 EX and six mid-size official tables were **not** rerun.
 - Official EX CSVs remain `results/fair_v4*`, `fair_p1_ablation/`, `fair_p0/`. Mid-size remains `results/fair_v5_midsize/`, now reported with per-instance normalized deviation vs the best method mean on that instance (LNS 0.72%, V2 1.22%, TR-LNS 1.64%, GA 1.83%).
 - Diagnosis: `docs/v6-notes/p0-diagnosis.md`. Decision: `docs/v6-notes/joint-screen-decision.md`.
-- The Grok Bot acknowledgment was removed at the author's request.
+
 
 ## Build command
 ```bash

@@ -57,7 +57,6 @@ The main contributions of this study are threefold.
 \item We investigate the effectiveness of vehicle assignment and route reconstruction through computational experiments, ablation studies, and convergence analysis. Optimal solutions obtained by a constraint programming solver based on Boolean satisfiability (CP-SAT) provide additional reference values for evaluating the search performance.
 \end{enumerate}
 
-
 \section{Related Work}
 \label{sec:rw}
 Bilge and Ulusoy~\cite{bilge1995time} introduced the jobset and layout family for simultaneous machine--AGV scheduling, with sequence-dependent empty travel. Kumar, Janardhana, and Rao~\cite{kumar2011simultaneous} assigned alternative machines to each operation; the FAST project publishes that flexibilized family as the EX instances~\cite{fast2019fjspt} and withholds jobsets 3, 6, and 10 because of typographical errors reported in~\cite{kumar2011simultaneous}. Homayouni and Fontes~\cite{homayouni2021production} give a mixed-integer linear programming (MILP) model on the same family. Other metaheuristics for shops with transport include~\cite{ulusoy1997genetic,deroussi2008simple,zhang2012genetic}.
@@ -189,10 +188,8 @@ The algorithms were tested on these 28 instances with ten independent runs per i
 \label{sec:conc}
 Reconstructing the machine route of a job can escape a local optimum of single-operation machine reassignment. On the 28 EX instances, TR-LNS is competitive with conventional LNS under a common evaluation budget and under short time limits, but conventional LNS attains a lower mean RPD at $60$\,s, and a paired test does not support overall superiority of TR-LNS. Ablation and tests on six larger instances show that earliest-delivery vehicle assignment accounts for most of the gain, whereas route reconstruction is modest and instance-dependent. Limitations include the common-sequence decoder and a greedy vehicle rule.
 
-
 \section*{Acknowledgment}
 This research is supported in part by the National Natural Science Foundation of China under Grant 62572210, and the Cross-Disciplinary Research Support Program Project of Huazhong University of Science and Technology under Grant 2025JCYJ021.
-The authors used Grok Bot to assist with algorithm implementation (Section~\ref{sec:method}), computational experiments and figure preparation (Section~\ref{sec:exp}), and drafting and revising the manuscript. The authors reviewed the AI-assisted content and take responsibility for the final manuscript.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

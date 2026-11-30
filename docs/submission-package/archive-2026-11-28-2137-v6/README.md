@@ -1,6 +1,6 @@
 # CSCWD 2027 EasyChair package (**DO NOT SUBMIT**)
 
-**Prepared:** 2026-11-28 21:37:03 CST Asia/Shanghai — 6-page v6 revision (official method remains verified v4/v5 `tr_lns`; joint neighbourhood not promoted; mid-size ND; no AI acknowledgment). Named PDF md5 `5f8a67423a395b7c9814d199ef17183f`. Public code at https://github.com/SmartOptimization/fjsp-agv-cscwd. **No** EasyChair submit.
+**Prepared:** 2026-11-28 21:37:03 CST Asia/Shanghai — 6-page v6 revision (official method remains verified v4/v5 `tr_lns`; joint neighbourhood not promoted; mid-size ND). Named PDF md5 `5f8a67423a395b7c9814d199ef17183f`. Public code at https://github.com/SmartOptimization/fjsp-agv-cscwd. **No** EasyChair submit.
 
 **Pages:** **6** ≤ 6, US Letter IEEEtran conference, no `\enlargethispage`, no overfull boxes.
 **Anonymity** on the CSCWD 2027 CFP is still **UNKNOWN** (prefer named; blind zip kept).

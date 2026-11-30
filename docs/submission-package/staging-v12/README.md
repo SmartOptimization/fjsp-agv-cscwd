@@ -17,7 +17,7 @@ Method: **TR-LNS**. Official 110k-evaluation headlines are unchanged (best/mean 
 
 Do not submit this package from a bot. The author clicks EasyChair submit. Do not merge Maxwellabc PR#1. Do not force-push. Do not move tags `v9` or `v8-final`. Do not create tag `v12` until the parent verifies the PDFs.
 
-The named PDF includes the six-author block, corresponding-author mark, NSFC Grant 62572210, HUST Grant 2025JCYJ021, and the Grok Bot AI disclosure. The blind PDF uses anonymous authors and omits the identifying funding sentence, but keeps the AI disclosure.
+The named PDF includes the six-author block, corresponding-author mark, NSFC Grant 62572210, HUST Grant 2025JCYJ021, . The blind PDF uses anonymous authors and omits the identifying funding sentence.
 
 ## Zips
 

@@ -8,7 +8,7 @@ Named authors (order): Junwen Ding, Bowei Wang, Zhipeng Lü* (corresponding, zhi
 
 Method: **TR-LNS**. Official 110k-evaluation headlines are unchanged (best/mean RPD **1.83%/4.48%** versus Jia et al. 2025 IVNDGA Table 6; 13/28 ties; 49/280 hits; Layout1 22/70). The 10/30/60 s study is a separate unified 60 s trajectory experiment. At the 60 s cut, conventional LNS attains a lower mean RPD than TR-LNS (0.56%/2.23%, 129/280 hits vs TR-LNS 0.93%/2.55%, 115/280). The paper does not claim overall superiority over LNS or IVNDGA.
 
-v13 changes vs v12: the two Grok Bot Acknowledgment sentences were deleted (named ACK is funding only and ends after Grant 2025JCYJ021; the blind version has no ACK section); best values in Tables I–VI are bolded honestly, including LNS and V2 wins; official numbers, bibliography fields, and figure files were re-checked and not numerically changed.
+v13 changes vs v12: two extra Acknowledgment sentences were deleted (named ACK is funding only and ends after Grant 2025JCYJ021; the blind version has no ACK section); best values in Tables I–VI are bolded honestly, including LNS and V2 wins; official numbers, bibliography fields, and figure files were re-checked and not numerically changed.
 
 **Verified 6-page letter PDFs (IEEEtran conference 1.8b, pdflatex+bibtex, NimbusRomNo9L body, no Type 3):**
 
@@ -19,7 +19,7 @@ v13 changes vs v12: the two Grok Bot Acknowledgment sentences were deleted (name
 
 Do not submit this package from a bot. The author clicks EasyChair submit. Do not merge Maxwellabc PR#1. Do not force-push. Do not move tags `v9` or `v8-final`. Do not create tag `v13` until the parent verifies the PDFs.
 
-The named PDF includes the six-author block, corresponding-author mark, and NSFC Grant 62572210 / HUST Grant 2025JCYJ021. It does not mention Grok Bot. The blind PDF uses anonymous authors and omits the identifying funding / ACK section.
+The named PDF includes the six-author block, corresponding-author mark, and NSFC Grant 62572210 / HUST Grant 2025JCYJ021. The blind PDF uses anonymous authors and omits the identifying funding / ACK section.
 
 ## Zips
 

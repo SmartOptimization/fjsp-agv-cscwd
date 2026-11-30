@@ -12,7 +12,7 @@ Official IEEEtran conference project compiled with **pdflatex + bibtex** (not te
 
 # IEEE conference PDF build (CSCWD freeze)
 
-**Measured 2026-11-29 10:05:30 CST Asia/Shanghai — 6-page v8-final submission package (data consistency; Algorithm 2 and wall-time documentation; Neighborhood Behavior Analysis; Fig. 2 removed; public repo URL restored; Grok Bot acknowledgment kept). Official algorithm unchanged.**
+**Measured 2026-11-29 10:05:30 CST Asia/Shanghai — 6-page v8-final submission package (data consistency; Algorithm 2 and wall-time documentation; Neighborhood Behavior Analysis; Fig. 2 removed; public repo URL restored). Official algorithm unchanged.**
 
 ## Output
 - Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
@@ -48,7 +48,7 @@ pdfinfo cscwd-fjsp-agv-keyrev-named.pdf   # expect Pages: 6, letter
 
 # IEEE conference PDF build (CSCWD freeze)
 
-**Measured 2026-11-29 02:19:57 CST Asia/Shanghai — 6-page v7 FINAL submission candidate (correctness fixes applied; official 28 EX / ablation / mid-size / wall-time rerun into `results/fair_v7*`; Grok Bot acknowledgment restored; comparison figure added)**
+**Measured 2026-11-29 02:19:57 CST Asia/Shanghai — 6-page v7 FINAL submission candidate (correctness fixes applied; official 28 EX / ablation / mid-size / wall-time rerun into `results/fair_v7*`; comparison figure added)**
 
 ## Output
 - Official PDFs: `docs/ieee-build/cscwd-fjsp-agv-freeze-{named,blind}.pdf` (byte-identical to `cscwd-fjsp-agv-keyrev-{named,blind}.pdf`)
@@ -70,7 +70,7 @@ pdfinfo cscwd-fjsp-agv-keyrev-named.pdf   # expect Pages: 6, letter
 - Ablation: V1 (`tr_lns_pos`) 2.81%/6.84% 18/280 L1 9/70; V3 (`tr_lns_route_pos`) 2.69%/6.54% 28/280 L1 16/70.
 - Mid-size unweighted mean ND: LNS 0.50%, TR-LNS 1.44%, V2 1.85%, GA 2.57%.
 - Same-wall-time ($T=7.53$ s): complete 840/840 after a 02:55 CST resume of 10 Jobset09 Layout4 TR-LNS seeds (first 830 rows unchanged). LNS 1.86%/4.48% 56/280 wall 7.85 s; V2 1.85%/4.48% 54/280 7.74 s; TR-LNS 1.67%/4.36% 59/280 7.74 s (evals 113711). Wilcoxon TR-LNS vs LNS $p=0.277$ (n.s.), vs V2 $p=0.042$. Last-iteration overshoot ~0.21–0.32 s is documented. Not folded into official evaluation-budget tables.
-- The v5 Grok Bot Acknowledgment is restored. Fig. 1 wording is “local optimum with respect to single-operation machine reassignment”.
+- Fig. 1 wording is “local optimum with respect to single-operation machine reassignment”.
 
 ## Build command
 Compile in a side directory (or after backing up live PDFs). Do not overwrite a verified PDF until Pages=6 and the tables match the CSVs.

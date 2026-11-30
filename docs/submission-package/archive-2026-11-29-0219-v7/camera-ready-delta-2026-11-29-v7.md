@@ -6,7 +6,7 @@
 **Pages:** 6 (letter, IEEEtran conference)  
 **md5:** `317e8fe7e58d22b4d7d58203b4be3776`  
 **Blind PDF:** `docs/ieee-build/cscwd-fjsp-agv-keyrev-blind.pdf` (CreationDate 2026-11-29 02:20:28 CST, md5 `5920ab6d92d7fc67db367fdb6d4fc7e3`, 6 pages, letter). Blind differs only in the author block.  
-**No** `\enlargethispage`. **No** overfull boxes. The v5 Grok Bot Acknowledgment is **restored**. DOI links: `hidelinks`. Fig. 1 wording is a local optimum with respect to single-operation machine reassignment.
+**No** `\enlargethispage`. **No** overfull boxes. DOI links: `hidelinks`. Fig. 1 wording is a local optimum with respect to single-operation machine reassignment.
 
 This file supersedes `docs/camera-ready-delta-2026-11-28-v6.md`. The live v6 PDF (CreationDate 2026-11-28 21:37:03 CST, md5 `5f8a67423a395b7c9814d199ef17183f` / `26bd10c1fdd600d4cb8d67a375e3fb7f`) was archived at `docs/ieee-build/archive-2026-11-28-2137-v6/` and `docs/submission-package/archive-2026-11-28-2137-v6/` and must **not** be submitted as v7. Those v6 archives were left intact. Earlier v5/v4/v3/premature/7-page compiles remain archived.
 
@@ -56,7 +56,7 @@ Wilcoxon on 28 instance means, alternative TR-LNS smaller: vs LNS 15/1/12 $p=0.2
 - Official, ablation, mid-size, and wall-time tables and discussion updated from v7 CSVs.
 - Abstract/conclusion use the new official headlines (4.48% / 1.83%, mid ND 0.50% / 1.44%) and do not recycle v6 1.51%/4.20% or $p=0.00166$.
 - Comparison Fig. 2 regenerated from the official/ablation/mid-size CSVs.
-- v5 Grok Bot Acknowledgment restored verbatim.
+
 - Fig. 1 wording frozen as a local optimum with respect to single-operation machine reassignment.
 - Tight critical-path rule and walking `current` documented in Section IV / Algorithm 2; evaluation counting and reachable post-loop intensify match the code.
 - Layout1 per-instance table moved to `results/fair_v7/table-layout1.md` to hold the 6-page limit; Layout1 hit totals remain in the text.

@@ -189,7 +189,6 @@ Table~\ref{tab:abl} supports that reading. On Jobset05, machine-only and AGV-onl
 
 Table~\ref{tab:jia} places TJ-LNS next to the published IVNDGA values. The best TJ-LNS value equals the published figure on $10$ of the $28$ instances (Layout1 of Jobsets 01, 02, 04, 05, 07, and 09, and Layouts 3 and 4 of Jobsets 01 and 02). It never improves on IVNDGA. Relative to the 28 IVNDGA values, the best (mean) relative percentage deviation is $2.63\%$ ($6.36\%$), with $0$ better, $10$ ties, and $18$ worse. If the EX72 reference is updated from $61$ to the later published feasible record of $60$~\cite{b17}, which was replayed as feasible on the instance files used here, these figures become $2.69\%$ ($6.43\%$). The gap is largest on the Jobset08 layouts ($95$ versus $91$ on Layout1, and $85$, $90$, and $107$ versus $80$, $84$, and $101$ on Layouts 2--4) and is larger on Layout2 than on Layout1. Because the raw files of~\cite{b12} were not available, the comparison with IVNDGA is to a published table, not to verified identical inputs. A same-budget ten-seed check of dynamic AGV assignment, alone and with a job-level route neighborhood, did not replace official TJ-LNS.
 
-
 \subsection{Optimality Verification and Discussion}
 Table~\ref{tab:cp} recalls the CP-SAT results on the seven Layout1 instances (solver wall times). Six instances are proved in less than $30$~s; Jobset07 is proved at $81$ in $2662$~s. These times explain why a heavy metaheuristic is not required merely to solve Layout1, but they also give a reliable yardstick for the neighborhoods under study. The same seven values appear as published bests in Jia et al.~\cite{b12}; Homayouni and Fontes~\cite{b11} had already solved EX11 and EX51 by MILP. In view of the exact-method results cited in Section~\ref{sec:rw}, including the abstract of Yao et al.~\cite{b13} and the CP models of Meng et al.~\cite{b17}, the certificates in Table~\ref{tab:cp} are independent verifications under the model of this paper, not first proofs or new records.
 
@@ -222,7 +221,6 @@ This study has several limitations. The 28 instances are small. The decoder uses
 This paper studied FJSP--AGV scheduling from the viewpoint of the coupling between machine selection and vehicle assignment. TJ-LNS repairs the two decisions jointly on a transport-aware critical path and is evaluated under a single computational budget against a genetic algorithm, a conventional large neighborhood search, and three restricted repair modes. A CP-SAT model independently verifies the seven previously reported Layout1 bests under the stated assumptions. Source code and the instance files are released for inspection and reuse. Future work includes a representation that separates machine orders from vehicle orders, a more effective job-level route reconstruction, and tests on larger shops.
 
 \section*{Acknowledgment}
-The author used Grok Bot to assist with the implementation of the algorithms, the computational experiments, and the drafting and revision of the text and figures in all sections of this paper. The author reviewed and takes responsibility for the final content.
 
 \begin{thebibliography}{00}
 

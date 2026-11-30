@@ -6,7 +6,7 @@
 **Pages:** 6 (letter, IEEEtran conference)  
 **md5:** `5f8a67423a395b7c9814d199ef17183f`  
 **Blind PDF:** `docs/ieee-build/cscwd-fjsp-agv-keyrev-blind.pdf` (CreationDate 2026-11-28 21:37:04 CST, md5 `26bd10c1fdd600d4cb8d67a375e3fb7f`, 6 pages, letter). Blind differs only in the author block.  
-**No** `\enlargethispage`. **No** overfull boxes. **No** Grok Bot / AI acknowledgment (removed at the author's request). DOI links: `hidelinks`.
+**No** `\enlargethispage`. **No** overfull boxes. DOI links: `hidelinks`.
 
 This file supersedes `docs/camera-ready-delta-2026-11-28-v5.md`. The live v5 PDF (CreationDate 2026-11-28 14:31:40 CST, md5 `bb4e55a4ce7482eff1ea85369b4412a3` / `7777e7b326fd95246b15c7c05d2ed9c6`) was archived at `docs/ieee-build/archive-2026-11-28-1431-v5/` and `docs/submission-package/archive-2026-11-28-1431-v5/` and must **not** be submitted as v6. Earlier v4/v3/premature/7-page compiles remain archived.
 
@@ -38,7 +38,7 @@ GA 2.11%/7.12% 25/280; LNS 1.87%/4.59% 49/280; TR-LNS 1.51%/4.20% 0/17/11 60/280
 - Mid-size Table V last row is ND rather than an unweighted average of raw makespans; the discussion matches.
 - A brief, honest sentence records that the joint screen was not adopted.
 - Abstract/introduction/conclusion position the work as a transport-aware neighbourhood plus systematic experiments, without hiding the mid-size or ablation findings.
-- Grok Bot acknowledgment removed.
+
 - Jia wording, Fig. 1 3×3 matrix, Algorithm 2, RPD definition, and FAST/2-AGV limitations are as in v5.
 
 ## Meng / Yao

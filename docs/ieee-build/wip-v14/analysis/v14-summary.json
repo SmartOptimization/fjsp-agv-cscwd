@@ -1,0 +1,320 @@
+{
+  "T_wall": 60,
+  "pack110": {
+    "GA": {
+      "best_rpd": 2.1071263025223446,
+      "mean_rpd": 7.119077919208433,
+      "mean_std": 2.5871456064640594,
+      "hits": 25,
+      "n_runs": 280,
+      "hits_l1": 10,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 15,
+      "worse": 13,
+      "mean_wall": 11.5011525,
+      "mean_evals": 110000,
+      "min_evals": 110000,
+      "max_evals": 110000
+    },
+    "LNS": {
+      "best_rpd": 1.85903921983621,
+      "mean_rpd": 4.577702046303873,
+      "mean_std": 1.4473782596592764,
+      "hits": 54,
+      "n_runs": 280,
+      "hits_l1": 21,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 14,
+      "worse": 14,
+      "mean_wall": 10.434799642857143,
+      "mean_evals": 109999.08928571429,
+      "min_evals": 109993,
+      "max_evals": 110000
+    },
+    "V2": {
+      "best_rpd": 1.9439066919468597,
+      "mean_rpd": 4.535349061611182,
+      "mean_std": 1.3890894093968285,
+      "hits": 51,
+      "n_runs": 280,
+      "hits_l1": 23,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 14,
+      "worse": 14,
+      "mean_wall": 7.660155,
+      "mean_evals": 109997.58571428571,
+      "min_evals": 109976,
+      "max_evals": 110000
+    },
+    "TR-LNS": {
+      "best_rpd": 1.8310570123524494,
+      "mean_rpd": 4.4849431989692485,
+      "mean_std": 1.4285427442487642,
+      "hits": 49,
+      "n_runs": 280,
+      "hits_l1": 22,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 13,
+      "worse": 15,
+      "mean_wall": 7.532255714285714,
+      "mean_evals": 109997.72142857143,
+      "min_evals": 109976,
+      "max_evals": 110000
+    }
+  },
+  "pack60r_trlns": {
+    "best_rpd": 1.8925324221885151,
+    "mean_rpd": 4.549833909351762,
+    "mean_std": 1.4285427442487642,
+    "hits": 49,
+    "n_runs": 280,
+    "hits_l1": 22,
+    "n_l1": 70,
+    "better": 0,
+    "tie": 13,
+    "worse": 15,
+    "mean_wall": 7.532255714285714,
+    "mean_evals": 109997.72142857143,
+    "min_evals": 109976,
+    "max_evals": 110000
+  },
+  "pack_wall": {
+    "LNS": {
+      "best_rpd": 1.85903921983621,
+      "mean_rpd": 4.480016645132049,
+      "mean_std": 1.4832796798600345,
+      "hits": 56,
+      "n_runs": 280,
+      "hits_l1": 21,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 14,
+      "worse": 14,
+      "mean_wall": 7.851385,
+      "mean_evals": 116066.47857142857,
+      "min_evals": 78106,
+      "max_evals": 148735
+    },
+    "V2": {
+      "best_rpd": 1.8546209776611455,
+      "mean_rpd": 4.47579159218307,
+      "mean_std": 1.4572332134762533,
+      "hits": 54,
+      "n_runs": 280,
+      "hits_l1": 24,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 14,
+      "worse": 14,
+      "mean_wall": 7.742869285714286,
+      "mean_evals": 113821.7,
+      "min_evals": 83329,
+      "max_evals": 148221
+    },
+    "TR-LNS": {
+      "best_rpd": 1.6657721484068713,
+      "mean_rpd": 4.363744041297667,
+      "mean_std": 1.4432731680484674,
+      "hits": 59,
+      "n_runs": 280,
+      "hits_l1": 24,
+      "n_l1": 70,
+      "better": 0,
+      "tie": 14,
+      "worse": 14,
+      "mean_wall": 7.740430714285714,
+      "mean_evals": 113710.80714285714,
+      "min_evals": 82166,
+      "max_evals": 145078
+    }
+  },
+  "nd": {
+    "GA": 2.5677747690475057,
+    "LNS": 0.50326003170005,
+    "V2": 1.8522117000406408,
+    "TR-LNS": 1.4445352854708453
+  },
+  "mid_wall": {
+    "GA": 44.51327333333334,
+    "LNS": 61.93240333333333,
+    "V2": 47.54860333333333,
+    "TR-LNS": 48.500416666666666
+  },
+  "diag": {
+    "all": {
+      "n": 461,
+      "n_loc": 455,
+      "n_esc": 6,
+      "rate": 1.3186813186813187,
+      "n_residual": 399,
+      "n_loc_res": 393,
+      "n_esc_res": 6,
+      "rate_res": 1.5267175572519085,
+      "by_method": {
+        "V2": {
+          "n": 222,
+          "n_loc": 220,
+          "n_esc": 4
+        },
+        "TR-LNS": {
+          "n": 239,
+          "n_loc": 235,
+          "n_esc": 2
+        }
+      }
+    },
+    "unique": {
+      "n": 420,
+      "n_loc": 414,
+      "n_esc": 5,
+      "rate": 1.2077294685990339,
+      "n_residual": 364,
+      "n_loc_res": 358,
+      "n_esc_res": 5,
+      "rate_res": 1.3966480446927374,
+      "by_method": {
+        "V2": {
+          "n": 222,
+          "n_loc": 220,
+          "n_esc": 4
+        },
+        "TR-LNS": {
+          "n": 198,
+          "n_loc": 194,
+          "n_esc": 1
+        }
+      }
+    }
+  },
+  "cuts": {
+    "GA@10s": {
+      "best_rpd": 2.1071263025223446,
+      "mean_rpd": 7.089514038861772,
+      "hits": 25
+    },
+    "GA@30s": {
+      "best_rpd": 1.351096010324621,
+      "mean_rpd": 6.5253163630061035,
+      "hits": 33
+    },
+    "GA@60s": {
+      "best_rpd": 1.351096010324621,
+      "mean_rpd": 6.270464216045476,
+      "hits": 35
+    },
+    "LNS@10s": {
+      "best_rpd": 1.85903921983621,
+      "mean_rpd": 4.388102053686718,
+      "hits": 58
+    },
+    "LNS@30s": {
+      "best_rpd": 0.889762326485652,
+      "mean_rpd": 2.9028715998162706,
+      "hits": 106
+    },
+    "LNS@60s": {
+      "best_rpd": 0.556460162139821,
+      "mean_rpd": 2.2304853639090343,
+      "hits": 129
+    },
+    "V2@10s": {
+      "best_rpd": 1.717947968293464,
+      "mean_rpd": 4.379419001015264,
+      "hits": 56
+    },
+    "V2@30s": {
+      "best_rpd": 1.2338197596829126,
+      "mean_rpd": 3.1409803303884254,
+      "hits": 86
+    },
+    "V2@60s": {
+      "best_rpd": 1.1578319177376237,
+      "mean_rpd": 2.6899868241333587,
+      "hits": 108
+    },
+    "TR-LNS@10s": {
+      "best_rpd": 1.817151860127625,
+      "mean_rpd": 4.351722527014277,
+      "hits": 55
+    },
+    "TR-LNS@30s": {
+      "best_rpd": 1.1899503178580135,
+      "mean_rpd": 3.094378248509511,
+      "hits": 93
+    },
+    "TR-LNS@60s": {
+      "best_rpd": 0.9331214329262918,
+      "mean_rpd": 2.54844457595836,
+      "hits": 115
+    }
+  },
+  "wilcoxon_60_trlns_vs_lns": {
+    "wins": 6,
+    "ties": 6,
+    "losses": 16,
+    "p_pratt": 0.9911268175347503,
+    "stat_pratt": 296.0,
+    "p_wilcox": 0.9914888402770394
+  },
+  "box_stats": {
+    "GA": {
+      "n": 280,
+      "mean": 6.270464216045476,
+      "median": 6.382978723404255,
+      "q1": 2.668052668052668,
+      "q3": 8.989145183175033,
+      "iqr": 6.3210925151223645,
+      "min": 0.0,
+      "max": 21.428571428571427,
+      "n_outliers_tukey": 2,
+      "stdev": 4.222370225367648
+    },
+    "LNS": {
+      "n": 280,
+      "mean": 2.2304853639090343,
+      "median": 1.2345679012345678,
+      "q1": 0.0,
+      "q3": 4.2784458834412575,
+      "iqr": 4.2784458834412575,
+      "min": 0.0,
+      "max": 8.910891089108912,
+      "n_outliers_tukey": 0,
+      "stdev": 2.6659632859391635
+    },
+    "V2": {
+      "n": 280,
+      "mean": 2.6899868241333587,
+      "median": 1.639344262295082,
+      "q1": 0.0,
+      "q3": 4.918032786885246,
+      "iqr": 4.918032786885246,
+      "min": 0.0,
+      "max": 10.989010989010989,
+      "n_outliers_tukey": 0,
+      "stdev": 2.855849111417588
+    },
+    "TR-LNS": {
+      "n": 280,
+      "mean": 2.54844457595836,
+      "median": 1.639344262295082,
+      "q1": 0.0,
+      "q3": 4.6875,
+      "iqr": 4.6875,
+      "min": 0.0,
+      "max": 10.606060606060606,
+      "n_outliers_tukey": 0,
+      "stdev": 2.7576527762520415
+    }
+  },
+  "paired_15_2_11": {
+    "improved": 15,
+    "ties": 2,
+    "worse": 11
+  },
+  "first_incumbent_max_s": 0.021532384998863563,
+  "fig1_early_rule": "All 1120 runs have a first incumbent by 0.022 s; Fig. 1 data and x-axis start at 0.25 s (first grid point at or after the last first-incumbent time) and include all 280 runs at every plotted time; init time is in the wall-time stamp; no incomplete samples are averaged."
+}

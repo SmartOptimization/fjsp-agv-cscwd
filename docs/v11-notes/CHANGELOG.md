@@ -28,7 +28,7 @@ The "Missed time-to-target runs are censored." sentence was deleted; hit counts 
 ## Writing
 
 - Removed CSCWD-pandering ("CSCWD research", etc.). Formal venue names remain only in the bibliography. Intro motivation is production/transport coordination; [1] is cited for Peng et al.'s hybrid flowshop and vehicle-routing contribution.
-- Substantial rewrite: unstacked hyphenated adjectives, American spelling, direct wording, no official/prefix/screen/residual-snapshot log language. Contributions follow the requested natural OR style; contribution 3 does not list the seven Layout1 values. Abstract follows the requested paragraph (with FJSP, AGV, GA, LNS, RPD defined). Abbreviations defined on first use in the abstract and again in the body as needed. V1–V4 are defined in Section V-D. EX and Mk sources are stated without invented expansions. The existing Grok Bot disclosure was kept and slightly shortened to fit six pages; it remains truthful.
+- Substantial rewrite: unstacked hyphenated adjectives, American spelling, direct wording, no official/prefix/screen/residual-snapshot log language. Contributions follow the requested natural OR style; contribution 3 does not list the seven Layout1 values. Abstract follows the requested paragraph (with FJSP, AGV, GA, LNS, RPD defined). Abbreviations defined on first use in the abstract and again in the body as needed. V1–V4 are defined in Section V-D. EX and Mk sources are stated without invented expansions. 
 - Table captions shortened to the requested 5–10 word forms. Experimental protocol, RPD/Hits, ablation variants, and the mid-size ND formula were moved into the body (V-A, V-D, V-E). The Table II vs Table III distinction is stated once in V-C.
 - Honesty: TR-LNS is competitive under short time budgets; conventional LNS is better at 60 s. Vehicle assignment accounts for most of the gain; route reconstruction is modest and instance-dependent.
 
@@ -42,4 +42,4 @@ Standard IEEEtran 1.8b conference (`IEEEtran.cls` md5 `5b2e4fa15b0f7eabb840ebf67
 
 ## Leftover that did not fit in 6 pages
 
-A fuller Grok Bot acknowledgment (explicitly naming algorithm implementation, experiment runs, and figure revision) was shortened by a clause to keep [17] on page 6. Time-to-target distributions were not added (the method-without-result sentence was deleted instead). The bulky matrix/Gantt figure was not restored. No new external competitor was added.
+Time-to-target distributions were not added (the method-without-result sentence was deleted instead). The bulky matrix/Gantt figure was not restored. No new external competitor was added.

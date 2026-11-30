@@ -53,7 +53,7 @@ Job-level path reconstruction was **not** added to official TJ-LNS: no same-budg
 
 ## Paper rewrite (vs 12:23 freeze and vs 20:03 5-page draft)
 
-Kept from the 20:03/20:04 keyrev draft: academic tone; no official/frozen/post-protocol diction; scientific question on joint vs separate machine–AGV decisions; joint-repair Algorithm 1; Fig. 1 motivating example (Jobset01/Layout1, 126→110 when only a joint move of \(O_{1,2}\) helps); IEEEtran conference / letter / 6-page CSCWD 2027 “IEEE proceedings format” (no conference-specific author kit posted); IEEE AI acknowledgment; contributions itemized in the Introduction; job-level reconstruction excluded from TJ-LNS.
+Kept from the 20:03/20:04 keyrev draft: academic tone; no official/frozen/post-protocol diction; scientific question on joint vs separate machine–AGV decisions; joint-repair Algorithm 1; Fig. 1 motivating example (Jobset01/Layout1, 126→110 when only a joint move of \(O_{1,2}\) helps); IEEEtran conference / letter / 6-page CSCWD 2027 “IEEE proceedings format” (no conference-specific author kit posted); contributions itemized in the Introduction; job-level reconstruction excluded from TJ-LNS.
 
 Filled after P0 completed: Tables I–III from the 110k rows; discussion that reports mixed means honestly; abstract quantitative sentences (6/7 optima, 17/70 vs 13/70 vs 6/70; 10/28 IVNDGA matches, 18 above). Deleted the old protocol Table II / Table IV / duplicate Fig. 2 bar chart of the 12:23 freeze. CSCWD positioning is limited to production–logistics coordination; no multi-user interface claim.
 

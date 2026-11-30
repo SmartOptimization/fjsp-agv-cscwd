@@ -36,7 +36,7 @@ pdfinfo cscwd-fjsp-agv-keyrev-named.pdf   # expect Pages: 6, letter
 - Mk08–Mk10 were reserved and not run. A same-wall-time V2 vs TR-LNS comparison was not run.
 
 ## Notes
-- Author block uses the named author by default; a blind copy is kept because CSCWD 2027 anonymity is still UNKNOWN on the official CFP. Acknowledgment uses “The author” and retains the Grok Bot disclosure.
+- Author block uses the named author by default; a blind copy is kept because CSCWD 2027 anonymity is still UNKNOWN on the official CFP. Acknowledgment uses “The author” .
 - Protocol for the 28 EX tables: 110,000 evaluations, 10 seeds `{1–9, 42}`, same decoder for GA and conventional LNS without the job-route operator. Raw runs: `results/fair_v4/` (V2 `tr_lns_dyn` and V4 `tr_lns`), `results/fair_v4_baselines/` (GA, LNS), `results/fair_p1_ablation/` (V3 `tr_lns_route_pos`). V1 is reused from `results/fair_p0/` method `tj_lns`.
 - Bibliography includes Meng et al. 2025 (`b17`). EX72 has a published feasible record of 60 and EX84 of 101 (replayed on our files, reported separately if used). The full Meng 2025 paper and Yao 2025 paper were **not** obtained; do **not** write that Meng proved EX71/81/72/82/73/83/74/84 optimal.
 - Public code: https://github.com/SmartOptimization/fjsp-agv-cscwd

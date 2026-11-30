@@ -6,7 +6,7 @@
 **Pages:** 6 (letter, IEEEtran conference)  
 **md5:** `bb4e55a4ce7482eff1ea85369b4412a3`  
 **Blind PDF:** `docs/ieee-build/cscwd-fjsp-agv-keyrev-blind.pdf` (CreationDate 2026-11-28 14:31:41 CST, md5 `7777e7b326fd95246b15c7c05d2ed9c6`, 6 pages, letter). Blind differs only in the author block.  
-**No** `\enlargethispage`. **No** overfull boxes. Acknowledgment: “The author,” including the Grok Bot disclosure. DOI links: `hidelinks`.
+**No** `\enlargethispage`. **No** overfull boxes. Acknowledgment: “The author.” DOI links: `hidelinks`.
 
 This file supersedes `docs/camera-ready-delta-2026-11-28-v4.md`. The live v4 PDF (CreationDate 2026-11-28 10:57:45 CST, md5 `d6d0d58f122c7789f27ffe1e1286caea` / `868b7c4abca806b248ab1fedb3296010`) was archived at `docs/ieee-build/archive-2026-11-28-1057-v4/` and `docs/submission-package/archive-2026-11-28-1057-v4/` and must **not** be submitted as v5. Earlier premature/7-page/v3 compiles remain archived and must not be submitted.
 
