@@ -4,7 +4,7 @@ Research code accompanying the CSCWD 2027 paper
 
 > *A Travel-Aware Route-Reconstruction Large Neighborhood Search for Flexible Job Shop Scheduling with AGVs*
 
-The method in the paper is **TR-LNS** (`tr_lns`): a two-layer encoding `(S, M)` with earliest-delivery AGV assignment in the decoder and a job-level machine-route neighbourhood (probability 0.30, at most 64 routes; every decode is charged to the budget). There is no searchable AGV gene. Official results below are from the verified v7/v8 campaigns (identical algorithm); they were regenerated from the raw CSVs for the v9 manuscript.
+The method in the paper is **TR-LNS** (`tr_lns`): a two-layer encoding `(S, M)` with earliest-delivery AGV assignment in the decoder and a neighborhood that reassigns machines for all operations of a job (probability 0.30, at most 64 routes; every decode is charged to the budget). There is no searchable AGV gene. Official results below are from the verified v7/v8 campaigns (identical algorithm); they were regenerated from the raw CSVs for the manuscript. The v11 text is a writing and honesty revision of those official results; no algorithm or campaign was changed.
 
 Ablation names used in the paper:
 
@@ -40,11 +40,21 @@ Under a common target runtime *T*=7.532256 s (the official TR-LNS mean wall) and
 
 Wall-time TR-LNS vs V2 is *p*=0.042 (Pratt; would be 0.056 with Wilcox zeros). This is limited evidence; jobset-grouped tests are not significant. Actual mean walls overshoot *T* by about 0.21 s (V2, TR-LNS) and 0.32 s (LNS). No run reached the 300k cap.
 
+A separate unified 60 s time-budget experiment (Jia Table 6, 28 instances × 10 seeds × 4 methods, safety cap 10,000,000 evaluations) provides 10/30/60 s cuts from timestamped incumbents (not raw CSV walls). Raw logs: [`results/fair_v10_timebudget_autodl/`](results/fair_v10_timebudget_autodl/) (`runs.csv` md5 `fee3936e79d35355bd6d0205abe581d5`, 1120/1120, 0 errors). Analysis and figures: [`scripts/fjsp_agv_v11_consistency_and_figures.py`](scripts/fjsp_agv_v11_consistency_and_figures.py), [`docs/v11-notes/v11-data-consistency.md`](docs/v11-notes/v11-data-consistency.md), [`docs/ieee-build/wip-v11/figures/`](docs/ieee-build/wip-v11/figures/).
+
+| Cut | GA Best/Mean/Hits | LNS | V2 | TR-LNS |
+|---|---|---|---|---|
+| 10 s | 2.11% / 7.09% / 25 | 1.86% / 4.39% / 58 | 1.72% / 4.38% / 56 | 1.82% / 4.35% / 55 |
+| 30 s | 1.35% / 6.53% / 33 | 0.89% / 2.90% / 106 | 1.23% / 3.14% / 86 | 1.19% / 3.09% / 93 |
+| 60 s | 1.35% / 6.27% / 35 | **0.56% / 2.23% / 129** | 1.16% / 2.69% / 108 | 0.93% / 2.55% / 115 |
+
+At 60 s, conventional LNS has the lower mean RPD. Wilcoxon (Pratt) on the 28 instance-mean RPDs: TR-LNS vs LNS 6/6/16, *p*=0.991. Do not claim overall superiority of TR-LNS over LNS. No method improves on a Jia Table 6 value at any cut.
+
 Mid-size FAST Brandimarte (six instances, two AGVs, 5 seeds), unweighted mean ND: LNS 0.50%, TR-LNS 1.44%, V2 1.85%, GA 2.57%. Two Mk03 LNS seeds took about 290 s and inflate the LNS mean wall.
 
-This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Jia Table 6 remains the primary literature column. Meng et al. 2025 is cited from the published abstract and a public supplement (EX72=60 and EX84=101, the latter already equal to Jia); instance-level Table VIII optimality claims were not independently verified from the full text here.
+This is a **self reimplementation**. It is **not** official Han et al. (2024) solver code and **not** a numerical reproduction of that paper. Third-party [NSGA-II-FJSP-AGVs](https://github.com/aslongaslihappy/NSGA-II-FJSP-AGVs) is used only as an instance-format source and a magnitude check. Jia Table 6 remains the unified historical IVNDGA RPD reference (EX72=61 in the primary column; a sensitivity uses the later published feasible value 60). Meng et al. 2025 report, in the analysis following Table VIII, optimality proofs for EX71, EX81, EX72, EX82, EX73, EX83, EX74, and EX84, with EX72=60 and EX84=101. EX72=60 was replayed as feasible on the instance files used here; 61 is the IVNDGA reference only, not the current best-known or proved-optimal value.
 
-The compiled 6-page named PDF of the current manuscript is in `docs/ieee-build/` (prefer named; CSCWD 2027 anonymity still UNKNOWN). Frozen tags: [`v8-final`](https://github.com/SmartOptimization/fjsp-agv-cscwd/tree/v8-final) (commit `2c9e1f4`) and [`v9`](https://github.com/SmartOptimization/fjsp-agv-cscwd/releases/tag/v9) (commit `61cfd75`; also [tree/v9](https://github.com/SmartOptimization/fjsp-agv-cscwd/tree/v9)). See `docs/camera-ready-delta-2026-11-29-v9.md`.
+The staged v11-final 6-page named and blind PDFs are in [`docs/ieee-build/wip-v11/`](docs/ieee-build/wip-v11/) (prefer named). Live v9 PDFs in `docs/ieee-build/` and the live submission zips were left untouched until the v11 PDFs are verified. Frozen tags: [`v8-final`](https://github.com/SmartOptimization/fjsp-agv-cscwd/tree/v8-final) (commit `2c9e1f4`) and [`v9`](https://github.com/SmartOptimization/fjsp-agv-cscwd/releases/tag/v9) (commit `61cfd75`). There is no `v11` tag yet. See `docs/camera-ready-delta-2026-11-30-v11.md` and `docs/v11-notes/CHANGELOG.md`.
 
 Because the 6-page PDF no longer includes the 28-instance detail table or the EX52 route-reconstruction figure, those materials live in the repository:
 
@@ -62,13 +72,15 @@ Because the 6-page PDF no longer includes the 28-instance detail table or the EX
 - `results/fair_v7_ablation/` — V1 (`tr_lns_pos`) and V3 (`tr_lns_route_pos`), 560/560
 - `results/fair_v7_walltime/` — same-wall-time comparison, 840/840
 - `results/fair_v7_midsize/` — FAST Brandimarte mid-size, 120/120
-- `results/v7_diag/` — neighbourhood-behaviour diagnosis (not official tables)
-- `results/literature/` — Fig. 1 witnesses
-- `docs/ieee-build/` — current 6-page named and blind PDF/LaTeX; archives of v6/v7/v8 must be left intact
-- `docs/submission-package/` — submission zips (prefer named)
+- `results/v7_diag/` — neighborhood-behavior diagnosis (not official tables)
+- `results/fair_v10_timebudget_autodl/` — official 60 s campaign (raw `runs.csv` and 1120 trajectories)
+- `results/literature/` — EX52 numerical-example witnesses
+- `docs/ieee-build/wip-v11/` — staged v11-final 6-page named and blind PDF/LaTeX
+- `docs/ieee-build/` — live v9 PDFs (leave intact until v11 is promoted)
+- `docs/submission-package/staging-v11/` — staged v11 zips; live `cscwd2027-fjsp-agv-*.zip` is still v9
 - `REPRODUCIBILITY.md` — smoke commands and honesty notes
 
-Do **not** overwrite official CSVs in `results/fair_v4*`, `fair_p0`, `fair_p1*`, `fair_v5_*`, `fair_v6_screen`, or `fair_v7*`.
+Do **not** overwrite official CSVs in `results/fair_v4*`, `fair_p0`, `fair_p1*`, `fair_v5_*`, `fair_v6_screen`, `fair_v7*`, or `results/fair_v10_timebudget_autodl/`. Do not write into the live local `results/fair_v10_timebudget/` campaign directory.
 
 ## Quick start
 
