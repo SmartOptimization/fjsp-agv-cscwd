@@ -1,0 +1,167 @@
+\subsection{Comparison with Competing Algorithms}
+\label{sec:compare}
+Table~\ref{tab:all28} reports the genetic algorithm, conventional LNS, and TR-LNS on all 28 EX instances under a common evaluation budget and the same decoder.
+
+\begin{table}[!t]
+\centering
+\caption{Performance under a Fixed Evaluation Budget}
+\label{tab:all28}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Mean std & Time (s) & Hits \\
+\midrule
+GA & 2.11\% & 7.12\% & 2.59 & 11.50 & 25/280 \\
+LNS & 1.86\% & 4.58\% & 1.45 & 10.43 & \textbf{54/280} \\
+TR-LNS & \textbf{1.83\%} & \textbf{4.48\%} & \textbf{1.43} & \textbf{7.53} & 49/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TR-LNS attains a best (mean) RPD of $1.83\%$ ($4.48\%$), compared with $1.86\%$ ($4.58\%$) for LNS and $2.11\%$ ($7.12\%$) for GA. On Layout~1, GA, LNS, and TR-LNS match $6$, $6$, and $5$ of $7$ CP-SAT optima (Jobset07 best $82$, not $81$), with hits $10$, $21$, and $22$ of $70$. A Wilcoxon test on the 28 instance means is not significant versus LNS ($p=0.308$, $14$/$1$/$13$; tests grouped by job set $p=0.258$). No method reaches the certified $91$ of Jobset08 or improves on an IVNDGA reference value. The best TR-LNS value equals the reference on $13$ of $28$ instances. If EX72 uses the later published record of $60$~\cite{meng2025cp}, the best (mean) RPD becomes $1.89\%$ ($4.55\%$). 
+
+\subsection{Convergence and Computational Efficiency}
+\label{sec:wall}
+Table~\ref{tab:wall} compares the methods under a fixed time budget $T=7.532256$\,s, the mean runtime of TR-LNS in the experiments with $110{,}000$ evaluations, and a cap of $300{,}000$ evaluations that no run reached. The timer starts at the beginning of each run, so initialization is included, and is checked at iteration boundaries; a run may therefore slightly overshoot $T$. Table~\ref{tab:cuts} reports $10$/$30$/$60$\,s cuts from a separate experiment with a $60$\,s limit and a safety cap of $10{,}000{,}000$ evaluations, which no run reached.
+
+\begin{table}[!t]
+\centering
+\caption{Performance under a Common Time Budget}
+\label{tab:wall}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccc}
+\toprule
+Algorithm & Best RPD & Mean RPD & Hits & Wall (s) & Evals \\
+\midrule
+LNS & 1.86\% & 4.48\% & 56/280 & 7.851 & $116{,}066$ \\
+V2 & 1.85\% & 4.48\% & 54/280 & 7.743 & $113{,}822$ \\
+TR-LNS & \textbf{1.67\%} & \textbf{4.36\%} & \textbf{59/280} & 7.740 & $113{,}711$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean overshoot is about $0.21$\,s for V2 and TR-LNS and $0.32$\,s for LNS. Because $T$ equals the evaluation-budget mean runtime, cheaper instances receive more than $110{,}000$ evaluations and slower ones fewer (correlation $-0.90$). The Wilcoxon test versus LNS is not significant ($p=0.277$); the result versus V2 ($p=0.042$) is not confirmed by tests grouped by job set.
+
+\begin{table}[!t]
+\centering
+\caption{Solution Quality at Different Time Limits}
+\label{tab:cuts}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llccc}
+\toprule
+Cut & Algorithm & Best RPD & Mean RPD & Hits \\
+\midrule
+$10$\,s & GA & 2.11\% & 7.09\% & 25/280 \\
+ & LNS & 1.86\% & 4.39\% & \textbf{58/280} \\
+ & V2 & \textbf{1.72\%} & 4.38\% & 56/280 \\
+ & TR-LNS & 1.82\% & \textbf{4.35\%} & 55/280 \\
+\midrule
+$30$\,s & GA & 1.35\% & 6.53\% & 33/280 \\
+ & LNS & \textbf{0.89\%} & \textbf{2.90\%} & \textbf{106/280} \\
+ & V2 & 1.23\% & 3.14\% & 86/280 \\
+ & TR-LNS & 1.19\% & 3.09\% & 93/280 \\
+\midrule
+$60$\,s & GA & 1.35\% & 6.27\% & 35/280 \\
+ & LNS & \textbf{0.56\%} & \textbf{2.23\%} & \textbf{129/280} \\
+ & V2 & 1.16\% & 2.69\% & 108/280 \\
+ & TR-LNS & 0.93\% & 2.55\% & 115/280 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:conv} shows the mean RPD versus wall time, averaged over the 28 instances and ten seeds. The curve and the horizontal axis start at $0.25$\,s, the first plotted time after every run has a first incumbent (all within $0.022$\,s); every mean uses all 280 runs and includes initialization. At $10$\,s the mean RPDs of LNS, V2, and TR-LNS are close ($4.39\%$, $4.38\%$, and $4.35\%$), and a Wilcoxon test of TR-LNS versus LNS is not significant ($p=0.414$, $14$/$2$/$12$). At $60$\,s, LNS attains a best (mean) RPD of $0.56\%$ ($2.23\%$) and $129$/$280$ hits, versus $0.93\%$ ($2.55\%$) and $115$/$280$ for TR-LNS. The test of TR-LNS versus LNS does not support a smaller TR-LNS mean ($6$/$6$/$16$, $p=0.991$); the opposite comparison has $p=0.0089$, but the test grouped by job set is not significant ($p=0.055$). No method improves on an IVNDGA reference value at any cut.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/fig-convergence.pdf}
+\caption{Convergence of the four algorithms on the EX instances.}
+\label{fig:conv}
+\end{figure}
+
+Fig.~\ref{fig:boxdiff}(a) shows the $280$ per-run RPDs at the $60$\,s cut. The median (interquartile range) is $6.38\%$ ($6.32\%$) for GA, $1.23\%$ ($4.28\%$) for LNS, $1.64\%$ ($4.92\%$) for V2, and $1.64\%$ ($4.69\%$) for TR-LNS. GA is worse and more variable, with two high outliers; LNS has the lowest median and a slightly tighter spread than V2 and TR-LNS.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/fig-box-paired.pdf}
+\caption{Distribution of RPD values at $60$\,s (a) and instance-level comparison between TR-LNS and V2 (b).}
+\label{fig:boxdiff}
+\end{figure}
+
+\subsection{Ablation and Neighborhood Analysis}
+\label{sec:abl}
+The contribution of vehicle assignment and of route reconstruction is separated in a $2\times 2$ design. All four variants use the LNS framework of Section~\ref{sec:method}. V1 uses position-based vehicle assignment and does not reconstruct job routes. V2 uses earliest-delivery assignment without route reconstruction. V3 uses position-based assignment together with route reconstruction. V4 is TR-LNS: earliest-delivery assignment and reconstruction of job routes. Table~\ref{tab:abl} summarizes the four variants.
+
+\begin{table}[!t]
+\centering
+\caption{Ablation Study of TR-LNS}
+\label{tab:abl}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Variant & Dyn. & Route & Best RPD & Mean RPD & Time (s) & L1 hits \\
+\midrule
+V1 & No & No & 2.81\% & 6.84\% & 10.18 & 9/70 \\
+V2 & Yes & No & 1.94\% & 4.54\% & 7.66 & \textbf{23/70} \\
+V3 & No & Yes & 2.69\% & 6.54\% & \textbf{7.41} & 16/70 \\
+V4 & Yes & Yes & \textbf{1.83\%} & \textbf{4.48\%} & 7.53 & 22/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to V1, V4 improves all $28$ instance means (Wilcoxon $p=1.87\times 10^{-6}$). Most of the reduction in mean RPD is already present in V2. Versus V2, the instance means of V4 are mixed $15$/$2$/$11$ ($p=0.105$), and Layout~1 hits are similar ($22$ versus $23$ of $70$). Route reconstruction is therefore not the main source of the improvement from V1 to V4.
+
+Fig.~\ref{fig:boxdiff}(b) reports $\Delta_i=\mathrm{MeanRPD}_i^{\mathrm{TR-LNS}}-\mathrm{MeanRPD}_i^{\mathrm{V2}}$ in percentage points from the experiments with $110{,}000$ evaluations. Negative (red) bars favor TR-LNS, positive (blue) bars favor V2, and a zero bar is a tie. The operator improves $15$ instances, ties $2$, and is worse on $11$, with the largest losses on Jobset08 and Jobset09 with Layout~3. The benefit of reconstructing job routes is therefore instance-dependent.
+
+Table~\ref{tab:diag} reports a neighborhood analysis, charged outside the comparison budget, on TR-LNS and V2 snapshots from the experiments with $110{,}000$ evaluations. All six escapes improved a solution still strictly above the reference values used in the neighborhood analysis (Jia Table~6, with EX72 at $60$). Among unique solutions identified by $(\mathrm{instance},S,\boldsymbol{M})$ and still above that reference, the escape rate is $5/358$. Some runs exhausted the evaluation budget without a saved snapshot, so the diagnosis sample may have selection bias.
+
+\begin{table}[!t]
+\centering
+\caption{Escaping Local Optima through Route Reconstruction}
+\label{tab:diag}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Snapshots & Local optima & Escapes & Escape rate \\
+\midrule
+V2 & 222 & 220 & \textbf{4} & \textbf{1.82\%} \\
+TR-LNS & 239 & 235 & 2 & $0.85\%$ \\
+Overall & 461 & 455 & 6 & $1.32\%$ \\
+Unique solutions & 420 & 414 & 5 & $1.21\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Scalability Analysis}
+\label{sec:mid}
+Six larger FAST extensions~\cite{brandimarte1993routing,fast2019fjspt} of the Brandimarte set (Mk01, Mk02, Mk04, Mk05, Mk07, and Mk03; $55$--$150$ operations) were run with the original processing files, the matching travel matrix, two AGVs, and five seeds $\{1,\ldots,5\}$. Normalized deviation (ND) on an instance is $100(\bar C-\bar C^{\star})/\bar C^{\star}$, where $\bar C$ is the mean makespan of a method and $\bar C^{\star}$ is the best of the four mean makespans on that instance. In Table~\ref{tab:mid}, each cell reports Best/Mean makespan, Time is the mean runtime in seconds, and ND is the unweighted mean of the six instance values.
+
+\begin{table}[!t]
+\centering
+\caption{Performance on Larger Instances}
+\label{tab:mid}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lrr cccc}
+\toprule
+Inst. & Ops & $m$ & GA & LNS & V2 & TR-LNS \\
+\midrule
+Mk01 & 55 & 6 & 189/196.4 & \textbf{187}/\textbf{195.0} & \textbf{187}/\textbf{195.0} & \textbf{187}/\textbf{195.0} \\
+Mk02 & 58 & 6 & 146/153.6 & \textbf{131}/\textbf{141.4} & 132/144.2 & 137/142.6 \\
+Mk04 & 90 & 8 & \textbf{267}/\textbf{276.0} & 278/282.8 & 278/284.8 & 278/284.0 \\
+Mk05 & 106 & 4 & 336/344.6 & \textbf{324}/343.4 & 328/\textbf{342.6} & 328/346.2 \\
+Mk07 & 100 & 5 & 325/342.8 & \textbf{316}/\textbf{325.0} & \textbf{316}/332.2 & \textbf{316}/327.4 \\
+Mk03 & 150 & 8 & \textbf{410}/\textbf{434.4} & 413/435.8 & 428/450.6 & 421/448.0 \\
+\midrule
+Time (s) & & & \textbf{44.5} & 61.9 & 47.5 & 48.5 \\
+ND (\%) & & & 2.57 & \textbf{0.50} & 1.85 & 1.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mid} shows no consistent improvement from route reconstruction. Conventional LNS has the lowest unweighted mean ND ($0.50\%$), then TR-LNS ($1.44\%$), V2 ($1.85\%$), and GA ($2.57\%$). Two Mk03 LNS seeds required about $290$\,s and raise the LNS mean runtime.
